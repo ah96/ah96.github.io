@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Amar Halilovic | Explainable Robot Navigation</title>
-  <meta name="description" content="Amar Halilovic, PhD researcher at the Institute of Artificial Intelligence, Ulm University, works on explainable robot navigation. Research topics, publications, teaching and contact.">
+  <meta name="description" content="Amar Halilovic, PhD researcher at the Institute of Artificial Intelligence, Ulm University, and researcher at the HCAI Lab Sarajevo, works on explainable robot navigation. Research topics, publications, teaching and contact.">
   <meta name="author" content="Amar Halilovic">
   <link rel="canonical" href="https://ah96.github.io/">
 
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Amar Halilovic | Explainable Robot Navigation">
-  <meta property="og:description" content="PhD researcher at the Institute of Artificial Intelligence, Ulm University. Research topics, publications, teaching and contact.">
+  <meta property="og:description" content="PhD researcher at the Institute of Artificial Intelligence, Ulm University, and researcher at the HCAI Lab Sarajevo. Research topics, publications, teaching and contact.">
   <meta property="og:url" content="https://ah96.github.io/">
   <meta property="og:image" content="https://ah96.github.io/assets/portrait.jpg">
   <meta name="twitter:card" content="summary">
@@ -37,11 +37,20 @@
     "url": "https://ah96.github.io/",
     "image": "https://ah96.github.io/assets/portrait.jpg",
     "jobTitle": "PhD researcher",
-    "affiliation": {
-      "@type": "CollegeOrUniversity",
-      "name": "Ulm University",
-      "department": { "@type": "Organization", "name": "Institute of Artificial Intelligence" }
-    },
+    "affiliation": [
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "Ulm University",
+        "department": { "@type": "Organization", "name": "Institute of Artificial Intelligence" }
+      },
+      {
+        "@type": "ResearchOrganization",
+        "name": "Human-Centered Artificial Intelligence Lab Sarajevo",
+        "alternateName": "HCAI Lab Sarajevo",
+        "url": "https://hcai.etf.unsa.ba/",
+        "parentOrganization": { "@type": "CollegeOrUniversity", "name": "University of Sarajevo" }
+      }
+    ],
     "alumniOf": [
       { "@type": "CollegeOrUniversity", "name": "University of Sarajevo" },
       { "@type": "CollegeOrUniversity", "name": "Mälardalen University" }
@@ -53,7 +62,8 @@
       "https://dblp.org/pid/296/8164.html",
       "https://www.researchgate.net/profile/Amar-Halilovic",
       "https://github.com/ah96",
-      "https://www.uni-ulm.de/en/in/institute-of-artificial-intelligence/inst/team/amar-halilovic/"
+      "https://www.uni-ulm.de/en/in/institute-of-artificial-intelligence/inst/team/amar-halilovic/",
+      "https://hcai.etf.unsa.ba/team-members/amar-halilovic.html"
     ]
   }
   </script>
@@ -90,7 +100,10 @@
       <div class="hero-text">
         <p class="eyebrow">Explainable AI and robotics</p>
         <h1>Amar Halilovic</h1>
-        <p class="role">PhD researcher at the Institute of Artificial Intelligence, Ulm University</p>
+        <p class="role">
+          PhD researcher at the Institute of Artificial Intelligence, Ulm University<br>
+          Researcher at the HCAI Lab Sarajevo, University of Sarajevo
+        </p>
         <p class="lead">
           I work on explainable robot navigation: methods that let an autonomous robot
           communicate its path and motion planning decisions to the people around it.
@@ -120,6 +133,12 @@
           <a href="https://www.uni-ulm.de/en/in/institute-of-artificial-intelligence/">Institute of Artificial Intelligence</a>
           at Ulm University since April 2021. My field is explainable AI and robotics, and my main topic is
           explainable robot navigation.
+        </p>
+        <p>
+          I am also a researcher at the
+          <a href="https://hcai.etf.unsa.ba/">Human-Centered Artificial Intelligence Lab Sarajevo</a>
+          (HCAI Lab Sarajevo), at the Faculty of Electrical Engineering of the University of Sarajevo.
+          The lab works on explainable AI, robot learning, human-agent interaction and responsible AI.
         </p>
         <p>
           Before that I studied Electrical Engineering at the University of Sarajevo and Computer Science at
@@ -169,9 +188,23 @@
 
       <div class="demo" id="demo">
         <div class="demo-map" hidden>
-          <svg id="demo-svg" class="demo-svg" tabindex="0" role="application"
-               aria-label="A room with a robot, a shelf and chairs. The arrow keys move the marker. Enter places or removes a chair."></svg>
-          <p class="demo-hint">The robot drives to the shelf and back. Put a chair in its way: click or tap the floor. A second click takes the chair away.</p>
+          <div class="demo-stage">
+            <canvas id="demo-canvas" class="demo-canvas" tabindex="0" role="application"
+                    aria-label="A room with a robot, a shelf, a table, a sofa, a person and chairs. The arrow keys move a marker over the floor. Enter puts a chair there or takes it away."></canvas>
+            <p class="demo-tip" id="demo-tip" aria-hidden="true"></p>
+            <div class="demo-turn">
+              <button type="button" id="demo-left" aria-label="Turn the room to the left">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5v4.6h4.6"/></svg>
+              </button>
+              <button type="button" id="demo-right" aria-label="Turn the room to the right">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5M19.5 4.5v4.6h-4.6"/></svg>
+              </button>
+              <button type="button" id="demo-reset" aria-label="Back to the first view">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9"/></svg>
+              </button>
+            </div>
+          </div>
+          <p class="demo-hint"><span class="only-3d">Drag to turn the room. </span>Click or tap the floor to put a chair in the robot's way. A click on a chair takes it away.</p>
         </div>
         <div class="demo-talk">
           <p class="demo-title">Ask the robot</p>
@@ -182,12 +215,26 @@
           <div class="demo-buttons" hidden>
             <button type="button" class="btn btn-primary" id="demo-why">Why this way?</button>
             <button type="button" class="btn btn-primary" id="demo-what">What can I do?</button>
+            <button type="button" class="btn btn-primary" id="demo-far">How far is it?</button>
+            <button type="button" class="btn btn-primary" id="demo-see">What do you detect?</button>
+          </div>
+          <p class="demo-label" hidden>Send the robot to</p>
+          <div class="demo-buttons demo-small" hidden>
+            <button type="button" class="btn" data-place="shelf">Shelf</button>
+            <button type="button" class="btn" data-place="table">Table</button>
+            <button type="button" class="btn" data-place="sofa">Sofa</button>
+            <button type="button" class="btn" data-place="person">Person</button>
+            <button type="button" class="btn" data-place="dock">Dock</button>
+          </div>
+          <p class="demo-label" hidden>Scene</p>
+          <div class="demo-buttons demo-small" hidden>
             <button type="button" class="btn" id="demo-pause">Pause</button>
             <button type="button" class="btn" id="demo-clear">Remove all chairs</button>
+            <button type="button" class="btn" id="demo-view" aria-pressed="true">Scan and plan</button>
           </div>
           <p class="demo-note" hidden>
-            An illustration of the idea. The robot plans its way on this grid, and every answer is derived
-            from that plan.
+            An illustration of the idea. The robot plans its way on a grid of cells. Every answer is derived
+            from that plan and from what its laser scanner detects.
           </p>
         </div>
       </div>
@@ -571,18 +618,38 @@
     <div class="wrap split">
       <h2>Contact</h2>
       <div class="body">
+        <p class="contact-lead">I am happy to connect and to talk about research.</p>
         <p>
-          I am glad to exchange on automated planning, knowledge representation and user studies.
+          Write to me about explainable robotics, automated planning, knowledge representation or
+          user studies, or about working together.
         </p>
-        <address>
-          <a class="mail" href="mailto:amar.halilovic@uni-ulm.de">amar.halilovic@uni-ulm.de</a>
-          <button type="button" class="copy" id="copy-mail" data-copy="amar.halilovic@uni-ulm.de" hidden>Copy</button><br>
-          Institute of Artificial Intelligence<br>
-          Ulm University, Germany
-        </address>
-        <p>
-          <a href="https://www.uni-ulm.de/en/in/institute-of-artificial-intelligence/inst/team/amar-halilovic/">Page at the Institute of Artificial Intelligence</a>
-        </p>
+        <div class="cols cols-2">
+          <div>
+            <h3 class="mini">Ulm University</h3>
+            <address>
+              <a class="mail" href="mailto:amar.halilovic@uni-ulm.de">amar.halilovic@uni-ulm.de</a>
+              <button type="button" class="copy" id="copy-mail" data-copy="amar.halilovic@uni-ulm.de" hidden>Copy</button><br>
+              Institute of Artificial Intelligence<br>
+              Ulm University, Germany
+            </address>
+            <p>
+              <a href="https://www.uni-ulm.de/en/in/institute-of-artificial-intelligence/inst/team/amar-halilovic/">My page at the institute</a>
+            </p>
+          </div>
+          <div>
+            <h3 class="mini">HCAI Lab Sarajevo</h3>
+            <address>
+              Human-Centered Artificial Intelligence Lab Sarajevo<br>
+              Faculty of Electrical Engineering<br>
+              University of Sarajevo, Bosnia and Herzegovina
+            </address>
+            <p>
+              <a href="https://hcai.etf.unsa.ba/">Website of the lab</a><br>
+              <a href="https://hcai.etf.unsa.ba/team-members/amar-halilovic.html">My page at the lab</a><br>
+              Contact of the lab: <a href="mailto:senka.krivic@etf.unsa.ba">senka.krivic@etf.unsa.ba</a>
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
