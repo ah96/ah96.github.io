@@ -16,6 +16,8 @@ Plain HTML, CSS and JavaScript. No build step, no tracking, nothing loaded from 
 
 A push to `main` publishes the page.
 
+After a change of `assets/style.css`, `assets/site.js` or one of the `assets/demo*.js` files, raise the number behind `?v=` at the three places in `index.html`. A browser keeps these files for ten minutes, and without a new number a visitor in that time gets the new page with the old style and scripts.
+
 ## Preview
 
 | Command | Where | What it does |

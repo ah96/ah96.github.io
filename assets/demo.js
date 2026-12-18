@@ -14,7 +14,11 @@
   var canvas = document.getElementById("demo-canvas");
   if (!host || !canvas || !canvas.getContext) return;
   var root = document.documentElement;
-  var base = ((document.currentScript && document.currentScript.src) || "assets/demo.js").replace(/[^\/]*$/, "");
+  // The two files of the picture are fetched from the folder of this file, with the same version mark,
+  // so that a browser never combines this file with an older copy of them.
+  var here = (document.currentScript && document.currentScript.src) || "assets/demo.js";
+  var base = here.replace(/[?#].*$/, "").replace(/[^\/]*$/, "");
+  var version = (here.match(/\?[^#]*/) || [""])[0];
 
   // ---------------------------------------------------------------- the room
 
@@ -705,7 +709,7 @@
   function flat() {
     if (renderer) return;
     var script = document.createElement("script");
-    script.src = base + "demo-2d.js";
+    script.src = base + "demo-2d.js" + version;
     script.onload = function () { if (!renderer && window.demoRoom2d) begin(window.demoRoom2d, false); };
     document.head.appendChild(script);
   }
@@ -718,7 +722,7 @@
     if (/[?&]scene=2d\b/.test(window.location.search) || !webgl()) { flat(); return; }
     var load3d;
     try { load3d = new Function("u", "return import(u)"); } catch (e) { flat(); return; }
-    load3d(base + "demo-3d.js").then(function (module) {
+    load3d(base + "demo-3d.js" + version).then(function (module) {
       begin(module.create, true);
     }).catch(function (error) {
       // Without the room in WebGL the drawing is used. The canvas is replaced, since it may already belong to WebGL.
