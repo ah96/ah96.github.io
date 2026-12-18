@@ -1,5 +1,5 @@
-// The scene in the Research section: a robot drives to a shelf on a small grid.
-// The visitor places chairs, and the robot answers two questions.
+// The scene in the Research section: a robot drives to a shelf on a small grid and back
+// to its start, again and again. The visitor places chairs, and the robot answers two questions.
 // Every answer is derived from the plan that the robot computes here, in the page.
 // It illustrates the idea of an explanation that is grounded in the planner.
 // It is not the method of a publication.
@@ -17,6 +17,8 @@
   var SHELF = [[11, 2], [11, 3], [11, 4]];
   var FIRST_CHAIRS = [[5, 3]];                 // the chair that stands in the room at the beginning
   var STEP_MS = 260;                           // time for one cell
+  var REST_MS = 1600;                          // time the robot stays at the shelf and at the start
+  var HOLD_MS = 9000;                          // time an answer stays before the robot speaks by itself again
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var fixed = {};
@@ -26,13 +28,20 @@
   var cause = {};         // chairs that an answer names as the cause
   var advice = {};        // chairs that an answer asks the person to move
   var pos = START;
+  var target = GOAL;      // where the robot is going: the shelf, then the start, and so on
   var state = "idle";     // idle, moving, blocked, arrived
   var timer = null;
+  var paused = calm;      // with reduced motion the robot waits for the button
+  var visible = !("IntersectionObserver" in window);   // the robot drives only while the scene is in view
+  var holdUntil = 0;      // until then an answer to a question is not replaced
   var cursor = [5, 2];    // the marker for the keyboard
 
   function key(c) { return c[0] + "," + c[1]; }
   function same(a, b) { return a[0] === b[0] && a[1] === b[1]; }
   function steps(n) { return n + (n === 1 ? " step" : " steps"); }
+  function toShelf() { return same(target, GOAL); }
+  function where() { return toShelf() ? "to the shelf" : "back to the start"; }
+  function arrivedLine() { return toShelf() ? "I have reached the shelf." : "I am back at the start."; }
 
   // ---------------------------------------------------------------- planning
 
@@ -46,13 +55,13 @@
     return Boolean(ignore && ignore[k]);
   }
 
-  // Shortest way from a cell to the shelf, as a list of cells, or null if there is none.
-  // Distances are counted from the goal. The way then prefers to go straight on,
+  // Shortest way from a cell to the target, as a list of cells, or null if there is none.
+  // Distances are counted from the target. The way then prefers to go straight on,
   // so that it has few turns.
   function plan(from, ignore) {
-    var dist = {}, queue = [GOAL], i, c, n;
+    var dist = {}, queue = [target], i, c, n;
     var moves = [[1, 0], [0, -1], [0, 1], [-1, 0]];
-    dist[key(GOAL)] = 0;
+    dist[key(target)] = 0;
     for (i = 0; i < queue.length; i++) {
       c = queue[i];
       moves.forEach(function (m) {
@@ -66,7 +75,7 @@
     if (dist[key(from)] === undefined) return null;
     var path = [from], last = null;
     c = from;
-    while (!same(c, GOAL)) {
+    while (!same(c, target)) {
       var order = last ? [last].concat(moves) : moves, next = null;
       for (i = 0; i < order.length && !next; i++) {
         n = [c[0] + order[i][0], c[1] + order[i][1]];
@@ -115,14 +124,14 @@
 
   function answerWhy() {
     cause = {}; advice = {};
-    if (state === "arrived") return "I have reached the shelf.";
+    if (state === "arrived") return arrivedLine();
     var now = len(plan(pos, null)), free = len(plan(pos, "all")), n;
     if (now === Infinity) {
       cause = smallestRequest().set;
       n = Object.keys(cause).length;
-      return (n === 1 ? "The marked chair blocks" : "The " + n + " marked chairs block") + " my way to the shelf.";
+      return (n === 1 ? "The marked chair blocks" : "The " + n + " marked chairs block") + " my way " + where() + ".";
     }
-    if (now === free) return "This is the shortest way to the shelf. No chair is in my way.";
+    if (now === free) return "This is the shortest way " + where() + ". No chair is in my way.";
     cause = onShortestWay();
     n = Object.keys(cause).length;
     return (n === 1 ? "The marked chair blocks" : "The " + n + " marked chairs block") +
@@ -131,13 +140,13 @@
 
   function answerWhat() {
     cause = {}; advice = {};
-    if (state === "arrived") return "Nothing is needed. I have reached the shelf.";
+    if (state === "arrived") return "Nothing is needed. " + arrivedLine();
     var now = len(plan(pos, null)), request = smallestRequest();
     if (!request) return "Nothing is needed. My way is free.";
     advice = request.set;
     var n = Object.keys(advice).length;
     var please = n === 1 ? "Please move the marked chair." : "Please move the " + n + " marked chairs.";
-    if (now === Infinity) return please + " Then I can reach the shelf in " + steps(request.len) + ".";
+    if (now === Infinity) return please + " Then I can get " + where() + " in " + steps(request.len) + ".";
     return please + " That saves me " + steps(now - request.len) + ".";
   }
 
@@ -169,6 +178,7 @@
   block(SOFA, "d-furniture", "sofa");
   block(SHELF, "d-shelf", "shelf", true);
   el("circle", { cx: mid(START)[0], cy: mid(START)[1], r: 17, "class": "d-start" });
+  el("text", { x: mid(START)[0], y: mid(START)[1], "class": "d-label d-small", "text-anchor": "middle", "dominant-baseline": "central" }).textContent = "start";
   el("circle", { cx: mid(GOAL)[0], cy: mid(GOAL)[1], r: 17, "class": "d-goal" });
   var cursorBox = el("rect", { width: CELL - 6, height: CELL - 6, rx: 9, "class": "d-cursor" });
   var way = el("polyline", { "class": "d-way" });
@@ -203,14 +213,32 @@
   var reply = document.getElementById("demo-reply");
   var whyButton = document.getElementById("demo-why");
   var whatButton = document.getElementById("demo-what");
-  var againButton = document.getElementById("demo-again");
+  var pauseButton = document.getElementById("demo-pause");
+  var dialogue = reply.parentNode;
   var clearButton = document.getElementById("demo-clear");
 
   // With a question the person's line is shown. Without one the robot speaks by itself.
-  function say(asked, text) {
+  // A quiet line is not read out by a screen reader, since the robot says it on every round.
+  function say(asked, text, quiet) {
+    dialogue.setAttribute("aria-live", quiet ? "off" : "polite");
     question.querySelector(".t").textContent = asked || "";
     question.style.visibility = asked ? "visible" : "hidden";
     reply.querySelector(".t").textContent = text;
+    // The line of the robot comes in with a small movement, see ".say-robot.is-new" in the style sheet.
+    reply.classList.remove("is-new");
+    void reply.offsetWidth;
+    reply.classList.add("is-new");
+  }
+  // What the robot says by itself on every round. It does not replace a recent answer.
+  function tell(text) {
+    if (Date.now() < holdUntil) return;
+    cause = {}; advice = {};
+    say(null, text, true);
+  }
+  function answer(asked, text) {
+    holdUntil = Date.now() + HOLD_MS;
+    say(asked, text);
+    draw();
   }
   function setState(next) {
     state = next;
@@ -219,11 +247,20 @@
 
   // ---------------------------------------------------------------- driving
 
-  function schedule() {
-    if (timer === null) timer = window.setTimeout(drive, STEP_MS);
+  function schedule(ms) {
+    if (timer === null && !paused && visible) timer = window.setTimeout(drive, ms || STEP_MS);
   }
   function drive() {
     timer = null;
+    if (paused || !visible) return;
+    if (state === "idle") {
+      setState("moving");
+    } else if (state === "arrived") {
+      // The rest is over: the robot turns round.
+      target = toShelf() ? START : GOAL;
+      setState("moving");
+      tell(toShelf() ? "I am going to the shelf." : "I am going back to the start.");
+    }
     if (state !== "moving") return;
     var path = plan(pos, null);
     if (!path) {
@@ -232,21 +269,27 @@
       say(null, "I have stopped.");
     } else if (path.length === 1) {
       setState("arrived");
-      cause = {}; advice = {};
-      say(null, "I have reached the shelf.");
+      tell(arrivedLine());
+      schedule(REST_MS);
     } else {
       pos = path[1];
       schedule();
     }
     draw();
   }
-  function send() {
-    pos = START;
-    cause = {}; advice = {};
-    setState("moving");
-    say(null, "I am going to the shelf.");
-    draw();
-    schedule();
+  function labelPause() {
+    pauseButton.textContent = paused ? (state === "idle" ? "Start the robot" : "Go on") : "Pause";
+  }
+  function setPaused(next) {
+    paused = next;
+    labelPause();
+    if (paused) {
+      window.clearTimeout(timer);
+      timer = null;
+    } else {
+      visible = true;       // the button is in view when it is pressed
+      schedule();
+    }
   }
 
   function toggle(c) {
@@ -254,6 +297,7 @@
     if (fixed[k] || same(c, pos) || same(c, GOAL) || same(c, START)) return;
     if (chairs[k]) delete chairs[k]; else chairs[k] = true;
     cause = {}; advice = {};
+    holdUntil = 0;
     react();
     draw();
   }
@@ -292,11 +336,12 @@
     }
     event.preventDefault();
   });
-  whyButton.addEventListener("click", function () { var asked = whyButton.textContent; say(asked, answerWhy()); draw(); });
-  whatButton.addEventListener("click", function () { say("What can I do?", answerWhat()); draw(); });
-  againButton.addEventListener("click", send);
+  whyButton.addEventListener("click", function () { answer(whyButton.textContent, answerWhy()); });
+  whatButton.addEventListener("click", function () { answer("What can I do?", answerWhat()); });
+  pauseButton.addEventListener("click", function () { setPaused(!paused); });
   clearButton.addEventListener("click", function () {
     chairs = {}; cause = {}; advice = {};
+    holdUntil = 0;
     react();
     draw();
   });
@@ -307,18 +352,20 @@
   host.classList.add("is-live");
   Array.prototype.forEach.call(host.querySelectorAll("[hidden]"), function (node) { node.hidden = false; });
   setState("idle");
+  labelPause();
   say("Why this way?", answerWhy());
   draw();
 
-  // The robot sets off when the scene comes into view. With reduced motion it waits for the button.
-  if (!calm && "IntersectionObserver" in window) {
-    var seen = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting && state === "idle") {
-        seen.disconnect();
-        setState("moving");
+  // The robot drives while the scene is in view, and rests while it is not.
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[entries.length - 1].isIntersecting;
+      if (visible) {
         schedule();
+      } else {
+        window.clearTimeout(timer);
+        timer = null;
       }
-    }, { threshold: 0.6 });
-    seen.observe(svg);
+    }, { threshold: 0.3 }).observe(svg);
   }
 })();

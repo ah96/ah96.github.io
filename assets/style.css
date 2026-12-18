@@ -18,6 +18,7 @@
   --muted: #536158;
   --line: #dde5da;
   --accent: #0f4a2c;
+  --accent-2: #1e8c6a;
   --accent-soft: #dcecdf;
   --on-accent: #ffffff;
   --warn: #b5451b;
@@ -38,6 +39,7 @@
     --muted: #9aaba0;
     --line: #213229;
     --accent: #6ec796;
+    --accent-2: #9be8d2;
     --accent-soft: #12291d;
     --on-accent: #06120b;
     --warn: #f2956f;
@@ -51,6 +53,7 @@
   --muted: #9aaba0;
   --line: #213229;
   --accent: #6ec796;
+  --accent-2: #9be8d2;
   --accent-soft: #12291d;
   --on-accent: #06120b;
   --warn: #f2956f;
@@ -128,8 +131,8 @@ b { font-weight: 600; }
   content: ""; position: absolute; inset: 0; z-index: -1;
   background-image: radial-gradient(circle, color-mix(in srgb, var(--accent) 34%, transparent) 1.1px, transparent 1.6px);
   background-size: 26px 26px;
-  -webkit-mask-image: radial-gradient(ellipse 60% 85% at 78% 40%, #000 0%, transparent 72%);
-  mask-image: radial-gradient(ellipse 60% 85% at 78% 40%, #000 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 85% at var(--mx) var(--my), #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse 60% 85% at var(--mx) var(--my), #000 0%, transparent 72%);
 }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(11rem, 26vw, 17.5rem); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
 .eyebrow { color: var(--accent); font-weight: 600; font-size: .85rem; letter-spacing: .09em; text-transform: uppercase; }
@@ -175,6 +178,7 @@ h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; font-weight: 7
 .d-furniture { fill: var(--line); }
 .d-shelf { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
 .d-label { fill: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; font-family: var(--font); pointer-events: none; }
+.d-small { font-size: 8px; letter-spacing: .05em; }
 .d-start { fill: none; stroke: var(--line); stroke-width: 1.5; }
 .d-goal { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 4; }
 .d-way { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: .1 9; animation: march .7s linear infinite; }
@@ -278,6 +282,146 @@ address { font-style: normal; line-height: 1.7; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 
+/* ---------- finish: glow, gradients and depth ---------- */
+/* Where the dots of the introduction are brightest. The script moves it to the pointer. */
+@property --mx { syntax: "<percentage>"; inherits: true; initial-value: 78%; }
+@property --my { syntax: "<percentage>"; inherits: true; initial-value: 40%; }
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.hero { --mx: 78%; --my: 40%; overflow: hidden; transition: --mx .6s ease-out, --my .6s ease-out; }
+
+/* a soft glow behind the introduction */
+.hero::after {
+  content: ""; position: absolute; z-index: -2; right: -8rem; top: -10rem; width: min(46rem, 110vw); aspect-ratio: 1;
+  background:
+    radial-gradient(closest-side at 62% 42%, color-mix(in srgb, var(--accent-2) 26%, transparent), transparent 72%),
+    radial-gradient(closest-side at 30% 68%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%);
+  filter: blur(34px);
+}
+
+/* the name and the year numbers, in the two greens */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  h1 {
+    background: linear-gradient(100deg, var(--text) 25%, var(--accent) 68%, var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    padding-bottom: .08em;
+  }
+  .year {
+    font-size: 2.5rem; line-height: 1; letter-spacing: -.04em;
+    background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent-2) 40%, transparent));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+}
+
+/* the portrait, with a glow that turns behind it */
+.portrait { position: relative; }
+.portrait::before {
+  content: ""; position: absolute; inset: -12px; z-index: -1; border-radius: calc(var(--radius) + 12px);
+  background: conic-gradient(from var(--spin), var(--accent), var(--accent-2), transparent 45%, var(--accent-2) 75%, var(--accent));
+  filter: blur(20px); opacity: .42;
+}
+.portrait img { border-color: color-mix(in srgb, var(--accent) 22%, var(--line)); }
+
+/* the top bar: a mark in front of the name, a line under the link of the section in view */
+.brand::before {
+  content: ""; display: inline-block; width: 1.5rem; height: 1.5rem; margin-right: .55rem; vertical-align: -.36rem;
+  background: url("favicon.svg") center / contain no-repeat; border-radius: 6px;
+}
+.nav a { position: relative; }
+.nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform .25s cubic-bezier(.2, .7, .2, 1);
+}
+.nav a:hover::after, .nav a[aria-current="true"]::after { transform: scaleX(1); }
+.nav a[aria-current="true"] { box-shadow: none; }
+.progress { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+
+/* buttons and chips */
+.btn { transition: border-color .15s, transform .15s, box-shadow .2s; }
+.btn:hover { box-shadow: var(--shadow); }
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--accent-2)));
+  box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+.btn-primary:hover { box-shadow: 0 12px 26px -10px color-mix(in srgb, var(--accent) 90%, transparent); }
+.chips li { border: 1px solid color-mix(in srgb, var(--accent) 14%, transparent); transition: transform .15s, background-color .15s, color .15s; }
+@media (hover: hover) {
+  .chips li:hover { transform: translateY(-2px); background: var(--accent); color: var(--on-accent); }
+}
+
+/* headings of the sections, with a short bar that is drawn when the heading comes in */
+h2::before {
+  content: ""; display: block; width: 2.2rem; height: 3px; border-radius: 3px; margin-bottom: .7rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform-origin: 0 50%; transition: transform .7s cubic-bezier(.2, .7, .2, 1) .15s;
+}
+h2.reveal:not(.is-in)::before { transform: scaleX(0); }
+
+/* the Research section and the scene */
+#research { background: linear-gradient(180deg, color-mix(in srgb, var(--accent-soft) 50%, transparent), transparent 34rem); }
+.demo {
+  background: linear-gradient(160deg, var(--surface) 55%, color-mix(in srgb, var(--accent-soft) 55%, var(--surface)));
+  box-shadow: var(--shadow), 0 34px 60px -44px color-mix(in srgb, var(--accent) 75%, transparent);
+}
+.question { border-image: linear-gradient(180deg, var(--accent), var(--accent-2)) 1; }
+.d-goal { animation: march 1.4s linear infinite reverse; }
+.d-eye { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 4.6s infinite; }
+.d-body { filter: drop-shadow(0 3px 4px color-mix(in srgb, var(--accent) 45%, transparent)); }
+.say-robot { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 60%, var(--accent-2))); }
+.say-robot.is-new { animation: pop .3s cubic-bezier(.2, .7, .2, 1); }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes pop { from { transform: translateY(4px) scale(.985); opacity: .55; } }
+@keyframes drift { 50% { transform: translate(-4rem, 2.5rem) scale(1.08); } }
+@keyframes spin { to { --spin: 360deg; } }
+
+/* rows of the topics and entries of the publications: a bar at the left on hover */
+.row, .pub { position: relative; }
+.row::after, .pub::after {
+  content: ""; position: absolute; left: -.85rem; top: 1.1rem; bottom: 1.1rem; width: 3px; border-radius: 3px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  transform: scaleY(0); transform-origin: 50% 0; transition: transform .25s cubic-bezier(.2, .7, .2, 1);
+}
+.pub:first-child::after { top: .1rem; }
+.venue { transition: background-color .2s, color .2s; }
+.num::before { transition: color .2s; }
+@media (hover: hover) {
+  .row:hover::after, .pub:hover::after { transform: scaleY(1); }
+  .row:hover .num::before { color: var(--accent); }
+  .pub:hover .venue { background: var(--accent); color: var(--on-accent); }
+}
+
+/* the three lists of courses, as cards */
+.cols > div {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1rem 1.1rem 1.05rem; box-shadow: var(--shadow); transition: transform .2s, border-color .2s;
+}
+.cols > div:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.mini { color: var(--accent); }
+
+/* the dates of the talks, on a line */
+.events li { position: relative; }
+.when::before {
+  content: ""; display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; margin-right: .55rem; vertical-align: .08em;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+/* the button that leads back to the top */
+.to-top {
+  position: fixed; right: clamp(.9rem, 3vw, 2rem); bottom: clamp(.9rem, 3vw, 2rem); z-index: 9;
+  width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--accent-2)));
+  color: var(--on-accent); box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--accent) 90%, transparent);
+  opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .25s, transform .25s;
+}
+.to-top svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.to-top.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.to-top.is-on:hover { transform: translateY(-3px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero::after { animation: drift 16s ease-in-out infinite; }
+  .portrait::before { animation: spin 14s linear infinite; }
+}
+
 /* ---------- narrower screens ---------- */
 @media (max-width: 62rem) {
   .split, .year-group { grid-template-columns: 1fr; gap: 1rem; }
@@ -286,7 +430,8 @@ address { font-style: normal; line-height: 1.7; }
   .say-robot { min-height: 0; }
   h2, .year { position: static; }
   .year-group { margin-top: 2rem; }
-  .year { color: var(--text); font-size: 1.15rem; }
+  .year { font-size: 1.7rem; }
+  .row::after, .pub::after { left: -.6rem; }
 }
 @media (max-width: 40rem) {
   body { font-size: 1rem; }
@@ -303,15 +448,19 @@ address { font-style: normal; line-height: 1.7; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn { transition: none; }
-  .d-way, .is-advice .d-ring, .is-blocked .d-halo { animation: none; }
+  .d-way, .is-advice .d-ring, .is-blocked .d-halo, .d-goal, .d-eye, .say-robot.is-new { animation: none; }
   .d-robot { transition: none; }
+  .hero, .nav a::after, h2::before, .row::after, .pub::after, .cols > div, .chips li, .to-top { transition: none; }
 }
 
 /* ---------- print ---------- */
 @media print {
   :root { --bg: #fff; --surface: #fff; --text: #000; --muted: #333; --line: #bbb; --accent: #000; --accent-soft: #fff; --on-accent: #fff; --shadow: none; }
   .topbar, .theme-toggle, .links, .skip, .demo-map, .demo-buttons, .demo-note, .pub-tools, .copy { display: none !important; }
-  .hero::before { display: none; }
+  .hero::before, .hero::after, .portrait::before, .brand::before, h2::before, .to-top { display: none !important; }
+  h1, .year { background: none; color: #000; }
+  .cols > div { box-shadow: none; }
+  #research, .demo, .say-robot { background: #fff; }
   .reveal { opacity: 1; transform: none; }
   body { font-size: 10.5pt; }
   .section { padding-block: 1.2rem; }
