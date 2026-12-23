@@ -1,0 +1,139 @@
+<!doctype html>
+<!-- This file is written by build.py from the files in content/. Change those, then run build.py. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explaining Local Path Plans Using LIME | Amar Halilovic</title>
+  <meta name="description" content="As robots are becoming a more significant part of humans&#x27; daily life, there is a challenge to bridge the gap between robots&#x27; actions and humans&#x27; understanding of what robots are doing and how they …">
+  <meta name="author" content="Amar Halilovic">
+  <link rel="canonical" href="https://ah96.github.io/papers/lime-local-path-plans/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Explaining Local Path Plans Using LIME | Amar Halilovic">
+  <meta property="og:description" content="As robots are becoming a more significant part of humans&#x27; daily life, there is a challenge to bridge the gap between robots&#x27; actions and humans&#x27; understanding of what robots are doing and how they …">
+  <meta property="og:url" content="https://ah96.github.io/papers/lime-local-path-plans/">
+  <meta property="og:image" content="https://ah96.github.io/assets/portrait.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css?v=1496528e">
+  <script>
+    /* Set the stored colour theme before the first paint, so that the page does not flash. */
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="progress" aria-hidden="true"></div>
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../../">Amar Halilovic</a>
+    <nav aria-label="Pages" id="site-nav">
+      <ul class="nav">
+        <li><a href="../../">About</a></li>
+        <li><a href="../../research/">Research</a></li>
+        <li><a href="../../publications/">Publications</a></li>
+        <li class="has-menu"><a href="../../papers/" aria-current="page">Papers<span class="caret" aria-hidden="true"></span></a>
+          <ul class="menu" aria-label="Selected papers">
+            <li><a href="../../papers/adaptive-explanation-strategy-selection/"><span>Adaptive explanation strategies</span><span class="menu-venue">ICSR 2026</span></a></li>
+            <li><a href="../../papers/affordance-based-explanations/"><span>Affordance-based explanations</span><span class="menu-venue">ICRA 2025</span></a></li>
+            <li><a href="../../papers/planning-of-explanations/"><span>Planning of explanations</span><span class="menu-venue">ICRA 2024</span></a></li>
+            <li><a href="../../papers/explanation-representation/"><span>Explanation representation</span><span class="menu-venue">TAHRI 2024</span></a></li>
+            <li><a href="../../papers/hixron/"><span>HiXRoN framework</span><span class="menu-venue">HFR 2023</span></a></li>
+            <li><a href="../../papers/robot-personality-explanations/"><span>Robot personality and explanations</span><span class="menu-venue">ICSR 2023</span></a></li>
+            <li><a href="../../papers/visuo-textual-explanations/"><span>Visuo-textual explanations</span><span class="menu-venue">HRI 2023</span></a></li>
+            <li><a href="../../papers/lime-local-path-plans/"><span>LIME for local path plans</span><span class="menu-venue">RAAD 2022</span></a></li>
+            <li><a class="menu-all" href="../../papers/">All papers</a></li>
+          </ul>
+        </li>
+        <li><a href="../../teaching/">Teaching</a></li>
+        <li><a href="../../talks/">Talks</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" type="button" id="menu-toggle" aria-label="Show the pages" aria-expanded="false" aria-controls="site-nav" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch between light and dark colours">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero hero-page hero-paper" id="top">
+  <div class="wrap">
+    <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#lime-local-path-plans">Publications 2022</a></p>
+    <p class="badges"><span class="venue">RAAD 2022</span></p>
+    <h1>Explaining Local Path Plans Using LIME</h1>
+    <p class="paper-authors"><a href="../../"><b>Amar Halilovic</b></a>, Felix Lindner</p>
+    <p class="paper-where">Advances in Service and Industrial Robotics (31st International Conference on Robotics in Alpe-Adria Danube Region, RAAD 2022), Springer, 2022, pp. 106–113.</p>
+    <ul class="links" aria-label="Links of the paper">
+      <li><a class="btn btn-primary" href="https://doi.org/10.1007/978-3-031-04870-8_13">Publication page</a></li>
+      <li><a class="btn" href="https://github.com/ah96/lime-path-explainer-raad2022">Code</a></li>
+      <li><a class="btn" href="#cite">BibTeX</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="abstract">
+  <div class="wrap split">
+    <h2>Abstract</h2>
+    <div class="body abstract">
+<p>As robots are becoming a more significant part of humans&#x27; daily life, there is a challenge to bridge the gap between robots&#x27; actions and humans&#x27; understanding of what robots are doing and how they make their decisions. We present an approach to local navigation explanation based on Local Interpretable Model-agnostic Explanations (LIME), a popular approach from the Explainable Artificial Intelligence (XAI) community for explaining individual predictions of black-box models. We show how LIME can be applied to a robot&#x27;s local path planner. We experimentally evaluate the explanation method&#x27;s runtime, quality, and robustness, and discuss implications for the robotic domain.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cite">
+  <div class="wrap split">
+    <h2>Citation</h2>
+    <div class="body">
+      <div class="bib-box">
+        <button type="button" class="copy" data-copy-from="bibtex" hidden>Copy</button>
+        <pre class="bib" id="bibtex">@inproceedings{halilovic2022explaining,
+  title     = {Explaining Local Path Plans Using LIME},
+  author    = {Halilovic, Amar and Lindner, Felix},
+  booktitle = {Advances in Service and Industrial Robotics},
+  series    = {Mechanisms and Machine Science},
+  pages     = {106--113},
+  publisher = {Springer},
+  year      = {2022},
+  doi       = {10.1007/978-3-031-04870-8_13}
+}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="paper-nav wrap" aria-label="Other papers">
+  <a class="newer" href="../understanding-path-planning-explanations/"><span class="dir">Newer paper</span><span class="t">Understanding Path Planning Explanations</span></a>
+  <a class="older" href="../explanations-in-explanations-out/"><span class="dir">Older paper</span><span class="t">Explanations in, Explanations out: Human-in-the-Loop Social Navigation Learning</span></a>
+</nav>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 Amar Halilovic</p>
+    <p>Last updated in December 2026. This site sets no cookies and loads nothing from other servers.</p>
+  </div>
+</footer>
+
+<a class="to-top" id="to-top" href="#top" aria-label="Back to the top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+</a>
+
+<script src="../../assets/site.js?v=1496528e" defer></script>
+</body>
+</html>

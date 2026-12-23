@@ -1,0 +1,249 @@
+path: /
+title: Amar Halilovic | Explainable Robot Navigation
+description: Amar Halilovic, PhD researcher at the Institute of Artificial Intelligence, Ulm University, and researcher at the HCAI Lab Sarajevo, works on explainable robot navigation. Research, publications, teaching and contact.
+nav: about
+scripts: site.js demo.js
+person: person.json
+
+<!-- ============================================================ Introduction -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">Explainable AI and robotics</p>
+      <h1>Amar Halilovic</h1>
+      <p class="role">
+        PhD researcher at the Institute of Artificial Intelligence, Ulm University<br>
+        Researcher at the HCAI Lab Sarajevo, University of Sarajevo
+      </p>
+      <p class="lead">
+        I work on explainable robot navigation: methods that let an autonomous robot
+        communicate its path and motion planning decisions to the people around it.
+      </p>
+      <ul class="links" aria-label="Profiles">
+        <li><a class="btn btn-primary" href="mailto:amar.halilovic@uni-ulm.de">E-mail</a></li>
+        <li><a class="btn" href="https://scholar.google.com/citations?user=FKQdHQkAAAAJ" rel="me noopener">Google Scholar</a></li>
+        <li><a class="btn" href="https://orcid.org/0000-0002-2354-986X" rel="me noopener">ORCID</a></li>
+        <li><a class="btn" href="https://dblp.org/pid/296/8164.html" rel="me noopener">DBLP</a></li>
+        <li><a class="btn" href="https://www.researchgate.net/profile/Amar-Halilovic" rel="me noopener">ResearchGate</a></li>
+        <li><a class="btn" href="https://github.com/ah96" rel="me noopener">GitHub</a></li>
+      </ul>
+    </div>
+    <figure class="portrait">
+      <div class="portrait-frame">
+        <img src="{{root}}assets/portrait.jpg" width="560" height="560" alt="Portrait of Amar Halilovic">
+      </div>
+      <figcaption>
+        Institute of Artificial Intelligence<br>
+        Ulm University, Germany
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ About -->
+<section class="section" id="about">
+  <div class="wrap split">
+    <h2>About</h2>
+    <div class="body">
+      <p>
+        I have worked at the
+        <a href="https://www.uni-ulm.de/en/in/institute-of-artificial-intelligence/">Institute of Artificial Intelligence</a>
+        at Ulm University since April 2021. My field is explainable AI and robotics, and my main topic is
+        explainable robot navigation.
+      </p>
+      <p>
+        I am also a researcher at the
+        <a href="https://hcai.etf.unsa.ba/">Human-Centered Artificial Intelligence Lab Sarajevo</a>
+        (HCAI Lab Sarajevo), at the Faculty of Electrical Engineering of the University of Sarajevo.
+        The lab works on explainable AI, robot learning, human-agent interaction and responsible AI.
+      </p>
+      <p>
+        Before that I studied Electrical Engineering at the University of Sarajevo and Computer Science at
+        Mälardalen University, from 2015 to 2020, with a focus on control engineering, robotics and
+        computer vision.
+      </p>
+      <p>
+        My doctoral thesis has the title
+        <cite>Explainable Robot Navigation: Grounding, Planning, and Adapting Explanations</cite>.
+      </p>
+      <dl class="facts">
+        <div>
+          <dt>Research interests</dt>
+          <dd>
+            <ul class="chips">
+              <li>Explainable AI</li><li>Robotics</li><li>Explainable robotics</li>
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt>Methods and tools</dt>
+          <dd>
+            <ul class="chips">
+              <li>AI planning</li><li>Studies with people</li><li>TIAGo robot</li>
+              <li>ROS 2 and Nav2</li><li>Simulation</li><li>Vision-language models</li>
+            </ul>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ Research, with the robot scene -->
+<section class="section" id="research">
+  <div class="wrap">
+    <div class="split">
+      <h2>Research</h2>
+      <div class="body">
+        <p>
+          A robot that moves among people makes decisions that those people cannot see: it stops, waits or
+          takes another way. An explanation tells them why. Before a robot can give one, it has to settle
+          what to explain, in which form, when, and to whom.
+        </p>
+        <p><a class="more" href="{{root}}research/">The research question and the topics</a></p>
+      </div>
+    </div>
+
+    <div class="demo" id="demo">
+      <div class="demo-map" hidden>
+        <div class="demo-stage">
+          <canvas id="demo-canvas" class="demo-canvas" tabindex="0" role="application"
+                  aria-label="A room with a robot, a shelf, a table, a sofa, a person and chairs. The arrow keys move a marker over the floor. Enter puts a chair there or takes it away."></canvas>
+          <p class="demo-tip" id="demo-tip" aria-hidden="true"></p>
+          <div class="demo-turn">
+            <button type="button" id="demo-left" aria-label="Turn the room to the left">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5v4.6h4.6"/></svg>
+            </button>
+            <button type="button" id="demo-right" aria-label="Turn the room to the right">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5M19.5 4.5v4.6h-4.6"/></svg>
+            </button>
+            <button type="button" id="demo-reset" aria-label="Back to the first view">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9"/></svg>
+            </button>
+          </div>
+        </div>
+        <p class="demo-hint"><span class="only-3d">Drag to turn the room. </span>Click or tap the floor to put a chair in the robot's way. A click on a chair takes it away.</p>
+      </div>
+      <div class="demo-talk">
+        <p class="demo-title">Ask the robot</p>
+        <div class="dialogue" aria-live="polite">
+          <p class="say say-person" id="demo-question"><span class="who">Person</span><span class="t">Why did you stop?</span></p>
+          <p class="say say-robot" id="demo-reply"><span class="who">Robot</span><span class="t">A chair blocks my way to the shelf.</span></p>
+        </div>
+        <div class="demo-buttons" hidden>
+          <button type="button" class="btn btn-primary" id="demo-why">Why this way?</button>
+          <button type="button" class="btn btn-primary" id="demo-what">What can I do?</button>
+          <button type="button" class="btn btn-primary" id="demo-far">How far is it?</button>
+          <button type="button" class="btn btn-primary" id="demo-see">What do you detect?</button>
+        </div>
+        <p class="demo-label" hidden>Send the robot to</p>
+        <div class="demo-buttons demo-small" hidden>
+          <button type="button" class="btn" data-place="shelf">Shelf</button>
+          <button type="button" class="btn" data-place="table">Table</button>
+          <button type="button" class="btn" data-place="sofa">Sofa</button>
+          <button type="button" class="btn" data-place="person">Person</button>
+          <button type="button" class="btn" data-place="dock">Dock</button>
+        </div>
+        <p class="demo-label" hidden>Scene</p>
+        <div class="demo-buttons demo-small" hidden>
+          <button type="button" class="btn" id="demo-pause">Pause</button>
+          <button type="button" class="btn" id="demo-clear">Remove all chairs</button>
+          <button type="button" class="btn" id="demo-view" aria-pressed="true">Scan and plan</button>
+        </div>
+        <p class="demo-note" hidden>
+          An illustration of the idea. The robot plans its way on a grid of cells. Every answer is derived
+          from that plan and from what its laser scanner detects.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ News -->
+<!-- To add a piece of news, copy one <li> block to the top of the list. -->
+<section class="section" id="news">
+  <div class="wrap split">
+    <h2>News</h2>
+    <div class="body">
+      <ul class="events">
+        <li>
+          <span class="when">November 2026</span>
+          <span class="what">Guest lecture <cite>Ethical AI and Robotics</cite> in the Responsible AI course at the Faculty of Electrical Engineering, University of Sarajevo.</span>
+        </li>
+        <li>
+          <span class="when">July 2026</span>
+          <span class="what">The article <a href="{{root}}papers/aa-shap/">AA-SHAP: Superpixel Affinity for Explainable Image Classification</a> is published in Expert Systems.</span>
+        </li>
+        <li>
+          <span class="when">May 2026</span>
+          <span class="what">New preprint on arXiv: <a href="{{root}}papers/ontology-guided-affordance-explanations/">Ontology-Guided Reasoning for Affordance-Based Explanations of Robot Navigation</a>.</span>
+        </li>
+        <li>
+          <span class="when">March 2026</span>
+          <span class="what">The paper <a href="{{root}}papers/preference-aware-explanations/">Simulating Preference-Aware Robot Explanations</a> is published in the Companion Proceedings of HRI 2026.</span>
+        </li>
+        <li>
+          <span class="when">June 2025</span>
+          <span class="what"><a href="https://aihub.org/2025/06/10/interview-with-amar-halilovic-explainable-ai-for-robotics/">Interview with AIhub</a> on explainable AI for robotics, in a series of interviews with participants of the AAAI/SIGAI Doctoral Consortium.</span>
+        </li>
+        <li>
+          <span class="when">January 2025</span>
+          <span class="what">Invited talk on explainable robot navigation at the Reasoning and Planning Group, King's College London.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ Selected publications -->
+<!-- The list is written by build.py: the publications with "selected = true" in content/publications.toml. -->
+<section class="section" id="selected">
+  <div class="wrap split">
+    <h2>Selected publications</h2>
+    <div class="body body-wide">
+      {{selected}}
+      <p><a class="more" href="{{root}}publications/">All publications</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ Contact -->
+<section class="section" id="contact">
+  <div class="wrap split">
+    <h2>Contact</h2>
+    <div class="body">
+      <p class="contact-lead">I am happy to connect and to talk about research.</p>
+      <p>
+        Write to me about explainable robotics, automated planning, knowledge representation or
+        user studies, or about working together.
+      </p>
+      <div class="cols cols-2">
+        <div>
+          <h3 class="mini">Ulm University</h3>
+          <address>
+            <a class="mail" href="mailto:amar.halilovic@uni-ulm.de">amar.halilovic@uni-ulm.de</a>
+            <button type="button" class="copy" id="copy-mail" data-copy="amar.halilovic@uni-ulm.de" hidden>Copy</button><br>
+            Institute of Artificial Intelligence<br>
+            Ulm University, Germany
+          </address>
+          <p>
+            <a href="https://www.uni-ulm.de/en/in/institute-of-artificial-intelligence/inst/team/amar-halilovic/">My page at the institute</a>
+          </p>
+        </div>
+        <div>
+          <h3 class="mini">HCAI Lab Sarajevo</h3>
+          <address>
+            Human-Centered Artificial Intelligence Lab Sarajevo<br>
+            Faculty of Electrical Engineering<br>
+            University of Sarajevo, Bosnia and Herzegovina
+          </address>
+          <p>
+            <a href="https://hcai.etf.unsa.ba/">Website of the lab</a><br>
+            <a href="https://hcai.etf.unsa.ba/team-members/amar-halilovic.html">My page at the lab</a><br>
+            Contact of the lab: <a href="mailto:senka.krivic@etf.unsa.ba">senka.krivic@etf.unsa.ba</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

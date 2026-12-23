@@ -19,28 +19,31 @@
   });
 })();
 
-// The link of the section in view is marked in the top bar.
+// On a narrow screen the links of the top bar open below it, with the button next to the name.
 (function () {
   "use strict";
-  if (!("IntersectionObserver" in window)) return;
-  var links = {};
-  document.querySelectorAll(".nav a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      Object.keys(links).forEach(function (id) {
-        if (id === entry.target.id) links[id].setAttribute("aria-current", "true");
-        else links[id].removeAttribute("aria-current");
-      });
-    });
-  }, { rootMargin: "-25% 0px -70% 0px" });
-  Object.keys(links).forEach(function (id) {
-    var section = document.getElementById(id);
-    if (section) observer.observe(section);
+  var button = document.getElementById("menu-toggle");
+  var nav = document.getElementById("site-nav");
+  if (!button || !nav) return;
+  button.hidden = false;
+
+  function set(open) {
+    nav.classList.toggle("is-open", open);
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+    button.setAttribute("aria-label", open ? "Hide the pages" : "Show the pages");
+  }
+  button.addEventListener("click", function () { set(!nav.classList.contains("is-open")); });
+  nav.addEventListener("click", function (event) { if (event.target.closest("a")) set(false); });
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    if (nav.classList.contains("is-open")) { set(false); button.focus(); }
+    // The menu of papers opens while a link in it has the focus, so Escape takes the focus away.
+    else if (document.activeElement && document.activeElement.closest(".has-menu")) document.activeElement.blur();
   });
 })();
 
 // The search field above the publications shows the entries that hold every word typed.
+// The abstract and the BibTeX entry of a publication count as its text, also while they are closed.
 (function () {
   "use strict";
   var tools = document.getElementById("pub-tools");
@@ -73,16 +76,39 @@
   update();
 })();
 
-// The button next to the e-mail address copies it.
+// The buttons "Abs" and "Bib" of a publication open its abstract and its BibTeX entry, one at a time.
 (function () {
   "use strict";
-  var button = document.getElementById("copy-mail");
-  if (!button || !navigator.clipboard) return;
-  button.hidden = false;
-  button.addEventListener("click", function () {
-    navigator.clipboard.writeText(button.getAttribute("data-copy")).then(function () {
-      button.textContent = "Copied";
-      window.setTimeout(function () { button.textContent = "Copy"; }, 1600);
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".tag[data-panel]"));
+  buttons.forEach(function (button) {
+    var panel = document.getElementById(button.getAttribute("data-panel"));
+    if (!panel) return;
+    button.hidden = false;
+    button.addEventListener("click", function () {
+      var open = panel.hidden;
+      Array.prototype.forEach.call(button.closest(".pub").querySelectorAll(".tag[data-panel]"), function (other) {
+        document.getElementById(other.getAttribute("data-panel")).hidden = true;
+        other.setAttribute("aria-expanded", "false");
+      });
+      panel.hidden = !open;
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+})();
+
+// A button "Copy" copies the text in data-copy, or the text of the element named in data-copy-from.
+(function () {
+  "use strict";
+  if (!navigator.clipboard) return;
+  Array.prototype.forEach.call(document.querySelectorAll(".copy"), function (button) {
+    button.hidden = false;
+    button.addEventListener("click", function () {
+      var source = document.getElementById(button.getAttribute("data-copy-from") || "");
+      var text = source ? source.textContent : button.getAttribute("data-copy");
+      navigator.clipboard.writeText(text).then(function () {
+        button.textContent = "Copied";
+        window.setTimeout(function () { button.textContent = "Copy"; }, 1600);
+      });
     });
   });
 })();
@@ -99,14 +125,14 @@
       observer.unobserve(entry.target);
     });
   }, { rootMargin: "0px 0px -8% 0px" });
-  document.querySelectorAll(".section .body, .section h2, .demo, .year-group").forEach(function (part) {
+  document.querySelectorAll(".section .body, .section h2, .demo, .year-group, .cards > li, .paper-nav").forEach(function (part) {
     if (part.getBoundingClientRect().top < window.innerHeight) return;
     part.classList.add("reveal");
     observer.observe(part);
   });
 })();
 
-// The dots behind the introduction are brightest near the pointer.
+// The dots behind the head of the page are brightest near the pointer.
 (function () {
   "use strict";
   var hero = document.querySelector(".hero");
@@ -123,7 +149,7 @@
   });
 })();
 
-// The button that leads back to the top is shown once the introduction is out of view.
+// The button that leads back to the top is shown once the head of the page is out of view.
 (function () {
   "use strict";
   var button = document.getElementById("to-top");

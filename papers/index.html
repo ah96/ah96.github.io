@@ -1,0 +1,232 @@
+<!doctype html>
+<!-- This file is written by build.py from the files in content/. Change those, then run build.py. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Papers | Amar Halilovic</title>
+  <meta name="description" content="The papers of Amar Halilovic, each with a page of its own: abstract, links to publication, PDF and code, and BibTeX entry.">
+  <meta name="author" content="Amar Halilovic">
+  <link rel="canonical" href="https://ah96.github.io/papers/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Papers | Amar Halilovic">
+  <meta property="og:description" content="The papers of Amar Halilovic, each with a page of its own: abstract, links to publication, PDF and code, and BibTeX entry.">
+  <meta property="og:url" content="https://ah96.github.io/papers/">
+  <meta property="og:image" content="https://ah96.github.io/assets/portrait.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css?v=1496528e">
+  <script>
+    /* Set the stored colour theme before the first paint, so that the page does not flash. */
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="progress" aria-hidden="true"></div>
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../">Amar Halilovic</a>
+    <nav aria-label="Pages" id="site-nav">
+      <ul class="nav">
+        <li><a href="../">About</a></li>
+        <li><a href="../research/">Research</a></li>
+        <li><a href="../publications/">Publications</a></li>
+        <li class="has-menu"><a href="../papers/" aria-current="page">Papers<span class="caret" aria-hidden="true"></span></a>
+          <ul class="menu" aria-label="Selected papers">
+            <li><a href="../papers/adaptive-explanation-strategy-selection/"><span>Adaptive explanation strategies</span><span class="menu-venue">ICSR 2026</span></a></li>
+            <li><a href="../papers/affordance-based-explanations/"><span>Affordance-based explanations</span><span class="menu-venue">ICRA 2025</span></a></li>
+            <li><a href="../papers/planning-of-explanations/"><span>Planning of explanations</span><span class="menu-venue">ICRA 2024</span></a></li>
+            <li><a href="../papers/explanation-representation/"><span>Explanation representation</span><span class="menu-venue">TAHRI 2024</span></a></li>
+            <li><a href="../papers/hixron/"><span>HiXRoN framework</span><span class="menu-venue">HFR 2023</span></a></li>
+            <li><a href="../papers/robot-personality-explanations/"><span>Robot personality and explanations</span><span class="menu-venue">ICSR 2023</span></a></li>
+            <li><a href="../papers/visuo-textual-explanations/"><span>Visuo-textual explanations</span><span class="menu-venue">HRI 2023</span></a></li>
+            <li><a href="../papers/lime-local-path-plans/"><span>LIME for local path plans</span><span class="menu-venue">RAAD 2022</span></a></li>
+            <li><a class="menu-all" href="../papers/">All papers</a></li>
+          </ul>
+        </li>
+        <li><a href="../teaching/">Teaching</a></li>
+        <li><a href="../talks/">Talks</a></li>
+        <li><a href="../#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" type="button" id="menu-toggle" aria-label="Show the pages" aria-expanded="false" aria-controls="site-nav" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch between light and dark colours">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero hero-page" id="top">
+  <div class="wrap">
+    <p class="eyebrow">One page per paper</p>
+    <h1>Papers</h1>
+    <p class="lead">
+      Each paper has a page of its own, with the abstract, the links to the publication, the PDF and the code
+      where they exist, and the BibTeX entry.
+    </p>
+  </div>
+</section>
+
+<section class="section section-list">
+  <div class="wrap">
+    <ul class="cards">
+<li><a class="card" href="aa-shap/">
+  <span class="card-top"><span class="venue">Expert Systems</span><span class="card-year">2026</span></span>
+  <span class="card-title">AA-SHAP: Superpixel Affinity for Explainable Image Classification</span>
+  <span class="card-authors">Vahidin Hasić, Amar Halilovic, Senka Krivić</span>
+</a></li>
+<li><a class="card" href="preference-aware-explanations/">
+  <span class="card-top"><span class="venue">HRI 2026</span><span class="card-year">2026</span></span>
+  <span class="card-title">Simulating Preference-Aware Robot Explanations: A Probabilistic Perspective on When and How to Explain</span>
+  <span class="card-authors">Amar Halilovic, Senka Krivić</span>
+</a></li>
+<li><a class="card" href="adaptive-explanation-strategy-selection/">
+  <span class="card-top"><span class="venue">ICSR 2026</span><span class="card-year">2026</span></span>
+  <span class="card-title">Adaptive Explanation Strategy Selection Under Uncertain Human Responses</span>
+  <span class="card-authors">Amar Halilovic, Vahidin Hasić, Senka Krivić</span>
+</a></li>
+<li><a class="card" href="graph-decision-forest/">
+  <span class="card-top"><span class="venue">EvoApplications 2026</span><span class="card-year">2026</span></span>
+  <span class="card-title">Novel Explainable Graph–Decision Forest Framework for Interpretable Pancreatic Tumor Detection on CT Images</span>
+  <span class="card-authors">Pınar Karadayı-Ataş, Amar Halilovic</span>
+</a></li>
+<li><a class="card" href="mental-model-aware-retail-robots/">
+  <span class="card-top"><span class="venue">ICSR 2026 Workshop</span><span class="card-year">2026</span></span>
+  <span class="card-title">Mental-Model-Aware Retail Robots: Neuro-Symbolic Explainable Assistance for Trustworthy Human–Robot Commerce</span>
+  <span class="card-authors">Senka Krivić, Amar Halilovic, Diogo S. Carvalho, Salman Ahmad</span>
+</a></li>
+<li><a class="card" href="parametric-user-abstractions/">
+  <span class="card-top"><span class="venue">UMAP 2026 Workshop</span><span class="card-year">2026</span></span>
+  <span class="card-title">Parametric User Abstractions for Controllable and Adaptive Explanation in Human–Robot Interaction</span>
+  <span class="card-authors">Amar Halilovic, Vahidin Hasić, Senka Krivić</span>
+</a></li>
+<li><a class="card" href="explanation-driven-task-planning/">
+  <span class="card-top"><span class="venue">ICRA 2026 Workshop</span><span class="card-year">2026</span></span>
+  <span class="card-title">Explanation-Driven Task Planning Under Social Uncertainty</span>
+  <span class="card-authors">Amar Halilovic, Vahidin Hasić, Senka Krivić</span>
+</a></li>
+<li><a class="card" href="ontology-guided-affordance-explanations/">
+  <span class="card-top"><span class="venue">arXiv</span><span class="card-year">2026</span></span>
+  <span class="card-title">Ontology-Guided Reasoning for Affordance-Based Explanations of Robot Navigation</span>
+  <span class="card-authors">Amar Halilovic, Vahidin Hasić, Senka Krivić</span>
+</a></li>
+<li><a class="card" href="affordance-based-explanations/">
+  <span class="card-top"><span class="venue">ICRA 2025</span><span class="card-year">2025</span></span>
+  <span class="card-title">Affordance-Based Explanations of Robot Navigation</span>
+  <span class="card-authors">Amar Halilovic, Senka Krivić</span>
+</a></li>
+<li><a class="card" href="explainable-robot-navigation/">
+  <span class="card-top"><span class="venue">AAAI-25</span><span class="card-year">2025</span></span>
+  <span class="card-title">Explainable Robot Navigation</span>
+  <span class="card-authors">Amar Halilovic</span>
+</a></li>
+<li><a class="card" href="affordance-explanations-motion-planning/">
+  <span class="card-top"><span class="venue">AIRoV 2024</span><span class="card-year">2025</span></span>
+  <span class="card-title">Towards Affordance-Based Explanations of Robot Motion Planning</span>
+  <span class="card-authors">Amar Halilovic, Senka Krivić</span>
+</a></li>
+<li><a class="card" href="corrshap/">
+  <span class="card-top"><span class="venue">xAI 2025</span><span class="card-year">2025</span></span>
+  <span class="card-title">Superpixel Correlation for Explainable Image Classification</span>
+  <span class="card-authors">Vahidin Hasić, Amar Halilovic, Senka Krivić</span>
+</a></li>
+<li><a class="card" href="planning-of-explanations/">
+  <span class="card-top"><span class="venue">ICRA 2024</span><span class="card-year">2024</span></span>
+  <span class="card-title">Planning of Explanations for Robot Navigation</span>
+  <span class="card-authors">Amar Halilovic, Senka Krivić</span>
+</a></li>
+<li><a class="card" href="explanation-representation/">
+  <span class="card-top"><span class="venue">TAHRI 2024</span><span class="card-year">2024</span></span>
+  <span class="card-title">Exploring the Impact of Explanation Representation on User Satisfaction in Robot Navigation</span>
+  <span class="card-authors">Amar Halilovic, Vanchha Chandrayan, Senka Krivić</span>
+</a></li>
+<li><a class="card" href="hixron/">
+  <span class="card-top"><span class="venue">HFR 2023</span><span class="card-year">2024</span></span>
+  <span class="card-title">Towards a Holistic Framework for Explainable Robot Navigation</span>
+  <span class="card-authors">Amar Halilovic, Senka Krivić</span>
+</a></li>
+<li><a class="card" href="probabilistic-planning-of-explanations/">
+  <span class="card-top"><span class="venue">RSS 2024 Workshop</span><span class="card-year">2024</span></span>
+  <span class="card-title">Towards Probabilistic Planning of Explanations for Robot Navigation</span>
+  <span class="card-authors">Amar Halilovic, Senka Krivić, Gerard Canal</span>
+</a></li>
+<li><a class="card" href="lime-gan-explanations/">
+  <span class="card-top"><span class="venue">KDD 2024 Workshop</span><span class="card-year">2024</span></span>
+  <span class="card-title">Towards Fast Visual Explanations of Local Path Planning with LIME and GAN</span>
+  <span class="card-authors">Amar Halilovic, Senka Krivić</span>
+</a></li>
+<li><a class="card" href="planning-affordance-based-explanations/">
+  <span class="card-top"><span class="venue">MEi:CogSci 2024</span><span class="card-year">2024</span></span>
+  <span class="card-title">Framework for the Planning of Affordance-Based Explanations in Robot Path Planning</span>
+  <span class="card-authors">Amar Halilovic</span>
+</a></li>
+<li><a class="card" href="robot-explanation-identity/">
+  <span class="card-top"><span class="venue">arXiv</span><span class="card-year">2024</span></span>
+  <span class="card-title">Robot Explanation Identity</span>
+  <span class="card-authors">Amar Halilovic, Senka Krivić</span>
+</a></li>
+<li><a class="card" href="robot-personality-explanations/">
+  <span class="card-top"><span class="venue">ICSR 2023</span><span class="card-year">2023</span></span>
+  <span class="card-title">The Influence of a Robot&#x27;s Personality on Real-Time Explanations of Its Navigation</span>
+  <span class="card-authors">Amar Halilovic, Senka Krivić</span>
+</a></li>
+<li><a class="card" href="visuo-textual-explanations/">
+  <span class="card-top"><span class="venue">HRI 2023</span><span class="card-year">2023</span></span>
+  <span class="card-title">Visuo-Textual Explanations of a Robot&#x27;s Navigational Choices</span>
+  <span class="card-authors">Amar Halilovic, Felix Lindner</span>
+</a></li>
+<li><a class="card" href="understanding-path-planning-explanations/">
+  <span class="card-top"><span class="venue">arXiv</span><span class="card-year">2023</span></span>
+  <span class="card-title">Understanding Path Planning Explanations</span>
+  <span class="card-authors">Amar Halilovic, Senka Krivić</span>
+</a></li>
+<li><a class="card" href="lime-local-path-plans/">
+  <span class="card-top"><span class="venue">RAAD 2022</span><span class="card-year">2022</span></span>
+  <span class="card-title">Explaining Local Path Plans Using LIME</span>
+  <span class="card-authors">Amar Halilovic, Felix Lindner</span>
+</a></li>
+<li><a class="card" href="explanations-in-explanations-out/">
+  <span class="card-top"><span class="venue">ICDL 2021 Workshop</span><span class="card-year">2021</span></span>
+  <span class="card-title">Explanations in, Explanations out: Human-in-the-Loop Social Navigation Learning</span>
+  <span class="card-authors">Jakob Karalus, Amar Halilovic, Felix Lindner</span>
+</a></li>
+<li><a class="card" href="network-occupancy-optimization/">
+  <span class="card-top"><span class="venue">ECBS 2021</span><span class="card-year">2021</span></span>
+  <span class="card-title">Multi-Constrained Network Occupancy Optimization</span>
+  <span class="card-authors">Amar Halilovic, Nedim Zaimovic, Hamid Feyzmahdavian, Tiberiu Seceleanu</span>
+</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 Amar Halilovic</p>
+    <p>Last updated in December 2026. This site sets no cookies and loads nothing from other servers.</p>
+  </div>
+</footer>
+
+<a class="to-top" id="to-top" href="#top" aria-label="Back to the top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+</a>
+
+<script src="../assets/site.js?v=1496528e" defer></script>
+</body>
+</html>

@@ -1,0 +1,499 @@
+#!/usr/bin/env python3
+"""Writes the pages of the site from the files in content/.
+
+Run in this folder:  python3 build.py
+
+It needs Python 3.11 or later and nothing else. The pages it writes are part of the
+repository, since the site is served as plain files.
+"""
+
+import hashlib
+import html
+import json
+import sys
+import tomllib
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+CONTENT = ROOT / "content"
+SITE = "https://ah96.github.io/"
+OWNER = "Amar Halilovic"
+
+# The links of the top bar: key, label, address below the root of the site.
+NAV = [
+    ("about", "About", ""),
+    ("research", "Research", "research/"),
+    ("publications", "Publications", "publications/"),
+    ("papers", "Papers", "papers/"),
+    ("teaching", "Teaching", "teaching/"),
+    ("talks", "Talks", "talks/"),
+    ("contact", "Contact", "#contact"),
+]
+
+# Letters outside ASCII are written as LaTeX commands in a BibTeX entry.
+LATEX = {
+    "ć": r"{\'c}", "č": r"{\v{c}}", "š": r"{\v{s}}", "ž": r"{\v{z}}", "đ": r"{\dj}",
+    "ı": r"{\i}", "ş": r"{\c{s}}", "ö": r'{\"o}', "ü": r'{\"u}', "ä": r'{\"a}', "é": r"{\'e}",
+    "–": "--", "’": "'", "&": r"\&",
+}
+
+
+def esc(text):
+    return html.escape(str(text), quote=True)
+
+
+def fail(message):
+    sys.exit("build.py: " + message)
+
+
+# ---------------------------------------------------------------- publications
+
+def load_publications():
+    with open(CONTENT / "publications.toml", "rb") as handle:
+        pubs = tomllib.load(handle)["publication"]
+    seen = set()
+    for pub in pubs:
+        for key in ("slug", "year", "venue", "title", "authors", "where", "bibtex"):
+            if key not in pub:
+                fail("a publication lacks '%s': %s" % (key, pub.get("title", pub)))
+        if pub["slug"] in seen:
+            fail("the slug '%s' is used twice" % pub["slug"])
+        seen.add(pub["slug"])
+        if pub.get("selected") and not pub.get("menu"):
+            fail("'%s' is selected and needs a label 'menu'" % pub["slug"])
+    return pubs
+
+
+def to_latex(text, slug):
+    out = "".join(LATEX.get(char, char) for char in text)
+    if not out.isascii():
+        odd = sorted({char for char in out if not char.isascii()})
+        fail("no LaTeX command known for %s in '%s'. Add it to LATEX in build.py." % (" ".join(odd), slug))
+    return out
+
+
+def bibtex(pub):
+    extra = dict(pub["bibtex"])
+    kind = extra.pop("type")
+    key = extra.pop("key")
+    names = []
+    for author in pub["authors"]:
+        first, _, last = author.rpartition(" ")
+        names.append(last + ", " + first if first else last)
+    fields = [("title", pub["title"]), ("author", " and ".join(names))]
+    for name in ("journal", "booktitle", "series", "volume", "number", "pages", "publisher"):
+        if name in extra:
+            fields.append((name, extra.pop(name)))
+    fields.append(("year", str(pub["year"])))
+    plain = []
+    if pub.get("doi"):
+        plain.append(("doi", pub["doi"]))
+    if pub.get("arxiv"):
+        plain.append(("eprint", pub["arxiv"]))
+        plain.append(("archivePrefix", "arXiv"))
+        if not pub.get("doi") and "url" not in extra:
+            plain.append(("url", "https://arxiv.org/abs/" + pub["arxiv"]))
+    if "url" in extra:
+        plain.append(("url", extra.pop("url")))
+    fields += [(name, value) for name, value in extra.items()]
+    width = max(len(name) for name, _ in fields + plain)
+    lines = ["@%s{%s," % (kind, key)]
+    for name, value in fields:
+        lines.append("  %s = {%s}," % (name.ljust(width), to_latex(value, pub["slug"])))
+    for name, value in plain:
+        lines.append("  %s = {%s}," % (name.ljust(width), value))
+    lines[-1] = lines[-1].rstrip(",")
+    lines.append("}")
+    return "\n".join(lines)
+
+
+def link_items(pub, long_labels=False):
+    """The links of a publication as (label, address), the publication page first."""
+    items = []
+    if pub.get("doi"):
+        items.append(("Publication page" if long_labels else "DOI", "https://doi.org/" + pub["doi"]))
+    if pub.get("url"):
+        items.append((pub.get("url_label", "Publication page"), pub["url"]))
+    if pub.get("arxiv"):
+        items.append(("arXiv", "https://arxiv.org/abs/" + pub["arxiv"]))
+    pdf = pub.get("pdf") or ("https://arxiv.org/pdf/" + pub["arxiv"] if pub.get("arxiv") else None)
+    if pdf:
+        items.append(("PDF", pdf))
+    for key, label in (("code", "Code"), ("demo", "Demo"), ("video", "Video")):
+        if pub.get(key):
+            items.append((label, pub[key]))
+    return items
+
+
+def author_line(pub, link_owner=None):
+    parts = []
+    for author in pub["authors"]:
+        if author == OWNER:
+            parts.append('<a href="%s"><b>%s</b></a>' % (link_owner, esc(author)) if link_owner else "<b>%s</b>" % esc(author))
+        else:
+            parts.append(esc(author))
+    return ", ".join(parts)
+
+
+def paragraphs(text):
+    blocks = [" ".join(block.split()) for block in text.strip().split("\n\n")]
+    return "\n".join("<p>%s</p>" % esc(block) for block in blocks if block)
+
+
+def entry(pub, root):
+    """One publication in a list: badge, title, authors, venue, links, and the two parts that open."""
+    slug = pub["slug"]
+    page = "%spapers/%s/" % (root, slug)
+    links = []
+    panels = []
+    if pub.get("abstract"):
+        links.append('<button type="button" class="tag" data-panel="abs-%s" aria-expanded="false" aria-controls="abs-%s" hidden>Abs</button>' % (slug, slug))
+        panels.append('<div class="pub-panel" id="abs-%s" hidden>\n%s\n</div>' % (slug, paragraphs(pub["abstract"])))
+    for label, address in link_items(pub):
+        links.append('<a class="tag" href="%s">%s</a>' % (esc(address), esc(label)))
+    links.append('<button type="button" class="tag" data-panel="bib-%s" aria-expanded="false" aria-controls="bib-%s" hidden>Bib</button>' % (slug, slug))
+    panels.append('<div class="pub-panel" id="bib-%s" hidden><pre class="bib">%s</pre></div>' % (slug, esc(bibtex(pub))))
+    links.append('<a class="tag tag-page" href="%s">Page</a>' % page)
+    return "\n".join([
+        '<li class="pub" id="%s">' % slug,
+        '  <div class="pub-side"><span class="venue">%s</span></div>' % esc(pub["venue"]),
+        '  <div class="pub-main">',
+        '    <p class="title"><a href="%s">%s</a></p>' % (page, esc(pub["title"])),
+        '    <p class="authors">%s</p>' % author_line(pub),
+        '    <p class="where">%s</p>' % esc(pub["where"]),
+        '    <p class="pub-links">%s</p>' % " ".join(links),
+        "    " + "\n    ".join(panels),
+        "  </div>",
+        "</li>",
+    ])
+
+
+def selected_list(pubs, root):
+    chosen = [pub for pub in pubs if pub.get("selected")]
+    return '<ol class="pubs">\n%s\n</ol>' % "\n".join(entry(pub, root) for pub in chosen)
+
+
+# ---------------------------------------------------------------- the frame of every page
+
+MOON = '<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>'
+SUN = '<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>'
+BARS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
+ARROW_UP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>'
+
+
+def asset_version():
+    """A mark that changes with the stylesheet and the scripts, so that a browser fetches them anew."""
+    digest = hashlib.sha256()
+    for path in sorted((ROOT / "assets").rglob("*")):
+        if path.suffix in (".css", ".js"):
+            digest.update(path.read_bytes())
+    return digest.hexdigest()[:8]
+
+
+def top_bar(current, root, pubs):
+    items = []
+    for key, label, address in NAV:
+        href = (root + address) or "./"
+        here = ' aria-current="page"' if key == current else ""
+        if key != "papers":
+            items.append('<li><a href="%s"%s>%s</a></li>' % (href, here, label))
+            continue
+        rows = []
+        for pub in pubs:
+            if pub.get("selected"):
+                rows.append('<li><a href="%spapers/%s/"><span>%s</span><span class="menu-venue">%s</span></a></li>'
+                            % (root, pub["slug"], esc(pub["menu"]), esc(pub["venue"])))
+        rows.append('<li><a class="menu-all" href="%spapers/">All papers</a></li>' % root)
+        items.append('<li class="has-menu"><a href="%s"%s>%s<span class="caret" aria-hidden="true"></span></a>\n'
+                     '          <ul class="menu" aria-label="Selected papers">\n            %s\n          </ul>\n        </li>'
+                     % (href, here, label, "\n            ".join(rows)))
+    return """<header class="topbar">
+  <div class="progress" aria-hidden="true"></div>
+  <div class="wrap topbar-inner">
+    <a class="brand" href="%s">%s</a>
+    <nav aria-label="Pages" id="site-nav">
+      <ul class="nav">
+        %s
+      </ul>
+    </nav>
+    <button class="menu-toggle" type="button" id="menu-toggle" aria-label="Show the pages" aria-expanded="false" aria-controls="site-nav" hidden>%s</button>
+    <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch between light and dark colours">
+      %s
+      %s
+    </button>
+  </div>
+</header>""" % (root or "./", OWNER, "\n        ".join(items), BARS, MOON, SUN)
+
+
+def frame(*, path, title, description, body, current, pubs, version, scripts=("site.js",), head=""):
+    root = "../" * path.count("/")
+    today = date.today()
+    script_tags = "\n".join('<script src="%sassets/%s?v=%s" defer></script>' % (root, name, version) for name in scripts)
+    return """<!doctype html>
+<!-- This file is written by build.py from the files in content/. Change those, then run build.py. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content="{description}">
+  <meta name="author" content="{owner}">
+  <link rel="canonical" href="{site}{path}">
+
+  <meta property="og:type" content="{og_type}">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{description}">
+  <meta property="og:url" content="{site}{path}">
+  <meta property="og:image" content="{site}assets/portrait.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{root}assets/style.css?v={version}">
+  <script>
+    /* Set the stored colour theme before the first paint, so that the page does not flash. */
+    document.documentElement.classList.add("js");
+    try {{
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    }} catch (e) {{}}
+  </script>
+{head}</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+{top_bar}
+
+<main id="main">
+
+{body}
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© {year} {owner}</p>
+    <p>Last updated in {month}. This site sets no cookies and loads nothing from other servers.</p>
+  </div>
+</footer>
+
+<a class="to-top" id="to-top" href="#top" aria-label="Back to the top">
+  {arrow}
+</a>
+
+{scripts}
+</body>
+</html>
+""".format(title=esc(title), description=esc(description), owner=OWNER, site=SITE, path=path,
+           og_type="profile" if path == "" else "article" if path.startswith("papers/") and path != "papers/" else "website",
+           root=root, version=version, head=head, top_bar=top_bar(current, root, pubs), body=body.strip("\n"),
+           year=today.year, month=today.strftime("%B %Y"), arrow=ARROW_UP, scripts=script_tags)
+
+
+# ---------------------------------------------------------------- the pages
+
+def read_content(name):
+    """A file of content/: lines 'key: value' up to the first empty line, then the HTML of the page."""
+    text = (CONTENT / name).read_text(encoding="utf-8")
+    top, _, body = text.partition("\n\n")
+    meta = {}
+    for line in top.splitlines():
+        key, colon, value = line.partition(":")
+        if not colon:
+            fail("%s: the line '%s' at the top is not 'key: value'" % (name, line))
+        meta[key.strip()] = value.strip()
+    for key in ("path", "title", "description", "nav"):
+        if key not in meta:
+            fail("%s lacks '%s' at the top" % (name, key))
+    return meta, body
+
+
+def content_page(name, pubs, version):
+    meta, body = read_content(name)
+    path = meta["path"].strip("/")
+    path = path + "/" if path else ""
+    root = "../" * path.count("/")
+    body = body.replace("{{selected}}", selected_list(pubs, root)).replace("{{root}}", root)
+    head = ""
+    if meta.get("person"):
+        person = json.loads((CONTENT / meta["person"]).read_text(encoding="utf-8"))
+        head = '\n  <script type="application/ld+json">\n%s\n  </script>\n' % json.dumps(person, ensure_ascii=False, indent=2)
+    scripts = tuple(meta.get("scripts", "site.js").split())
+    return path, frame(path=path, title=meta["title"], description=meta["description"], body=body,
+                       current=meta["nav"], pubs=pubs, version=version, scripts=scripts, head=head)
+
+
+def publications_page(pubs, version):
+    root = "../"
+    years = sorted({pub["year"] for pub in pubs}, reverse=True)
+    groups = []
+    for year in years:
+        entries = "\n".join(entry(pub, root) for pub in pubs if pub["year"] == year)
+        groups.append('<div class="year-group">\n<h2 class="year">%d</h2>\n<ol class="pubs">\n%s\n</ol>\n</div>' % (year, entries))
+    body = """<section class="hero hero-page" id="top">
+  <div class="wrap">
+    <p class="eyebrow">{count} publications, {first} to {last}</p>
+    <h1>Publications</h1>
+    <p class="lead">
+      Peer-reviewed articles, conference and workshop papers, and preprints, newest first.
+      Citation counts are on
+      <a href="https://scholar.google.com/citations?user=FKQdHQkAAAAJ" rel="noopener">Google Scholar</a>.
+    </p>
+    <div class="pub-tools" id="pub-tools" hidden>
+      <label class="vh" for="pub-search">Search the publications</label>
+      <input type="search" id="pub-search" placeholder="Search by title, author, venue or year" autocomplete="off" spellcheck="false">
+      <p class="pub-count" id="pub-count" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-list" id="list">
+  <div class="wrap">
+{groups}
+    <p class="pub-none" id="pub-none" hidden>No publication matches the search.</p>
+  </div>
+</section>""".format(count=len(pubs), first=years[-1], last=years[0], groups="\n".join(groups))
+    return "publications/", frame(
+        path="publications/", title="Publications | " + OWNER, current="publications", pubs=pubs, version=version, body=body,
+        description="Publications of %s on explainable robot navigation and explainable AI, with abstracts, links, code and BibTeX entries." % OWNER)
+
+
+def papers_page(pubs, version):
+    cards = []
+    for pub in pubs:
+        cards.append("""<li><a class="card" href="{slug}/">
+  <span class="card-top"><span class="venue">{venue}</span><span class="card-year">{year}</span></span>
+  <span class="card-title">{title}</span>
+  <span class="card-authors">{authors}</span>
+</a></li>""".format(slug=pub["slug"], venue=esc(pub["venue"]), year=pub["year"], title=esc(pub["title"]),
+                    authors=esc(", ".join(pub["authors"]))))
+    body = """<section class="hero hero-page" id="top">
+  <div class="wrap">
+    <p class="eyebrow">One page per paper</p>
+    <h1>Papers</h1>
+    <p class="lead">
+      Each paper has a page of its own, with the abstract, the links to the publication, the PDF and the code
+      where they exist, and the BibTeX entry.
+    </p>
+  </div>
+</section>
+
+<section class="section section-list">
+  <div class="wrap">
+    <ul class="cards">
+{cards}
+    </ul>
+  </div>
+</section>""".format(cards="\n".join(cards))
+    return "papers/", frame(
+        path="papers/", title="Papers | " + OWNER, current="papers", pubs=pubs, version=version, body=body,
+        description="The papers of %s, each with a page of its own: abstract, links to publication, PDF and code, and BibTeX entry." % OWNER)
+
+
+def paper_page(pubs, index, version):
+    pub = pubs[index]
+    root = "../../"
+    slug = pub["slug"]
+    buttons = []
+    for position, (label, address) in enumerate(link_items(pub, long_labels=True)):
+        kind = "btn btn-primary" if position == 0 else "btn"
+        buttons.append('<li><a class="%s" href="%s">%s</a></li>' % (kind, esc(address), esc(label)))
+    buttons.append('<li><a class="btn" href="#cite">BibTeX</a></li>')
+    status = '<span class="status">%s</span>' % esc(pub["status"]) if pub.get("status") else ""
+
+    parts = ["""<section class="hero hero-page hero-paper" id="top">
+  <div class="wrap">
+    <p class="crumbs"><a href="{root}papers/">Papers</a><span aria-hidden="true">/</span><a href="{root}publications/#{slug}">Publications {year}</a></p>
+    <p class="badges"><span class="venue">{venue}</span>{status}</p>
+    <h1>{title}</h1>
+    <p class="paper-authors">{authors}</p>
+    <p class="paper-where">{where}</p>
+    <ul class="links" aria-label="Links of the paper">
+      {buttons}
+    </ul>
+  </div>
+</section>""".format(root=root, slug=slug, year=pub["year"], venue=esc(pub["venue"]), status=status, title=esc(pub["title"]),
+                     authors=author_line(pub, link_owner=root), where=esc(pub["where"]), buttons="\n      ".join(buttons))]
+
+    if pub.get("figure"):
+        if not (ROOT / "assets" / "papers" / pub["figure"]).is_file():
+            fail("'%s' names the figure %s, which is not in assets/papers/" % (slug, pub["figure"]))
+        caption = "<figcaption>%s</figcaption>" % esc(pub["figure_caption"]) if pub.get("figure_caption") else ""
+        parts.append("""<section class="section section-figure">
+  <div class="wrap">
+    <figure class="paper-figure"><img src="{root}assets/papers/{figure}" alt="{alt}" loading="lazy">{caption}</figure>
+  </div>
+</section>""".format(root=root, figure=esc(pub["figure"]), alt=esc(pub.get("figure_caption", "Figure of the paper")), caption=caption))
+
+    if pub.get("abstract"):
+        parts.append("""<section class="section" id="abstract">
+  <div class="wrap split">
+    <h2>Abstract</h2>
+    <div class="body abstract">
+{abstract}
+    </div>
+  </div>
+</section>""".format(abstract=paragraphs(pub["abstract"])))
+
+    parts.append("""<section class="section" id="cite">
+  <div class="wrap split">
+    <h2>Citation</h2>
+    <div class="body">
+      <div class="bib-box">
+        <button type="button" class="copy" data-copy-from="bibtex" hidden>Copy</button>
+        <pre class="bib" id="bibtex">{bibtex}</pre>
+      </div>
+    </div>
+  </div>
+</section>""".format(bibtex=esc(bibtex(pub))))
+
+    around = []
+    if index > 0:
+        newer = pubs[index - 1]
+        around.append('<a class="newer" href="../%s/"><span class="dir">Newer paper</span><span class="t">%s</span></a>' % (newer["slug"], esc(newer["title"])))
+    if index < len(pubs) - 1:
+        older = pubs[index + 1]
+        around.append('<a class="older" href="../%s/"><span class="dir">Older paper</span><span class="t">%s</span></a>' % (older["slug"], esc(older["title"])))
+    parts.append('<nav class="paper-nav wrap" aria-label="Other papers">\n  %s\n</nav>' % "\n  ".join(around))
+
+    if pub.get("abstract"):
+        description = " ".join(pub["abstract"].split())
+        if len(description) > 200:
+            description = description[:200].rsplit(" ", 1)[0] + " …"
+    else:
+        description = "%s. %s" % (", ".join(pub["authors"]), pub["where"])
+    path = "papers/%s/" % slug
+    return path, frame(path=path, title="%s | %s" % (pub["title"], OWNER), description=description,
+                       body="\n\n".join(parts), current="papers", pubs=pubs, version=version)
+
+
+def main():
+    pubs = load_publications()
+    version = asset_version()
+    pages = [content_page(path.name, pubs, version) for path in sorted(CONTENT.glob("*.html"))]
+    pages.append(publications_page(pubs, version))
+    pages.append(papers_page(pubs, version))
+    pages += [paper_page(pubs, index, version) for index in range(len(pubs))]
+
+    written = 0
+    for path, text in pages:
+        target = ROOT / path / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if not target.exists() or target.read_text(encoding="utf-8") != text:
+            target.write_text(text, encoding="utf-8")
+            written += 1
+    print("%d pages, %d written anew, version mark %s" % (len(pages), written, version))
+
+    # A folder in papers/ without a publication is left where it is and named, since it may hold files.
+    known = {pub["slug"] for pub in pubs}
+    for folder in sorted((ROOT / "papers").iterdir()):
+        if folder.is_dir() and folder.name not in known:
+            print("note: papers/%s/ belongs to no publication in content/publications.toml" % folder.name)
+
+
+if __name__ == "__main__":
+    main()

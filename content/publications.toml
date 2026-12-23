@@ -1,0 +1,633 @@
+# The publications of the site, newest first. One [[publication]] block each.
+# After a change run:  python3 build.py
+#
+# slug      name of the folder of the paper's page: papers/<slug>/
+# venue     the short label shown as a badge
+# where     the full venue line
+# doi, arxiv, url, pdf, code, demo, video     the links of the paper. Leave out what does not exist.
+# selected  true puts the paper on the start page and into the Papers menu, under the label "menu"
+# abstract  the abstract as published. Without it the page shows links and citation only.
+# figure, figure_caption     optional: an image in assets/papers/ shown on the page, and its caption
+# [publication.bibtex]       the fields of the BibTeX entry. Title, authors, year, DOI and arXiv number are added from above.
+
+[[publication]]
+slug = "aa-shap"
+year = 2026
+venue = "Expert Systems"
+title = "AA-SHAP: Superpixel Affinity for Explainable Image Classification"
+authors = ["Vahidin Hasić", "Amar Halilovic", "Senka Krivić"]
+where = "Expert Systems 43(9), e70376, 2026. Journal article."
+doi = "10.1111/exsy.70376"
+code = "https://github.com/vhasic/AA-SHAP"
+abstract = '''
+Explainable AI (XAI) is essential for building trust in Deep Neural Networks (DNNs). SHAP (SHapley
+Additive exPlanations) is a well-known XAI technique for attributing feature importance, but it
+struggles with exponential computational complexity as the number of features increases. Various
+approximation methods have been suggested, but they compromise SHAP's theoretical principles. We
+introduce AA-SHAP, a novel approach that derives superpixel affinity from the explained model's
+internals to identify and group superpixels. AA-SHAP constructs a relevance-consistency affinity
+between superpixel interdependence, enabling much faster SHAP calculations on a reduced set of
+meta-superpixels while outperforming previous methods in explanation faithfulness. Exact Shapley
+values are computed on the reduced meta-superpixel game, preserving all axiomatic guarantees within
+the aggregated feature space. Evaluated across multiple datasets, both convolutional and transformer
+classification architectures show that AA-SHAP produces more faithful attributions than competing
+methods while improving computational speed and maintaining SHAP's theoretical axioms. The source
+code is available at https://github.com/vhasic/AA-SHAP.
+'''
+[publication.bibtex]
+type = "article"
+key = "hasic2026aashap"
+journal = "Expert Systems"
+volume = "43"
+number = "9"
+pages = "e70376"
+publisher = "Wiley"
+
+[[publication]]
+slug = "preference-aware-explanations"
+year = 2026
+venue = "HRI 2026"
+title = "Simulating Preference-Aware Robot Explanations: A Probabilistic Perspective on When and How to Explain"
+authors = ["Amar Halilovic", "Senka Krivić"]
+where = "Companion Proceedings of the 21st ACM/IEEE International Conference on Human-Robot Interaction (HRI '26 Companion), ACM, 2026, pp. 706–710."
+doi = "10.1145/3776734.3794487"
+code = "https://github.com/ah96/pref_expl_sim"
+abstract = '''
+Robots increasingly provide explanations to support transparency in Human-Robot Interaction (HRI),
+yet users differ widely in how much explanation they prefer and when it is appropriate. We present a
+lightweight simulation framework in which a robot selects among explanation policies ranging from no
+explanation to norm-based, preference-based, and a Bayesian Adaptive (BA) policy that learns user
+preferences online while respecting normative expectations. Using synthetic user archetypes, we
+evaluate how these policies trade off utility, alignment, explanation cost, and regret. Results show
+that BA consistently achieves low regret across individual users while maintaining strong utility
+and alignment across diverse user archetypes. These findings motivate the development of
+preference-aware, uncertainty-driven explanation mechanisms for robust, adaptive robot communication
+in heterogeneous HRI settings.
+'''
+[publication.bibtex]
+type = "inproceedings"
+key = "halilovic2026simulating"
+booktitle = "Companion Proceedings of the 21st ACM/IEEE International Conference on Human-Robot Interaction"
+pages = "706--710"
+publisher = "ACM"
+
+[[publication]]
+slug = "adaptive-explanation-strategy-selection"
+year = 2026
+venue = "ICSR 2026"
+title = "Adaptive Explanation Strategy Selection Under Uncertain Human Responses"
+authors = ["Amar Halilovic", "Vahidin Hasić", "Senka Krivić"]
+where = "Proceedings of the 18th International Conference on Social Robotics (ICSR 2026), Springer Nature, 2026. Accepted, in press."
+status = "Accepted, in press"
+code = "https://github.com/ah96/adaptive-social-robot-explanations"
+selected = true
+menu = "Adaptive explanation strategies"
+abstract = '''
+Social robots often communicate explanations to justify their behavior. However, explanations are
+not universally beneficial because human responses vary with context, expectations, and individual
+preferences. Selecting whether and how to explain is, therefore, a decision problem under
+uncertainty. In this paper, we formalize explanation strategy selection as a stochastic interaction
+process in which communication actions influence downstream task outcomes through uncertain human
+responses. We introduce a Bayesian framework that models response uncertainty and enables online
+adaptation. To motivate this formulation, we report a controlled user study showing that the
+communication strategy affects user perceptions. We further present a simulation demonstrating that
+adaptive policies can outperform fixed strategies under heterogeneous response models. Overall, our
+results frame explanation as an adaptive social action rather than a static post-hoc justification,
+providing a principled foundation for long-term socially aware robot interaction.
+'''
+[publication.bibtex]
+type = "inproceedings"
+key = "halilovic2026adaptive"
+booktitle = "Proceedings of the 18th International Conference on Social Robotics (ICSR 2026)"
+publisher = "Springer Nature"
+note = "Accepted, in press"
+
+[[publication]]
+slug = "graph-decision-forest"
+year = 2026
+venue = "EvoApplications 2026"
+title = "Novel Explainable Graph–Decision Forest Framework for Interpretable Pancreatic Tumor Detection on CT Images"
+authors = ["Pınar Karadayı-Ataş", "Amar Halilovic"]
+where = "Applications of Evolutionary Computation (EvoApplications 2026), Springer, 2026, pp. 271–287."
+doi = "10.1007/978-3-032-23607-4_17"
+[publication.bibtex]
+type = "inproceedings"
+key = "karadayiatas2026novel"
+booktitle = "Applications of Evolutionary Computation"
+series = "Lecture Notes in Computer Science"
+pages = "271--287"
+publisher = "Springer"
+
+[[publication]]
+slug = "mental-model-aware-retail-robots"
+year = 2026
+venue = "ICSR 2026 Workshop"
+title = "Mental-Model-Aware Retail Robots: Neuro-Symbolic Explainable Assistance for Trustworthy Human–Robot Commerce"
+authors = ["Senka Krivić", "Amar Halilovic", "Diogo S. Carvalho", "Salman Ahmad"]
+where = "ASIMOV Workshop at the 18th International Conference on Social Robotics (ICSR 2026), 2026."
+code = "https://github.com/rezaillm/robot-retail-framework-icsr26-asimov"
+[publication.bibtex]
+type = "inproceedings"
+key = "krivic2026mental"
+booktitle = "ASIMOV Workshop at the 18th International Conference on Social Robotics (ICSR 2026)"
+
+[[publication]]
+slug = "parametric-user-abstractions"
+year = 2026
+venue = "UMAP 2026 Workshop"
+title = "Parametric User Abstractions for Controllable and Adaptive Explanation in Human–Robot Interaction"
+authors = ["Amar Halilovic", "Vahidin Hasić", "Senka Krivić"]
+where = "ParaAdapt: Parametric User Modeling & Adaptation for Navigating Complex Interactive Domains, in: Joint Proceedings of the ACM UMAP 2026 Workshops, CEUR Workshop Proceedings 4206, 2026, pp. 245–248."
+pdf = "https://ceur-ws.org/Vol-4206/ParaAdapt-1.pdf"
+abstract = '''
+Robots interacting with humans should adapt explanations to diverse user preferences. Many
+explanation approaches rely on fixed strategies or treat adaptation as part of a broader decision
+policy, which can make user modeling difficult to inspect. We propose parametric user abstraction, a
+structured representation in which each user is modeled through latent parameters encoding
+explanation preferences, context sensitivity, and dependencies between explanation attributes. These
+parameters serve as an interpretable control interface for selecting and constraining explanation
+generation. We ground the approach in a robot librarian scenario, where a robot assists visitors
+while encountering interruptions, delays, and failures that call for adaptive explanations.
+'''
+[publication.bibtex]
+type = "inproceedings"
+key = "halilovic2026parametric"
+booktitle = "Joint Proceedings of the ACM UMAP 2026 Workshops"
+series = "CEUR Workshop Proceedings"
+volume = "4206"
+pages = "245--248"
+url = "https://ceur-ws.org/Vol-4206/ParaAdapt-1.pdf"
+
+[[publication]]
+slug = "explanation-driven-task-planning"
+year = 2026
+venue = "ICRA 2026 Workshop"
+title = "Explanation-Driven Task Planning Under Social Uncertainty"
+authors = ["Amar Halilovic", "Vahidin Hasić", "Senka Krivić"]
+where = "ICRA 2026 Workshop on Bridging the Gap between Robot Learning and Human-Robot Interaction, 2026."
+[publication.bibtex]
+type = "inproceedings"
+key = "halilovic2026explanationdriven"
+booktitle = "ICRA 2026 Workshop on Bridging the Gap between Robot Learning and Human-Robot Interaction"
+
+[[publication]]
+slug = "ontology-guided-affordance-explanations"
+year = 2026
+venue = "arXiv"
+title = "Ontology-Guided Reasoning for Affordance-Based Explanations of Robot Navigation"
+authors = ["Amar Halilovic", "Vahidin Hasić", "Senka Krivić"]
+where = "arXiv preprint arXiv:2606.00117, 2026."
+arxiv = "2606.00117"
+abstract = '''
+This paper proposes ontology-guided reasoning for affordance-based explanations of robot navigation.
+In human environments, it is not sufficient for a robot to detect that its route is blocked. It must
+also reason about what nearby objects afford, which state changes are possible, and which of these
+changes would allow it to continue safely. We address this problem by representing nearby entities,
+their affordances, affordance states, and qualitative spatial relations in a local affordance
+ontology and by evaluating hypothetical object–affordance state changes as candidate explanation
+factors. This yields explanations that are not only semantically grounded but also actionable. We
+instantiate the approach in a lightweight benchmark centered on a robot librarian scenario and
+evaluate it on procedurally generated navigation cases. The results show that ontology-guided
+reasoning identifies relevant explanation factors more accurately than a semantic-only baseline and
+remains robust as semantic clutter increases. Overall, the paper argues that affordance ontologies
+can serve not merely as semantic descriptions of the environment, but as reasoning foundations for
+explainability and reliable robot autonomy.
+'''
+[publication.bibtex]
+type = "misc"
+key = "halilovic2026ontology"
+
+[[publication]]
+slug = "affordance-based-explanations"
+year = 2025
+venue = "ICRA 2025"
+title = "Affordance-Based Explanations of Robot Navigation"
+authors = ["Amar Halilovic", "Senka Krivić"]
+where = "2025 IEEE International Conference on Robotics and Automation (ICRA 2025), IEEE, 2025, pp. 13523–13529."
+doi = "10.1109/ICRA55743.2025.11128010"
+code = "https://github.com/ah96/affordance_based_explanations"
+selected = true
+menu = "Affordance-based explanations"
+abstract = '''
+This paper introduces affordance-based explanations of robot navigational decisions. The rationale
+behind affordance-based explanations draws on the theory of affordances, a principle rooted in
+ecological psychology that describes potential actions the objects in the environment offer to the
+robot. We demonstrate how affordances can be incorporated into visual and textual explanations for
+common robot navigation and path-planning scenarios. Furthermore, we formalize and categorize the
+concept of affordance-based explanations and connect it to existing explanation types in robotics.
+We present the results of a user study that shows participants to be, on average, highly satisfied
+with visual-textual, i.e., multimodal, affordance-based explanations of robot navigation.
+Furthermore, we investigate the complexity of different types of textual affordance-based
+explanations. Our research contributes to the expanding domain of explainable robotics, focusing on
+explaining robot actions in navigation.
+'''
+[publication.bibtex]
+type = "inproceedings"
+key = "halilovic2025affordance"
+booktitle = "2025 IEEE International Conference on Robotics and Automation (ICRA)"
+pages = "13523--13529"
+publisher = "IEEE"
+
+[[publication]]
+slug = "explainable-robot-navigation"
+year = 2025
+venue = "AAAI-25"
+title = "Explainable Robot Navigation"
+authors = ["Amar Halilovic"]
+where = "Proceedings of the AAAI Conference on Artificial Intelligence 39(28), AAAI-25 Doctoral Consortium Track, 2025, pp. 29261–29262."
+doi = "10.1609/aaai.v39i28.35208"
+pdf = "https://ojs.aaai.org/index.php/AAAI/article/download/35208/37363"
+abstract = '''
+As the use of autonomous mobile robots expands into dynamic and complex environments, the need for
+them to provide understandable explanations for their actions becomes crucial. This thesis addresses
+the challenge of developing explainability for robot navigation by leveraging a hybrid model that
+combines machine learning techniques with symbolic reasoning methods. Furthermore, the thesis
+explores the modeling of human explanation preferences and the impact of different explanation
+attributes on explanation recipients' understanding, satisfaction, and trust. The goal is to
+integrate different explanation aspects and approaches into a unified framework to support
+explainable navigation in robotics.
+'''
+[publication.bibtex]
+type = "article"
+key = "halilovic2025explainable"
+journal = "Proceedings of the AAAI Conference on Artificial Intelligence"
+volume = "39"
+number = "28"
+pages = "29261--29262"
+
+[[publication]]
+slug = "affordance-explanations-motion-planning"
+year = 2025
+venue = "AIRoV 2024"
+title = "Towards Affordance-Based Explanations of Robot Motion Planning"
+authors = ["Amar Halilovic", "Senka Krivić"]
+where = "Proceedings of the Austrian Symposium on AI, Robotics, and Vision (AIRoV 2024), innsbruck university press, 2025, pp. 283–293."
+doi = "10.15203/99106-150-2-52"
+[publication.bibtex]
+type = "inproceedings"
+key = "halilovic2025towards"
+booktitle = "Proceedings of the Austrian Symposium on AI, Robotics, and Vision (AIRoV 2024)"
+pages = "283--293"
+publisher = "innsbruck university press"
+
+[[publication]]
+slug = "corrshap"
+year = 2025
+venue = "xAI 2025"
+title = "Superpixel Correlation for Explainable Image Classification"
+authors = ["Vahidin Hasić", "Amar Halilovic", "Senka Krivić"]
+where = "Explainable Artificial Intelligence (3rd World Conference on eXplainable Artificial Intelligence, xAI 2025), Springer, 2025, pp. 27–44."
+doi = "10.1007/978-3-032-08330-2_2"
+pdf = "https://link.springer.com/content/pdf/10.1007/978-3-032-08330-2_2.pdf"
+code = "https://github.com/vhasic/CorrSHAP"
+abstract = '''
+Explainable AI (XAI) is essential for fostering trust in the predictions of deep neural networks
+(DNNs), especially within the domain of image classification. SHAP (SHapley Additive exPlanations),
+a theoretically sound method rooted in game theory, stands as a prominent XAI technique for
+attributing feature importance. However, SHAP’s inherent computational complexity, which grows
+exponentially with the number of features, restricts its practical application. Although numerous
+approximation methods have been proposed, they often deviate from the original SHAP formulation,
+potentially sacrificing accuracy and theoretical fidelity. In this paper, we introduce CorrSHAP, a
+novel approach that leverages image superpixel correlations to significantly accelerate SHAP value
+estimation while preserving the rigor of the original formulation. CorrSHAP efficiently quantifies
+the interdependence of superpixels within an image, enabling the SHAP calculation to consider only
+interdependent superpixel combinations. This targeted approach significantly reduces the
+computational burden without compromising the faithfulness of the explanation. Evaluation results
+demonstrate that CorrSHAP outperforms the comparable Monte Carlo SHAP method in explanation
+faithfulness, achieving this in a fraction of a second, with a 55-fold speed improvement. The source
+code is available on the link (https://github.com/vhasic/CorrSHAP).
+'''
+[publication.bibtex]
+type = "inproceedings"
+key = "hasic2025superpixel"
+booktitle = "Explainable Artificial Intelligence"
+series = "Communications in Computer and Information Science"
+pages = "27--44"
+publisher = "Springer"
+
+[[publication]]
+slug = "planning-of-explanations"
+year = 2024
+venue = "ICRA 2024"
+title = "Planning of Explanations for Robot Navigation"
+authors = ["Amar Halilovic", "Senka Krivić"]
+where = "2024 IEEE International Conference on Robotics and Automation (ICRA 2024), IEEE, 2024, pp. 5478–5484."
+doi = "10.1109/ICRA57147.2024.10611000"
+code = "https://github.com/ah96/explanation-planning-icra2024"
+selected = true
+menu = "Planning of explanations"
+abstract = '''
+The choices made by autonomous robots in social settings bear consequences for humans and their
+presumptions of robot behavior. Explanations can serve to alleviate detrimental impacts on humans
+and amplify their comprehension of robot decisions. We model the process of explanation generation
+for robot navigation as an automated planning problem considering different possible explanation
+attributes. Our visual and textual explanations of a robot’s navigation are influenced by the
+robot’s personality. Moreover, they account for different contextual, environmental, and spatial
+characteristics. We present the results of a user study demonstrating that users are more satisfied
+with multimodal than unimodal explanations. Additionally, our findings reveal low user satisfaction
+with explanations of a robot with extreme personality traits. In conclusion, we deliberate on
+potential future research directions and the associated constraints. Our work advocates for
+fostering socially adept and safe autonomous robot navigation.
+'''
+[publication.bibtex]
+type = "inproceedings"
+key = "halilovic2024planning"
+booktitle = "2024 IEEE International Conference on Robotics and Automation (ICRA)"
+pages = "5478--5484"
+publisher = "IEEE"
+
+[[publication]]
+slug = "explanation-representation"
+year = 2024
+venue = "TAHRI 2024"
+title = "Exploring the Impact of Explanation Representation on User Satisfaction in Robot Navigation"
+authors = ["Amar Halilovic", "Vanchha Chandrayan", "Senka Krivić"]
+where = "Proceedings of the 2024 International Symposium on Technological Advances in Human-Robot Interaction (TAHRI 2024), ACM, 2024, pp. 1–9."
+doi = "10.1145/3648536.3648537"
+pdf = "https://dl.acm.org/doi/pdf/10.1145/3648536.3648537"
+code = "https://github.com/ah96/explanation-representation-tahri2024"
+selected = true
+menu = "Explanation representation"
+abstract = '''
+The decisions made by autonomous robots hold substantial influence over how humans perceive their
+behavior. One way to alleviate potential negative impressions of such decisions by humans and
+enhance human comprehension of them is through explaining. We introduce visual and textual
+explanations integrated into robot navigation, considering the surrounding environmental context. To
+gauge the effectiveness of our approach, we conducted a comprehensive user study, assessing user
+satisfaction across different forms of explanation representation. Our empirical findings reveal a
+notable discrepancy in user satisfaction, with significantly higher levels observed for explanations
+that adopt a multimodal format, as opposed to those relying solely on unimodal representations.
+'''
+[publication.bibtex]
+type = "inproceedings"
+key = "halilovic2024exploring"
+booktitle = "Proceedings of the 2024 International Symposium on Technological Advances in Human-Robot Interaction"
+pages = "1--9"
+publisher = "ACM"
+
+[[publication]]
+slug = "hixron"
+year = 2024
+venue = "HFR 2023"
+title = "Towards a Holistic Framework for Explainable Robot Navigation"
+authors = ["Amar Halilovic", "Senka Krivić"]
+where = "Human-Friendly Robotics 2023 (16th International Workshop on Human-Friendly Robotics, HFR 2023), Springer, 2024, pp. 213–228."
+doi = "10.1007/978-3-031-55000-3_15"
+code = "https://github.com/ah96/hixron-hfr2023"
+selected = true
+menu = "HiXRoN framework"
+abstract = '''
+With the rising tendency to deploy autonomous robots, their navigational decisions will strongly
+influence humans. Robot navigation should be explainable to mitigate the undesirable effects of
+navigation faults and unexpectedness on people. To contribute to compliance between humans and
+autonomous robots, we present HiXRoN (Hierarchical eXplainable Robot Navigation)—a comprehensive
+hierarchical framework for explaining robot navigational choices. Besides providing explanations of
+robot navigation, our framework encompasses qualitative, quantitative, and temporal strategies for
+explanation conveyance. We further discuss its possibilities and limitations.
+'''
+[publication.bibtex]
+type = "inproceedings"
+key = "halilovic2024holistic"
+booktitle = "Human-Friendly Robotics 2023"
+series = "Springer Proceedings in Advanced Robotics"
+pages = "213--228"
+publisher = "Springer"
+
+[[publication]]
+slug = "probabilistic-planning-of-explanations"
+year = 2024
+venue = "RSS 2024 Workshop"
+title = "Towards Probabilistic Planning of Explanations for Robot Navigation"
+authors = ["Amar Halilovic", "Senka Krivić", "Gerard Canal"]
+where = "RSS 2024 Workshop on Unsolved Problems in Social Robot Navigation, 2024. arXiv:2411.05022."
+arxiv = "2411.05022"
+code = "https://github.com/ah96/explanation-planning-rss2024"
+abstract = '''
+In robotics, ensuring that autonomous systems are comprehensible and accountable to users is
+essential for effective human-robot interaction. This paper introduces a novel approach that
+integrates user-centered design principles directly into the core of robot path planning processes.
+We propose a probabilistic framework for automated planning of explanations for robot navigation,
+where the preferences of different users regarding explanations are probabilistically modeled to
+tailor the stochasticity of the real-world human-robot interaction and the communication of
+decisions of the robot and its actions towards humans. This approach aims to enhance the
+transparency of robot path planning and adapt to diverse user explanation needs by anticipating the
+types of explanations that will satisfy individual users.
+'''
+[publication.bibtex]
+type = "inproceedings"
+key = "halilovic2024probabilistic"
+booktitle = "RSS 2024 Workshop on Unsolved Problems in Social Robot Navigation"
+
+[[publication]]
+slug = "lime-gan-explanations"
+year = 2024
+venue = "KDD 2024 Workshop"
+title = "Towards Fast Visual Explanations of Local Path Planning with LIME and GAN"
+authors = ["Amar Halilovic", "Senka Krivić"]
+where = "KDD 2024 Workshop on Human-Interpretable AI, 2024."
+pdf = "https://ceur-ws.org/Vol-3841/Paper1.pdf"
+abstract = '''
+As robots become a more significant part of humans’ daily lives, bridging the gap between robot
+actions and human understanding of what robots do and how they make their decisions becomes
+challenging. We present an approach to local navigation explanation based on Local Interpretable
+Model-agnostic Explanations (LIME), a popular approach from the Explainable Artificial Intelligence
+(XAI) community for explaining individual predictions of black-box models. We show how LIME can be
+applied to a robot’s local path planner. Moreover, we show how the General Adversarial Network (GAN)
+can be trained and used for fast explanation generation. We also analyze the quality and runtime of
+GAN explanations and present a tool for visualizing these explanations online as the robot
+navigates.
+'''
+[publication.bibtex]
+type = "inproceedings"
+key = "halilovic2024fast"
+booktitle = "KDD 2024 Workshop on Human-Interpretable AI"
+series = "CEUR Workshop Proceedings"
+volume = "3841"
+url = "https://ceur-ws.org/Vol-3841/Paper1.pdf"
+
+[[publication]]
+slug = "planning-affordance-based-explanations"
+year = 2024
+venue = "MEi:CogSci 2024"
+title = "Framework for the Planning of Affordance-Based Explanations in Robot Path Planning"
+authors = ["Amar Halilovic"]
+where = "Proceedings of the MEi:CogSci Conference 18, 2024."
+url = "https://journals.phl.univie.ac.at/meicogsci/article/view/749"
+url_label = "Abstract"
+[publication.bibtex]
+type = "inproceedings"
+key = "halilovic2024framework"
+booktitle = "Proceedings of the MEi:CogSci Conference"
+volume = "18"
+url = "https://journals.phl.univie.ac.at/meicogsci/article/view/749"
+
+[[publication]]
+slug = "robot-explanation-identity"
+year = 2024
+venue = "arXiv"
+title = "Robot Explanation Identity"
+authors = ["Amar Halilovic", "Senka Krivić"]
+where = "arXiv preprint arXiv:2405.13841, 2024."
+arxiv = "2405.13841"
+abstract = '''
+To bring robots into human everyday life, their capacity for social interaction must increase. One
+way for robots to acquire social skills is by assigning them the concept of identity. This research
+focuses on the concept of Explanation Identity within the broader context of robots' roles in
+society, particularly their ability to interact socially and explain decisions. Explanation Identity
+refers to the combination of characteristics and approaches robots use to justify their actions to
+humans. Drawing from different technical and social disciplines, we introduce Explanation Identity
+as a multidisciplinary concept and discuss its importance in Human-Robot Interaction. Our
+theoretical framework highlights the necessity for robots to adapt their explanations to the user's
+context, demonstrating empathy and ethical integrity. This research emphasizes the dynamic nature of
+robot identity and guides the integration of explanation capabilities in social robots, aiming to
+improve user engagement and acceptance.
+'''
+[publication.bibtex]
+type = "misc"
+key = "halilovic2024identity"
+
+[[publication]]
+slug = "robot-personality-explanations"
+year = 2023
+venue = "ICSR 2023"
+title = "The Influence of a Robot's Personality on Real-Time Explanations of Its Navigation"
+authors = ["Amar Halilovic", "Senka Krivić"]
+where = "Social Robotics (15th International Conference on Social Robotics, ICSR 2023), Springer, 2023, pp. 133–147."
+doi = "10.1007/978-981-99-8718-4_12"
+code = "https://github.com/ah96/personality-explanations-icsr2023"
+selected = true
+menu = "Robot personality and explanations"
+abstract = '''
+Navigational decisions of autonomous robots in social environments impact humans and their
+expectations of robots' actions. Explanations can help mitigate adverse effects on humans and
+enhance their understanding of robots' decisions. We present real-time multi-modal explanations of a
+robot's navigation and model the influence of a robot's personality on it. Our approach considers
+the contextual background and spatial aspect of the robot environment. Our results show that the
+more extroverted the robot is, its explanations are less detailed and more often generated. Finally,
+we discuss potential avenues and constraints for future research. Our work promotes social and safe
+robot navigation.
+'''
+[publication.bibtex]
+type = "inproceedings"
+key = "halilovic2023influence"
+booktitle = "Social Robotics"
+series = "Lecture Notes in Computer Science"
+pages = "133--147"
+publisher = "Springer"
+
+[[publication]]
+slug = "visuo-textual-explanations"
+year = 2023
+venue = "HRI 2023"
+title = "Visuo-Textual Explanations of a Robot's Navigational Choices"
+authors = ["Amar Halilovic", "Felix Lindner"]
+where = "Companion of the 2023 ACM/IEEE International Conference on Human-Robot Interaction (HRI '23 Companion), ACM, 2023, pp. 531–535."
+doi = "10.1145/3568294.3580141"
+pdf = "https://dl.acm.org/doi/pdf/10.1145/3568294.3580141"
+code = "https://github.com/ah96/visuo-textual-explanations-hri2023"
+selected = true
+menu = "Visuo-textual explanations"
+abstract = '''
+With the rise in the number of robots in our daily lives, human-robot encounters will become more
+frequent. To improve human-robot interaction (HRI), people will require explanations of robots'
+actions, especially if they do something unexpected. Our focus is on robot navigation, where we
+explain why robots make specific navigational choices. Building on methods from the area of
+Explainable Artificial Intelligence (XAI), we employ a semantic map and techniques from the area of
+Qualitative Spatial Reasoning (QSR) to enrich visual explanations with knowledge-level spatial
+information. We outline how a robot can generate visual and textual explanations simultaneously and
+test our approach in simulation.
+'''
+[publication.bibtex]
+type = "inproceedings"
+key = "halilovic2023visuo"
+booktitle = "Companion of the 2023 ACM/IEEE International Conference on Human-Robot Interaction"
+pages = "531--535"
+publisher = "ACM"
+
+[[publication]]
+slug = "understanding-path-planning-explanations"
+year = 2023
+venue = "arXiv"
+title = "Understanding Path Planning Explanations"
+authors = ["Amar Halilovic", "Senka Krivić"]
+where = "arXiv preprint arXiv:2311.07132, 2023."
+arxiv = "2311.07132"
+abstract = '''
+Navigation is a must-have skill for any mobile robot. A core challenge in navigation is the need to
+account for an ample number of possible configurations of environment and navigation contexts. We
+claim that a mobile robot should be able to explain its navigational choices making its decisions
+understandable to humans. In this paper, we briefly present our approach to explaining navigational
+decisions of a robot through visual and textual explanations. We propose a user study to test the
+understandability and simplicity of the robot explanations and outline our further research agenda.
+'''
+[publication.bibtex]
+type = "misc"
+key = "halilovic2023understanding"
+
+[[publication]]
+slug = "lime-local-path-plans"
+year = 2022
+venue = "RAAD 2022"
+title = "Explaining Local Path Plans Using LIME"
+authors = ["Amar Halilovic", "Felix Lindner"]
+where = "Advances in Service and Industrial Robotics (31st International Conference on Robotics in Alpe-Adria Danube Region, RAAD 2022), Springer, 2022, pp. 106–113."
+doi = "10.1007/978-3-031-04870-8_13"
+code = "https://github.com/ah96/lime-path-explainer-raad2022"
+selected = true
+menu = "LIME for local path plans"
+abstract = '''
+As robots are becoming a more significant part of humans' daily life, there is a challenge to bridge
+the gap between robots' actions and humans' understanding of what robots are doing and how they make
+their decisions. We present an approach to local navigation explanation based on Local Interpretable
+Model-agnostic Explanations (LIME), a popular approach from the Explainable Artificial Intelligence
+(XAI) community for explaining individual predictions of black-box models. We show how LIME can be
+applied to a robot's local path planner. We experimentally evaluate the explanation method's
+runtime, quality, and robustness, and discuss implications for the robotic domain.
+'''
+[publication.bibtex]
+type = "inproceedings"
+key = "halilovic2022explaining"
+booktitle = "Advances in Service and Industrial Robotics"
+series = "Mechanisms and Machine Science"
+pages = "106--113"
+publisher = "Springer"
+
+[[publication]]
+slug = "explanations-in-explanations-out"
+year = 2021
+venue = "ICDL 2021 Workshop"
+title = "Explanations in, Explanations out: Human-in-the-Loop Social Navigation Learning"
+authors = ["Jakob Karalus", "Amar Halilovic", "Felix Lindner"]
+where = "ICDL 2021 Workshop on Human-Aligned Reinforcement Learning for Autonomous Agents and Robots, 2021."
+[publication.bibtex]
+type = "inproceedings"
+key = "karalus2021explanations"
+booktitle = "ICDL 2021 Workshop on Human-Aligned Reinforcement Learning for Autonomous Agents and Robots"
+
+[[publication]]
+slug = "network-occupancy-optimization"
+year = 2021
+venue = "ECBS 2021"
+title = "Multi-Constrained Network Occupancy Optimization"
+authors = ["Amar Halilovic", "Nedim Zaimovic", "Hamid Feyzmahdavian", "Tiberiu Seceleanu"]
+where = "7th Conference on the Engineering of Computer Based Systems (ECBS 2021), ACM, 2021, pp. 1–10."
+doi = "10.1145/3459960.3459964"
+code = "https://github.com/ah96/multi-constrained-network-occupancy-optimization"
+abstract = '''
+The greater the number of devices on a network, the higher load in the network, the more chance of a
+collision occurring, and the longer it takes to transmit a message. The size of load can be
+identified by measuring the network occupancy, hence it is desirable to minimize the latter. In this
+paper, we present an approach for network occupancy minimization by optimizing the packing process
+while satisfying multiple constraints. We formulate the minimization problem as a bin packing
+problem and we implement a modification of the Best-Fit Decreasing algorithm to find the optimal
+solution. The approach considers grouping signals that are sent to different destinations in the
+same package. The analysis is done on a medium-sized plant model, and different topologies are
+tested. The results show that the proposed solution lowers the network occupancy compared to a
+reference case.
+'''
+[publication.bibtex]
+type = "inproceedings"
+key = "halilovic2021multi"
+booktitle = "7th Conference on the Engineering of Computer Based Systems"
+pages = "1--10"
+publisher = "ACM"

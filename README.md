@@ -2,28 +2,37 @@
 
 Source of my personal website: <https://ah96.github.io/>
 
-It is one static page with my research topics, publications, teaching, talks and contact.
-Plain HTML, CSS and JavaScript. No build step, no tracking, nothing loaded from other servers.
+It is a small static site: a start page, and pages for research, publications, teaching and talks, plus one page for each paper.
+Plain HTML, CSS and JavaScript. No tracking, nothing loaded from other servers.
 
 ## Editing
 
+The pages are written by `build.py` from the files in `content/`. I change those files and run the script.
+A change made directly in `index.html` or in one of the folders `research/`, `publications/`, `papers/`, `teaching/` and `talks/` is lost at the next run.
+
 | What | Where |
 |---|---|
-| Text | `index.html` |
-| A new publication | copy one `<li class="pub">` block in `index.html` into the list of its year |
+| Text of the start page, the news and the contact | `content/home.html` |
+| Research, teaching, talks | `content/research.html`, `content/teaching.html`, `content/talks.html` |
+| A new publication | one `[[publication]]` block in `content/publications.toml`, at its place in the order. It then has its entry in the list, its card in the overview and its page `papers/<slug>/` |
+| The links of a paper (publication page, arXiv, PDF, code, demo, video) | the fields `doi`, `arxiv`, `url`, `pdf`, `code`, `demo`, `video` of its block |
+| The papers on the start page and in the Papers menu | `selected = true` and a short label `menu` in the block |
+| A figure on the page of a paper | the image goes to `assets/papers/`, its name to `figure`, its caption to `figure_caption` |
+| Top bar, footer, the form of the lists and of the paper pages | `build.py` |
 | Colours | the variables at the top of `assets/style.css` |
-| The robot scene in the Research section | `assets/demo.js`, `assets/demo-3d.js`, `assets/demo-2d.js` |
+| The robot scene on the start page | `assets/demo.js`, `assets/demo-3d.js`, `assets/demo-2d.js` |
 
-A push to `main` publishes the page.
+The fields of a publication are explained at the top of `content/publications.toml`.
+The BibTeX entry of a paper is put together from its block, so it is not written twice.
 
-After a change of `assets/style.css`, `assets/site.js` or one of the `assets/demo*.js` files, raise the number behind `?v=` at the three places in `index.html`. A browser keeps these files for ten minutes, and without a new number a visitor in that time gets the new page with the old style and scripts.
+A push to `main` publishes the site.
 
-## Preview
+## Commands
 
 | Command | Where | What it does |
 |---|---|---|
-| `python3 -m http.server 8000` | in this folder | Serves the page at <http://localhost:8000/>, with the robot scene in 3D. Ctrl-C stops it. |
-| open `index.html` in a browser | anywhere | Shows the page without a server. The robot scene then appears as a drawing, since a browser loads the 3D part only from a server. |
+| `python3 build.py` | in this folder | Writes all pages anew from `content/`. Needs Python 3.11 or later and nothing else. To undo a run, `git checkout` the pages. It also sets a new version mark behind `?v=` when the stylesheet or a script has changed, so that a browser does not keep the old files. |
+| `python3 -m http.server 8000` | in this folder | Serves the site at <http://localhost:8000/>, with the robot scene in 3D. Ctrl-C stops it. Opening `index.html` without a server shows the start page only, since the links to the other pages need the server. |
 | add `?scene=2d` to the address | in the browser | Shows the drawing in place of the 3D room, to check the fallback. |
 
 ## The robot scene

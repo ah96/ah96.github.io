@@ -1,16 +1,17 @@
 <!doctype html>
+<!-- This file is written by build.py from the files in content/. Change those, then run build.py. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Amar Halilovic | Explainable Robot Navigation</title>
-  <meta name="description" content="Amar Halilovic, PhD researcher at the Institute of Artificial Intelligence, Ulm University, and researcher at the HCAI Lab Sarajevo, works on explainable robot navigation. Research topics, publications, teaching and contact.">
+  <meta name="description" content="Amar Halilovic, PhD researcher at the Institute of Artificial Intelligence, Ulm University, and researcher at the HCAI Lab Sarajevo, works on explainable robot navigation. Research, publications, teaching and contact.">
   <meta name="author" content="Amar Halilovic">
   <link rel="canonical" href="https://ah96.github.io/">
 
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Amar Halilovic | Explainable Robot Navigation">
-  <meta property="og:description" content="PhD researcher at the Institute of Artificial Intelligence, Ulm University, and researcher at the HCAI Lab Sarajevo. Research topics, publications, teaching and contact.">
+  <meta property="og:description" content="Amar Halilovic, PhD researcher at the Institute of Artificial Intelligence, Ulm University, and researcher at the HCAI Lab Sarajevo, works on explainable robot navigation. Research, publications, teaching and contact.">
   <meta property="og:url" content="https://ah96.github.io/">
   <meta property="og:image" content="https://ah96.github.io/assets/portrait.jpg">
   <meta name="twitter:card" content="summary">
@@ -19,9 +20,10 @@
   <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css?v=2">
+  <link rel="stylesheet" href="assets/style.css?v=1496528e">
   <script>
     /* Set the stored colour theme before the first paint, so that the page does not flash. */
+    document.documentElement.classList.add("js");
     try {
       var t = localStorage.getItem("theme");
       if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
@@ -29,43 +31,60 @@
   </script>
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Amar Halilovic",
-    "alternateName": "Amar Halilović",
-    "url": "https://ah96.github.io/",
-    "image": "https://ah96.github.io/assets/portrait.jpg",
-    "jobTitle": "PhD researcher",
-    "affiliation": [
-      {
-        "@type": "CollegeOrUniversity",
-        "name": "Ulm University",
-        "department": { "@type": "Organization", "name": "Institute of Artificial Intelligence" }
-      },
-      {
-        "@type": "ResearchOrganization",
-        "name": "Human-Centered Artificial Intelligence Lab Sarajevo",
-        "alternateName": "HCAI Lab Sarajevo",
-        "url": "https://hcai.etf.unsa.ba/",
-        "parentOrganization": { "@type": "CollegeOrUniversity", "name": "University of Sarajevo" }
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Amar Halilovic",
+  "alternateName": "Amar Halilović",
+  "url": "https://ah96.github.io/",
+  "image": "https://ah96.github.io/assets/portrait.jpg",
+  "jobTitle": "PhD researcher",
+  "affiliation": [
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "Ulm University",
+      "department": {
+        "@type": "Organization",
+        "name": "Institute of Artificial Intelligence"
       }
-    ],
-    "alumniOf": [
-      { "@type": "CollegeOrUniversity", "name": "University of Sarajevo" },
-      { "@type": "CollegeOrUniversity", "name": "Mälardalen University" }
-    ],
-    "knowsAbout": ["Explainable AI", "Robotics", "Explainable robotics", "Robot navigation"],
-    "sameAs": [
-      "https://scholar.google.com/citations?user=FKQdHQkAAAAJ",
-      "https://orcid.org/0000-0002-2354-986X",
-      "https://dblp.org/pid/296/8164.html",
-      "https://www.researchgate.net/profile/Amar-Halilovic",
-      "https://github.com/ah96",
-      "https://www.uni-ulm.de/en/in/institute-of-artificial-intelligence/inst/team/amar-halilovic/",
-      "https://hcai.etf.unsa.ba/team-members/amar-halilovic.html"
-    ]
-  }
+    },
+    {
+      "@type": "ResearchOrganization",
+      "name": "Human-Centered Artificial Intelligence Lab Sarajevo",
+      "alternateName": "HCAI Lab Sarajevo",
+      "url": "https://hcai.etf.unsa.ba/",
+      "parentOrganization": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Sarajevo"
+      }
+    }
+  ],
+  "alumniOf": [
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "University of Sarajevo"
+    },
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "Mälardalen University"
+    }
+  ],
+  "knowsAbout": [
+    "Explainable AI",
+    "Robotics",
+    "Explainable robotics",
+    "Robot navigation"
+  ],
+  "sameAs": [
+    "https://scholar.google.com/citations?user=FKQdHQkAAAAJ",
+    "https://orcid.org/0000-0002-2354-986X",
+    "https://dblp.org/pid/296/8164.html",
+    "https://www.researchgate.net/profile/Amar-Halilovic",
+    "https://github.com/ah96",
+    "https://www.uni-ulm.de/en/in/institute-of-artificial-intelligence/inst/team/amar-halilovic/",
+    "https://hcai.etf.unsa.ba/team-members/amar-halilovic.html"
+  ]
+}
   </script>
 </head>
 
@@ -75,16 +94,31 @@
 <header class="topbar">
   <div class="progress" aria-hidden="true"></div>
   <div class="wrap topbar-inner">
-    <a class="brand" href="#top">Amar Halilovic</a>
-    <nav aria-label="Sections">
+    <a class="brand" href="./">Amar Halilovic</a>
+    <nav aria-label="Pages" id="site-nav">
       <ul class="nav">
-        <li><a href="#research">Research</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#teaching">Teaching</a></li>
-        <li><a href="#talks">Talks</a></li>
+        <li><a href="./" aria-current="page">About</a></li>
+        <li><a href="research/">Research</a></li>
+        <li><a href="publications/">Publications</a></li>
+        <li class="has-menu"><a href="papers/">Papers<span class="caret" aria-hidden="true"></span></a>
+          <ul class="menu" aria-label="Selected papers">
+            <li><a href="papers/adaptive-explanation-strategy-selection/"><span>Adaptive explanation strategies</span><span class="menu-venue">ICSR 2026</span></a></li>
+            <li><a href="papers/affordance-based-explanations/"><span>Affordance-based explanations</span><span class="menu-venue">ICRA 2025</span></a></li>
+            <li><a href="papers/planning-of-explanations/"><span>Planning of explanations</span><span class="menu-venue">ICRA 2024</span></a></li>
+            <li><a href="papers/explanation-representation/"><span>Explanation representation</span><span class="menu-venue">TAHRI 2024</span></a></li>
+            <li><a href="papers/hixron/"><span>HiXRoN framework</span><span class="menu-venue">HFR 2023</span></a></li>
+            <li><a href="papers/robot-personality-explanations/"><span>Robot personality and explanations</span><span class="menu-venue">ICSR 2023</span></a></li>
+            <li><a href="papers/visuo-textual-explanations/"><span>Visuo-textual explanations</span><span class="menu-venue">HRI 2023</span></a></li>
+            <li><a href="papers/lime-local-path-plans/"><span>LIME for local path plans</span><span class="menu-venue">RAAD 2022</span></a></li>
+            <li><a class="menu-all" href="papers/">All papers</a></li>
+          </ul>
+        </li>
+        <li><a href="teaching/">Teaching</a></li>
+        <li><a href="talks/">Talks</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
+    <button class="menu-toggle" type="button" id="menu-toggle" aria-label="Show the pages" aria-expanded="false" aria-controls="site-nav" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch between light and dark colours">
       <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
       <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
@@ -94,572 +128,426 @@
 
 <main id="main">
 
-  <!-- ============================================================ Introduction -->
-  <section class="hero" id="top">
-    <div class="wrap hero-grid">
-      <div class="hero-text">
-        <p class="eyebrow">Explainable AI and robotics</p>
-        <h1>Amar Halilovic</h1>
-        <p class="role">
-          PhD researcher at the Institute of Artificial Intelligence, Ulm University<br>
-          Researcher at the HCAI Lab Sarajevo, University of Sarajevo
-        </p>
-        <p class="lead">
-          I work on explainable robot navigation: methods that let an autonomous robot
-          communicate its path and motion planning decisions to the people around it.
-        </p>
-        <ul class="links" aria-label="Profiles">
-          <li><a class="btn btn-primary" href="mailto:amar.halilovic@uni-ulm.de">E-mail</a></li>
-          <li><a class="btn" href="https://scholar.google.com/citations?user=FKQdHQkAAAAJ" rel="me noopener">Google Scholar</a></li>
-          <li><a class="btn" href="https://orcid.org/0000-0002-2354-986X" rel="me noopener">ORCID</a></li>
-          <li><a class="btn" href="https://dblp.org/pid/296/8164.html" rel="me noopener">DBLP</a></li>
-          <li><a class="btn" href="https://www.researchgate.net/profile/Amar-Halilovic" rel="me noopener">ResearchGate</a></li>
-          <li><a class="btn" href="https://github.com/ah96" rel="me noopener">GitHub</a></li>
-        </ul>
-      </div>
-      <figure class="portrait">
+<!-- ============================================================ Introduction -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">Explainable AI and robotics</p>
+      <h1>Amar Halilovic</h1>
+      <p class="role">
+        PhD researcher at the Institute of Artificial Intelligence, Ulm University<br>
+        Researcher at the HCAI Lab Sarajevo, University of Sarajevo
+      </p>
+      <p class="lead">
+        I work on explainable robot navigation: methods that let an autonomous robot
+        communicate its path and motion planning decisions to the people around it.
+      </p>
+      <ul class="links" aria-label="Profiles">
+        <li><a class="btn btn-primary" href="mailto:amar.halilovic@uni-ulm.de">E-mail</a></li>
+        <li><a class="btn" href="https://scholar.google.com/citations?user=FKQdHQkAAAAJ" rel="me noopener">Google Scholar</a></li>
+        <li><a class="btn" href="https://orcid.org/0000-0002-2354-986X" rel="me noopener">ORCID</a></li>
+        <li><a class="btn" href="https://dblp.org/pid/296/8164.html" rel="me noopener">DBLP</a></li>
+        <li><a class="btn" href="https://www.researchgate.net/profile/Amar-Halilovic" rel="me noopener">ResearchGate</a></li>
+        <li><a class="btn" href="https://github.com/ah96" rel="me noopener">GitHub</a></li>
+      </ul>
+    </div>
+    <figure class="portrait">
+      <div class="portrait-frame">
         <img src="assets/portrait.jpg" width="560" height="560" alt="Portrait of Amar Halilovic">
-      </figure>
-    </div>
-  </section>
+      </div>
+      <figcaption>
+        Institute of Artificial Intelligence<br>
+        Ulm University, Germany
+      </figcaption>
+    </figure>
+  </div>
+</section>
 
-  <!-- ============================================================ About -->
-  <section class="section" id="about">
-    <div class="wrap split">
-      <h2>About</h2>
+<!-- ============================================================ About -->
+<section class="section" id="about">
+  <div class="wrap split">
+    <h2>About</h2>
+    <div class="body">
+      <p>
+        I have worked at the
+        <a href="https://www.uni-ulm.de/en/in/institute-of-artificial-intelligence/">Institute of Artificial Intelligence</a>
+        at Ulm University since April 2021. My field is explainable AI and robotics, and my main topic is
+        explainable robot navigation.
+      </p>
+      <p>
+        I am also a researcher at the
+        <a href="https://hcai.etf.unsa.ba/">Human-Centered Artificial Intelligence Lab Sarajevo</a>
+        (HCAI Lab Sarajevo), at the Faculty of Electrical Engineering of the University of Sarajevo.
+        The lab works on explainable AI, robot learning, human-agent interaction and responsible AI.
+      </p>
+      <p>
+        Before that I studied Electrical Engineering at the University of Sarajevo and Computer Science at
+        Mälardalen University, from 2015 to 2020, with a focus on control engineering, robotics and
+        computer vision.
+      </p>
+      <p>
+        My doctoral thesis has the title
+        <cite>Explainable Robot Navigation: Grounding, Planning, and Adapting Explanations</cite>.
+      </p>
+      <dl class="facts">
+        <div>
+          <dt>Research interests</dt>
+          <dd>
+            <ul class="chips">
+              <li>Explainable AI</li><li>Robotics</li><li>Explainable robotics</li>
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt>Methods and tools</dt>
+          <dd>
+            <ul class="chips">
+              <li>AI planning</li><li>Studies with people</li><li>TIAGo robot</li>
+              <li>ROS 2 and Nav2</li><li>Simulation</li><li>Vision-language models</li>
+            </ul>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ Research, with the robot scene -->
+<section class="section" id="research">
+  <div class="wrap">
+    <div class="split">
+      <h2>Research</h2>
       <div class="body">
         <p>
-          I have worked at the
-          <a href="https://www.uni-ulm.de/en/in/institute-of-artificial-intelligence/">Institute of Artificial Intelligence</a>
-          at Ulm University since April 2021. My field is explainable AI and robotics, and my main topic is
-          explainable robot navigation.
+          A robot that moves among people makes decisions that those people cannot see: it stops, waits or
+          takes another way. An explanation tells them why. Before a robot can give one, it has to settle
+          what to explain, in which form, when, and to whom.
         </p>
-        <p>
-          I am also a researcher at the
-          <a href="https://hcai.etf.unsa.ba/">Human-Centered Artificial Intelligence Lab Sarajevo</a>
-          (HCAI Lab Sarajevo), at the Faculty of Electrical Engineering of the University of Sarajevo.
-          The lab works on explainable AI, robot learning, human-agent interaction and responsible AI.
-        </p>
-        <p>
-          Before that I studied Electrical Engineering at the University of Sarajevo and Computer Science at
-          Mälardalen University, from 2015 to 2020, with a focus on control engineering, robotics and
-          computer vision.
-        </p>
-        <p>
-          My doctoral thesis has the title
-          <cite>Explainable Robot Navigation: Grounding, Planning, and Adapting Explanations</cite>.
-        </p>
-        <dl class="facts">
-          <div>
-            <dt>Research interests</dt>
-            <dd>
-              <ul class="chips">
-                <li>Explainable AI</li><li>Robotics</li><li>Explainable robotics</li>
-              </ul>
-            </dd>
-          </div>
-          <div>
-            <dt>Methods and tools</dt>
-            <dd>
-              <ul class="chips">
-                <li>AI planning</li><li>Studies with people</li><li>TIAGo robot</li>
-                <li>ROS 2 and Nav2</li><li>Simulation</li><li>Vision-language models</li>
-              </ul>
-            </dd>
-          </div>
-        </dl>
+        <p><a class="more" href="research/">The research question and the topics</a></p>
       </div>
     </div>
-  </section>
 
-  <!-- ============================================================ Research -->
-  <section class="section" id="research">
-    <div class="wrap">
-      <div class="split">
-        <h2>Research</h2>
-        <div class="body">
+    <div class="demo" id="demo">
+      <div class="demo-map" hidden>
+        <div class="demo-stage">
+          <canvas id="demo-canvas" class="demo-canvas" tabindex="0" role="application"
+                  aria-label="A room with a robot, a shelf, a table, a sofa, a person and chairs. The arrow keys move a marker over the floor. Enter puts a chair there or takes it away."></canvas>
+          <p class="demo-tip" id="demo-tip" aria-hidden="true"></p>
+          <div class="demo-turn">
+            <button type="button" id="demo-left" aria-label="Turn the room to the left">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5v4.6h4.6"/></svg>
+            </button>
+            <button type="button" id="demo-right" aria-label="Turn the room to the right">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5M19.5 4.5v4.6h-4.6"/></svg>
+            </button>
+            <button type="button" id="demo-reset" aria-label="Back to the first view">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9"/></svg>
+            </button>
+          </div>
+        </div>
+        <p class="demo-hint"><span class="only-3d">Drag to turn the room. </span>Click or tap the floor to put a chair in the robot's way. A click on a chair takes it away.</p>
+      </div>
+      <div class="demo-talk">
+        <p class="demo-title">Ask the robot</p>
+        <div class="dialogue" aria-live="polite">
+          <p class="say say-person" id="demo-question"><span class="who">Person</span><span class="t">Why did you stop?</span></p>
+          <p class="say say-robot" id="demo-reply"><span class="who">Robot</span><span class="t">A chair blocks my way to the shelf.</span></p>
+        </div>
+        <div class="demo-buttons" hidden>
+          <button type="button" class="btn btn-primary" id="demo-why">Why this way?</button>
+          <button type="button" class="btn btn-primary" id="demo-what">What can I do?</button>
+          <button type="button" class="btn btn-primary" id="demo-far">How far is it?</button>
+          <button type="button" class="btn btn-primary" id="demo-see">What do you detect?</button>
+        </div>
+        <p class="demo-label" hidden>Send the robot to</p>
+        <div class="demo-buttons demo-small" hidden>
+          <button type="button" class="btn" data-place="shelf">Shelf</button>
+          <button type="button" class="btn" data-place="table">Table</button>
+          <button type="button" class="btn" data-place="sofa">Sofa</button>
+          <button type="button" class="btn" data-place="person">Person</button>
+          <button type="button" class="btn" data-place="dock">Dock</button>
+        </div>
+        <p class="demo-label" hidden>Scene</p>
+        <div class="demo-buttons demo-small" hidden>
+          <button type="button" class="btn" id="demo-pause">Pause</button>
+          <button type="button" class="btn" id="demo-clear">Remove all chairs</button>
+          <button type="button" class="btn" id="demo-view" aria-pressed="true">Scan and plan</button>
+        </div>
+        <p class="demo-note" hidden>
+          An illustration of the idea. The robot plans its way on a grid of cells. Every answer is derived
+          from that plan and from what its laser scanner detects.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ News -->
+<!-- To add a piece of news, copy one <li> block to the top of the list. -->
+<section class="section" id="news">
+  <div class="wrap split">
+    <h2>News</h2>
+    <div class="body">
+      <ul class="events">
+        <li>
+          <span class="when">November 2026</span>
+          <span class="what">Guest lecture <cite>Ethical AI and Robotics</cite> in the Responsible AI course at the Faculty of Electrical Engineering, University of Sarajevo.</span>
+        </li>
+        <li>
+          <span class="when">July 2026</span>
+          <span class="what">The article <a href="papers/aa-shap/">AA-SHAP: Superpixel Affinity for Explainable Image Classification</a> is published in Expert Systems.</span>
+        </li>
+        <li>
+          <span class="when">May 2026</span>
+          <span class="what">New preprint on arXiv: <a href="papers/ontology-guided-affordance-explanations/">Ontology-Guided Reasoning for Affordance-Based Explanations of Robot Navigation</a>.</span>
+        </li>
+        <li>
+          <span class="when">March 2026</span>
+          <span class="what">The paper <a href="papers/preference-aware-explanations/">Simulating Preference-Aware Robot Explanations</a> is published in the Companion Proceedings of HRI 2026.</span>
+        </li>
+        <li>
+          <span class="when">June 2025</span>
+          <span class="what"><a href="https://aihub.org/2025/06/10/interview-with-amar-halilovic-explainable-ai-for-robotics/">Interview with AIhub</a> on explainable AI for robotics, in a series of interviews with participants of the AAAI/SIGAI Doctoral Consortium.</span>
+        </li>
+        <li>
+          <span class="when">January 2025</span>
+          <span class="what">Invited talk on explainable robot navigation at the Reasoning and Planning Group, King's College London.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ Selected publications -->
+<!-- The list is written by build.py: the publications with "selected = true" in content/publications.toml. -->
+<section class="section" id="selected">
+  <div class="wrap split">
+    <h2>Selected publications</h2>
+    <div class="body body-wide">
+      <ol class="pubs">
+<li class="pub" id="adaptive-explanation-strategy-selection">
+  <div class="pub-side"><span class="venue">ICSR 2026</span></div>
+  <div class="pub-main">
+    <p class="title"><a href="papers/adaptive-explanation-strategy-selection/">Adaptive Explanation Strategy Selection Under Uncertain Human Responses</a></p>
+    <p class="authors"><b>Amar Halilovic</b>, Vahidin Hasić, Senka Krivić</p>
+    <p class="where">Proceedings of the 18th International Conference on Social Robotics (ICSR 2026), Springer Nature, 2026. Accepted, in press.</p>
+    <p class="pub-links"><button type="button" class="tag" data-panel="abs-adaptive-explanation-strategy-selection" aria-expanded="false" aria-controls="abs-adaptive-explanation-strategy-selection" hidden>Abs</button> <a class="tag" href="https://github.com/ah96/adaptive-social-robot-explanations">Code</a> <button type="button" class="tag" data-panel="bib-adaptive-explanation-strategy-selection" aria-expanded="false" aria-controls="bib-adaptive-explanation-strategy-selection" hidden>Bib</button> <a class="tag tag-page" href="papers/adaptive-explanation-strategy-selection/">Page</a></p>
+    <div class="pub-panel" id="abs-adaptive-explanation-strategy-selection" hidden>
+<p>Social robots often communicate explanations to justify their behavior. However, explanations are not universally beneficial because human responses vary with context, expectations, and individual preferences. Selecting whether and how to explain is, therefore, a decision problem under uncertainty. In this paper, we formalize explanation strategy selection as a stochastic interaction process in which communication actions influence downstream task outcomes through uncertain human responses. We introduce a Bayesian framework that models response uncertainty and enables online adaptation. To motivate this formulation, we report a controlled user study showing that the communication strategy affects user perceptions. We further present a simulation demonstrating that adaptive policies can outperform fixed strategies under heterogeneous response models. Overall, our results frame explanation as an adaptive social action rather than a static post-hoc justification, providing a principled foundation for long-term socially aware robot interaction.</p>
+</div>
+    <div class="pub-panel" id="bib-adaptive-explanation-strategy-selection" hidden><pre class="bib">@inproceedings{halilovic2026adaptive,
+  title     = {Adaptive Explanation Strategy Selection Under Uncertain Human Responses},
+  author    = {Halilovic, Amar and Hasi{\&#x27;c}, Vahidin and Krivi{\&#x27;c}, Senka},
+  booktitle = {Proceedings of the 18th International Conference on Social Robotics (ICSR 2026)},
+  publisher = {Springer Nature},
+  year      = {2026},
+  note      = {Accepted, in press}
+}</pre></div>
+  </div>
+</li>
+<li class="pub" id="affordance-based-explanations">
+  <div class="pub-side"><span class="venue">ICRA 2025</span></div>
+  <div class="pub-main">
+    <p class="title"><a href="papers/affordance-based-explanations/">Affordance-Based Explanations of Robot Navigation</a></p>
+    <p class="authors"><b>Amar Halilovic</b>, Senka Krivić</p>
+    <p class="where">2025 IEEE International Conference on Robotics and Automation (ICRA 2025), IEEE, 2025, pp. 13523–13529.</p>
+    <p class="pub-links"><button type="button" class="tag" data-panel="abs-affordance-based-explanations" aria-expanded="false" aria-controls="abs-affordance-based-explanations" hidden>Abs</button> <a class="tag" href="https://doi.org/10.1109/ICRA55743.2025.11128010">DOI</a> <a class="tag" href="https://github.com/ah96/affordance_based_explanations">Code</a> <button type="button" class="tag" data-panel="bib-affordance-based-explanations" aria-expanded="false" aria-controls="bib-affordance-based-explanations" hidden>Bib</button> <a class="tag tag-page" href="papers/affordance-based-explanations/">Page</a></p>
+    <div class="pub-panel" id="abs-affordance-based-explanations" hidden>
+<p>This paper introduces affordance-based explanations of robot navigational decisions. The rationale behind affordance-based explanations draws on the theory of affordances, a principle rooted in ecological psychology that describes potential actions the objects in the environment offer to the robot. We demonstrate how affordances can be incorporated into visual and textual explanations for common robot navigation and path-planning scenarios. Furthermore, we formalize and categorize the concept of affordance-based explanations and connect it to existing explanation types in robotics. We present the results of a user study that shows participants to be, on average, highly satisfied with visual-textual, i.e., multimodal, affordance-based explanations of robot navigation. Furthermore, we investigate the complexity of different types of textual affordance-based explanations. Our research contributes to the expanding domain of explainable robotics, focusing on explaining robot actions in navigation.</p>
+</div>
+    <div class="pub-panel" id="bib-affordance-based-explanations" hidden><pre class="bib">@inproceedings{halilovic2025affordance,
+  title     = {Affordance-Based Explanations of Robot Navigation},
+  author    = {Halilovic, Amar and Krivi{\&#x27;c}, Senka},
+  booktitle = {2025 IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {13523--13529},
+  publisher = {IEEE},
+  year      = {2025},
+  doi       = {10.1109/ICRA55743.2025.11128010}
+}</pre></div>
+  </div>
+</li>
+<li class="pub" id="planning-of-explanations">
+  <div class="pub-side"><span class="venue">ICRA 2024</span></div>
+  <div class="pub-main">
+    <p class="title"><a href="papers/planning-of-explanations/">Planning of Explanations for Robot Navigation</a></p>
+    <p class="authors"><b>Amar Halilovic</b>, Senka Krivić</p>
+    <p class="where">2024 IEEE International Conference on Robotics and Automation (ICRA 2024), IEEE, 2024, pp. 5478–5484.</p>
+    <p class="pub-links"><button type="button" class="tag" data-panel="abs-planning-of-explanations" aria-expanded="false" aria-controls="abs-planning-of-explanations" hidden>Abs</button> <a class="tag" href="https://doi.org/10.1109/ICRA57147.2024.10611000">DOI</a> <a class="tag" href="https://github.com/ah96/explanation-planning-icra2024">Code</a> <button type="button" class="tag" data-panel="bib-planning-of-explanations" aria-expanded="false" aria-controls="bib-planning-of-explanations" hidden>Bib</button> <a class="tag tag-page" href="papers/planning-of-explanations/">Page</a></p>
+    <div class="pub-panel" id="abs-planning-of-explanations" hidden>
+<p>The choices made by autonomous robots in social settings bear consequences for humans and their presumptions of robot behavior. Explanations can serve to alleviate detrimental impacts on humans and amplify their comprehension of robot decisions. We model the process of explanation generation for robot navigation as an automated planning problem considering different possible explanation attributes. Our visual and textual explanations of a robot’s navigation are influenced by the robot’s personality. Moreover, they account for different contextual, environmental, and spatial characteristics. We present the results of a user study demonstrating that users are more satisfied with multimodal than unimodal explanations. Additionally, our findings reveal low user satisfaction with explanations of a robot with extreme personality traits. In conclusion, we deliberate on potential future research directions and the associated constraints. Our work advocates for fostering socially adept and safe autonomous robot navigation.</p>
+</div>
+    <div class="pub-panel" id="bib-planning-of-explanations" hidden><pre class="bib">@inproceedings{halilovic2024planning,
+  title     = {Planning of Explanations for Robot Navigation},
+  author    = {Halilovic, Amar and Krivi{\&#x27;c}, Senka},
+  booktitle = {2024 IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {5478--5484},
+  publisher = {IEEE},
+  year      = {2024},
+  doi       = {10.1109/ICRA57147.2024.10611000}
+}</pre></div>
+  </div>
+</li>
+<li class="pub" id="explanation-representation">
+  <div class="pub-side"><span class="venue">TAHRI 2024</span></div>
+  <div class="pub-main">
+    <p class="title"><a href="papers/explanation-representation/">Exploring the Impact of Explanation Representation on User Satisfaction in Robot Navigation</a></p>
+    <p class="authors"><b>Amar Halilovic</b>, Vanchha Chandrayan, Senka Krivić</p>
+    <p class="where">Proceedings of the 2024 International Symposium on Technological Advances in Human-Robot Interaction (TAHRI 2024), ACM, 2024, pp. 1–9.</p>
+    <p class="pub-links"><button type="button" class="tag" data-panel="abs-explanation-representation" aria-expanded="false" aria-controls="abs-explanation-representation" hidden>Abs</button> <a class="tag" href="https://doi.org/10.1145/3648536.3648537">DOI</a> <a class="tag" href="https://dl.acm.org/doi/pdf/10.1145/3648536.3648537">PDF</a> <a class="tag" href="https://github.com/ah96/explanation-representation-tahri2024">Code</a> <button type="button" class="tag" data-panel="bib-explanation-representation" aria-expanded="false" aria-controls="bib-explanation-representation" hidden>Bib</button> <a class="tag tag-page" href="papers/explanation-representation/">Page</a></p>
+    <div class="pub-panel" id="abs-explanation-representation" hidden>
+<p>The decisions made by autonomous robots hold substantial influence over how humans perceive their behavior. One way to alleviate potential negative impressions of such decisions by humans and enhance human comprehension of them is through explaining. We introduce visual and textual explanations integrated into robot navigation, considering the surrounding environmental context. To gauge the effectiveness of our approach, we conducted a comprehensive user study, assessing user satisfaction across different forms of explanation representation. Our empirical findings reveal a notable discrepancy in user satisfaction, with significantly higher levels observed for explanations that adopt a multimodal format, as opposed to those relying solely on unimodal representations.</p>
+</div>
+    <div class="pub-panel" id="bib-explanation-representation" hidden><pre class="bib">@inproceedings{halilovic2024exploring,
+  title     = {Exploring the Impact of Explanation Representation on User Satisfaction in Robot Navigation},
+  author    = {Halilovic, Amar and Chandrayan, Vanchha and Krivi{\&#x27;c}, Senka},
+  booktitle = {Proceedings of the 2024 International Symposium on Technological Advances in Human-Robot Interaction},
+  pages     = {1--9},
+  publisher = {ACM},
+  year      = {2024},
+  doi       = {10.1145/3648536.3648537}
+}</pre></div>
+  </div>
+</li>
+<li class="pub" id="hixron">
+  <div class="pub-side"><span class="venue">HFR 2023</span></div>
+  <div class="pub-main">
+    <p class="title"><a href="papers/hixron/">Towards a Holistic Framework for Explainable Robot Navigation</a></p>
+    <p class="authors"><b>Amar Halilovic</b>, Senka Krivić</p>
+    <p class="where">Human-Friendly Robotics 2023 (16th International Workshop on Human-Friendly Robotics, HFR 2023), Springer, 2024, pp. 213–228.</p>
+    <p class="pub-links"><button type="button" class="tag" data-panel="abs-hixron" aria-expanded="false" aria-controls="abs-hixron" hidden>Abs</button> <a class="tag" href="https://doi.org/10.1007/978-3-031-55000-3_15">DOI</a> <a class="tag" href="https://github.com/ah96/hixron-hfr2023">Code</a> <button type="button" class="tag" data-panel="bib-hixron" aria-expanded="false" aria-controls="bib-hixron" hidden>Bib</button> <a class="tag tag-page" href="papers/hixron/">Page</a></p>
+    <div class="pub-panel" id="abs-hixron" hidden>
+<p>With the rising tendency to deploy autonomous robots, their navigational decisions will strongly influence humans. Robot navigation should be explainable to mitigate the undesirable effects of navigation faults and unexpectedness on people. To contribute to compliance between humans and autonomous robots, we present HiXRoN (Hierarchical eXplainable Robot Navigation)—a comprehensive hierarchical framework for explaining robot navigational choices. Besides providing explanations of robot navigation, our framework encompasses qualitative, quantitative, and temporal strategies for explanation conveyance. We further discuss its possibilities and limitations.</p>
+</div>
+    <div class="pub-panel" id="bib-hixron" hidden><pre class="bib">@inproceedings{halilovic2024holistic,
+  title     = {Towards a Holistic Framework for Explainable Robot Navigation},
+  author    = {Halilovic, Amar and Krivi{\&#x27;c}, Senka},
+  booktitle = {Human-Friendly Robotics 2023},
+  series    = {Springer Proceedings in Advanced Robotics},
+  pages     = {213--228},
+  publisher = {Springer},
+  year      = {2024},
+  doi       = {10.1007/978-3-031-55000-3_15}
+}</pre></div>
+  </div>
+</li>
+<li class="pub" id="robot-personality-explanations">
+  <div class="pub-side"><span class="venue">ICSR 2023</span></div>
+  <div class="pub-main">
+    <p class="title"><a href="papers/robot-personality-explanations/">The Influence of a Robot&#x27;s Personality on Real-Time Explanations of Its Navigation</a></p>
+    <p class="authors"><b>Amar Halilovic</b>, Senka Krivić</p>
+    <p class="where">Social Robotics (15th International Conference on Social Robotics, ICSR 2023), Springer, 2023, pp. 133–147.</p>
+    <p class="pub-links"><button type="button" class="tag" data-panel="abs-robot-personality-explanations" aria-expanded="false" aria-controls="abs-robot-personality-explanations" hidden>Abs</button> <a class="tag" href="https://doi.org/10.1007/978-981-99-8718-4_12">DOI</a> <a class="tag" href="https://github.com/ah96/personality-explanations-icsr2023">Code</a> <button type="button" class="tag" data-panel="bib-robot-personality-explanations" aria-expanded="false" aria-controls="bib-robot-personality-explanations" hidden>Bib</button> <a class="tag tag-page" href="papers/robot-personality-explanations/">Page</a></p>
+    <div class="pub-panel" id="abs-robot-personality-explanations" hidden>
+<p>Navigational decisions of autonomous robots in social environments impact humans and their expectations of robots&#x27; actions. Explanations can help mitigate adverse effects on humans and enhance their understanding of robots&#x27; decisions. We present real-time multi-modal explanations of a robot&#x27;s navigation and model the influence of a robot&#x27;s personality on it. Our approach considers the contextual background and spatial aspect of the robot environment. Our results show that the more extroverted the robot is, its explanations are less detailed and more often generated. Finally, we discuss potential avenues and constraints for future research. Our work promotes social and safe robot navigation.</p>
+</div>
+    <div class="pub-panel" id="bib-robot-personality-explanations" hidden><pre class="bib">@inproceedings{halilovic2023influence,
+  title     = {The Influence of a Robot&#x27;s Personality on Real-Time Explanations of Its Navigation},
+  author    = {Halilovic, Amar and Krivi{\&#x27;c}, Senka},
+  booktitle = {Social Robotics},
+  series    = {Lecture Notes in Computer Science},
+  pages     = {133--147},
+  publisher = {Springer},
+  year      = {2023},
+  doi       = {10.1007/978-981-99-8718-4_12}
+}</pre></div>
+  </div>
+</li>
+<li class="pub" id="visuo-textual-explanations">
+  <div class="pub-side"><span class="venue">HRI 2023</span></div>
+  <div class="pub-main">
+    <p class="title"><a href="papers/visuo-textual-explanations/">Visuo-Textual Explanations of a Robot&#x27;s Navigational Choices</a></p>
+    <p class="authors"><b>Amar Halilovic</b>, Felix Lindner</p>
+    <p class="where">Companion of the 2023 ACM/IEEE International Conference on Human-Robot Interaction (HRI &#x27;23 Companion), ACM, 2023, pp. 531–535.</p>
+    <p class="pub-links"><button type="button" class="tag" data-panel="abs-visuo-textual-explanations" aria-expanded="false" aria-controls="abs-visuo-textual-explanations" hidden>Abs</button> <a class="tag" href="https://doi.org/10.1145/3568294.3580141">DOI</a> <a class="tag" href="https://dl.acm.org/doi/pdf/10.1145/3568294.3580141">PDF</a> <a class="tag" href="https://github.com/ah96/visuo-textual-explanations-hri2023">Code</a> <button type="button" class="tag" data-panel="bib-visuo-textual-explanations" aria-expanded="false" aria-controls="bib-visuo-textual-explanations" hidden>Bib</button> <a class="tag tag-page" href="papers/visuo-textual-explanations/">Page</a></p>
+    <div class="pub-panel" id="abs-visuo-textual-explanations" hidden>
+<p>With the rise in the number of robots in our daily lives, human-robot encounters will become more frequent. To improve human-robot interaction (HRI), people will require explanations of robots&#x27; actions, especially if they do something unexpected. Our focus is on robot navigation, where we explain why robots make specific navigational choices. Building on methods from the area of Explainable Artificial Intelligence (XAI), we employ a semantic map and techniques from the area of Qualitative Spatial Reasoning (QSR) to enrich visual explanations with knowledge-level spatial information. We outline how a robot can generate visual and textual explanations simultaneously and test our approach in simulation.</p>
+</div>
+    <div class="pub-panel" id="bib-visuo-textual-explanations" hidden><pre class="bib">@inproceedings{halilovic2023visuo,
+  title     = {Visuo-Textual Explanations of a Robot&#x27;s Navigational Choices},
+  author    = {Halilovic, Amar and Lindner, Felix},
+  booktitle = {Companion of the 2023 ACM/IEEE International Conference on Human-Robot Interaction},
+  pages     = {531--535},
+  publisher = {ACM},
+  year      = {2023},
+  doi       = {10.1145/3568294.3580141}
+}</pre></div>
+  </div>
+</li>
+<li class="pub" id="lime-local-path-plans">
+  <div class="pub-side"><span class="venue">RAAD 2022</span></div>
+  <div class="pub-main">
+    <p class="title"><a href="papers/lime-local-path-plans/">Explaining Local Path Plans Using LIME</a></p>
+    <p class="authors"><b>Amar Halilovic</b>, Felix Lindner</p>
+    <p class="where">Advances in Service and Industrial Robotics (31st International Conference on Robotics in Alpe-Adria Danube Region, RAAD 2022), Springer, 2022, pp. 106–113.</p>
+    <p class="pub-links"><button type="button" class="tag" data-panel="abs-lime-local-path-plans" aria-expanded="false" aria-controls="abs-lime-local-path-plans" hidden>Abs</button> <a class="tag" href="https://doi.org/10.1007/978-3-031-04870-8_13">DOI</a> <a class="tag" href="https://github.com/ah96/lime-path-explainer-raad2022">Code</a> <button type="button" class="tag" data-panel="bib-lime-local-path-plans" aria-expanded="false" aria-controls="bib-lime-local-path-plans" hidden>Bib</button> <a class="tag tag-page" href="papers/lime-local-path-plans/">Page</a></p>
+    <div class="pub-panel" id="abs-lime-local-path-plans" hidden>
+<p>As robots are becoming a more significant part of humans&#x27; daily life, there is a challenge to bridge the gap between robots&#x27; actions and humans&#x27; understanding of what robots are doing and how they make their decisions. We present an approach to local navigation explanation based on Local Interpretable Model-agnostic Explanations (LIME), a popular approach from the Explainable Artificial Intelligence (XAI) community for explaining individual predictions of black-box models. We show how LIME can be applied to a robot&#x27;s local path planner. We experimentally evaluate the explanation method&#x27;s runtime, quality, and robustness, and discuss implications for the robotic domain.</p>
+</div>
+    <div class="pub-panel" id="bib-lime-local-path-plans" hidden><pre class="bib">@inproceedings{halilovic2022explaining,
+  title     = {Explaining Local Path Plans Using LIME},
+  author    = {Halilovic, Amar and Lindner, Felix},
+  booktitle = {Advances in Service and Industrial Robotics},
+  series    = {Mechanisms and Machine Science},
+  pages     = {106--113},
+  publisher = {Springer},
+  year      = {2022},
+  doi       = {10.1007/978-3-031-04870-8_13}
+}</pre></div>
+  </div>
+</li>
+</ol>
+      <p><a class="more" href="publications/">All publications</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ Contact -->
+<section class="section" id="contact">
+  <div class="wrap split">
+    <h2>Contact</h2>
+    <div class="body">
+      <p class="contact-lead">I am happy to connect and to talk about research.</p>
+      <p>
+        Write to me about explainable robotics, automated planning, knowledge representation or
+        user studies, or about working together.
+      </p>
+      <div class="cols cols-2">
+        <div>
+          <h3 class="mini">Ulm University</h3>
+          <address>
+            <a class="mail" href="mailto:amar.halilovic@uni-ulm.de">amar.halilovic@uni-ulm.de</a>
+            <button type="button" class="copy" id="copy-mail" data-copy="amar.halilovic@uni-ulm.de" hidden>Copy</button><br>
+            Institute of Artificial Intelligence<br>
+            Ulm University, Germany
+          </address>
           <p>
-            A robot that moves among people makes decisions that those people cannot see: it stops, waits or
-            takes another way. An explanation tells them why. Before a robot can give one, it has to settle
-            what to explain, in which form, when, and to whom.
+            <a href="https://www.uni-ulm.de/en/in/institute-of-artificial-intelligence/inst/team/amar-halilovic/">My page at the institute</a>
           </p>
         </div>
-      </div>
-
-      <div class="demo" id="demo">
-        <div class="demo-map" hidden>
-          <div class="demo-stage">
-            <canvas id="demo-canvas" class="demo-canvas" tabindex="0" role="application"
-                    aria-label="A room with a robot, a shelf, a table, a sofa, a person and chairs. The arrow keys move a marker over the floor. Enter puts a chair there or takes it away."></canvas>
-            <p class="demo-tip" id="demo-tip" aria-hidden="true"></p>
-            <div class="demo-turn">
-              <button type="button" id="demo-left" aria-label="Turn the room to the left">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5v4.6h4.6"/></svg>
-              </button>
-              <button type="button" id="demo-right" aria-label="Turn the room to the right">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5M19.5 4.5v4.6h-4.6"/></svg>
-              </button>
-              <button type="button" id="demo-reset" aria-label="Back to the first view">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9"/></svg>
-              </button>
-            </div>
-          </div>
-          <p class="demo-hint"><span class="only-3d">Drag to turn the room. </span>Click or tap the floor to put a chair in the robot's way. A click on a chair takes it away.</p>
-        </div>
-        <div class="demo-talk">
-          <p class="demo-title">Ask the robot</p>
-          <div class="dialogue" aria-live="polite">
-            <p class="say say-person" id="demo-question"><span class="who">Person</span><span class="t">Why did you stop?</span></p>
-            <p class="say say-robot" id="demo-reply"><span class="who">Robot</span><span class="t">A chair blocks my way to the shelf.</span></p>
-          </div>
-          <div class="demo-buttons" hidden>
-            <button type="button" class="btn btn-primary" id="demo-why">Why this way?</button>
-            <button type="button" class="btn btn-primary" id="demo-what">What can I do?</button>
-            <button type="button" class="btn btn-primary" id="demo-far">How far is it?</button>
-            <button type="button" class="btn btn-primary" id="demo-see">What do you detect?</button>
-          </div>
-          <p class="demo-label" hidden>Send the robot to</p>
-          <div class="demo-buttons demo-small" hidden>
-            <button type="button" class="btn" data-place="shelf">Shelf</button>
-            <button type="button" class="btn" data-place="table">Table</button>
-            <button type="button" class="btn" data-place="sofa">Sofa</button>
-            <button type="button" class="btn" data-place="person">Person</button>
-            <button type="button" class="btn" data-place="dock">Dock</button>
-          </div>
-          <p class="demo-label" hidden>Scene</p>
-          <div class="demo-buttons demo-small" hidden>
-            <button type="button" class="btn" id="demo-pause">Pause</button>
-            <button type="button" class="btn" id="demo-clear">Remove all chairs</button>
-            <button type="button" class="btn" id="demo-view" aria-pressed="true">Scan and plan</button>
-          </div>
-          <p class="demo-note" hidden>
-            An illustration of the idea. The robot plans its way on a grid of cells. Every answer is derived
-            from that plan and from what its laser scanner detects.
-          </p>
-        </div>
-      </div>
-
-      <div class="split split-next">
-        <div class="body">
-          <figure class="question">
-            <figcaption>Main research question</figcaption>
-            <blockquote>
-              How can an autonomous mobile robot generate, represent, schedule, and adapt explanations of its
-              navigational decisions, and communicate its priorities implicitly when there is no time to
-              explain, so that the humans sharing its environment can understand and accept its behaviour?
-            </blockquote>
-          </figure>
-
-          <h3 class="sub">Five research topics</h3>
-          <ol class="rows rows-num">
-          <li class="row">
-            <span class="num" aria-hidden="true"></span>
-            <div class="row-head">
-              <h4>Generation</h4>
-              <p class="ask">What to explain?</p>
-            </div>
-            <div class="row-body">
-              <p class="rq">How can XAI methods be applied and extended to generate intelligible, environment-grounded explanations?</p>
-              <p class="keys">LIME on the local planner · spatial language · affordances</p>
-            </div>
-          </li>
-          <li class="row">
-            <span class="num" aria-hidden="true"></span>
-            <div class="row-head">
-              <h4>Framework</h4>
-              <p class="ask">In which form?</p>
-            </div>
-            <div class="row-body">
-              <p class="rq">How can the explanation process be formalized, and which representation is best?</p>
-              <p class="keys">Decision hierarchy HiXRoN · text, visual, or both</p>
-            </div>
-          </li>
-          <li class="row">
-            <span class="num" aria-hidden="true"></span>
-            <div class="row-head">
-              <h4>Planning</h4>
-              <p class="ask">When, and for how long?</p>
-            </div>
-            <div class="row-body">
-              <p class="rq">How can the robot's profile and the context parameterize timing, duration, form and detail? How can scheduling be cast as planning?</p>
-              <p class="keys">Robot personality · temporal planning</p>
-            </div>
-          </li>
-          <li class="row">
-            <span class="num" aria-hidden="true"></span>
-            <div class="row-head">
-              <h4>Adaptation</h4>
-              <p class="ask">To whom?</p>
-            </div>
-            <div class="row-body">
-              <p class="rq">How can a robot learn and adapt its strategy to heterogeneous, uncertain preferences?</p>
-              <p class="keys">Online learning · Thompson sampling</p>
-            </div>
-          </li>
-          <li class="row">
-            <span class="num" aria-hidden="true"></span>
-            <div class="row-head">
-              <h4>Urgency</h4>
-              <p class="ask">And if there is no time?</p>
-            </div>
-            <div class="row-body">
-              <p class="rq">How can a robot communicate urgency in embodied interaction? Is it perceived as intended, effective and acceptable?</p>
-              <p class="keys">Wording and pitch of the voice</p>
-            </div>
-          </li>
-          </ol>
-
-          <h3 class="sub">Current work</h3>
-          <ul class="rows">
-          <li class="row">
-            <div class="row-head">
-              <h4>Certified explanations</h4>
-              <p class="ask">Are you sure?</p>
-            </div>
-            <div class="row-body">
-              <p class="rq">How can the robot verify that the facts it names entail the cause?</p>
-            </div>
-          </li>
-          <li class="row">
-            <div class="row-head">
-              <h4>Plan rationales</h4>
-              <p class="ask">Why this step?</p>
-            </div>
-            <div class="row-body">
-              <p class="rq">Which function does each action have in the robot's plan?</p>
-            </div>
-          </li>
-          <li class="row">
-            <div class="row-head">
-              <h4>Timing under forgetting</h4>
-              <p class="ask">Why tell me now?</p>
-            </div>
-            <div class="row-body">
-              <p class="rq">When should an explanation end, if explaining takes time and people forget?</p>
-            </div>
-          </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================ Publications -->
-  <!-- To add a publication, copy one <li class="pub"> block into the list of its year. -->
-  <section class="section" id="publications">
-    <div class="wrap">
-      <div class="split">
-        <h2>Publications</h2>
-        <div class="body">
+        <div>
+          <h3 class="mini">HCAI Lab Sarajevo</h3>
+          <address>
+            Human-Centered Artificial Intelligence Lab Sarajevo<br>
+            Faculty of Electrical Engineering<br>
+            University of Sarajevo, Bosnia and Herzegovina
+          </address>
           <p>
-            Peer-reviewed articles, conference and workshop papers, and preprints, newest first.
-            Citation counts are on
-            <a href="https://scholar.google.com/citations?user=FKQdHQkAAAAJ" rel="noopener">Google Scholar</a>.
+            <a href="https://hcai.etf.unsa.ba/">Website of the lab</a><br>
+            <a href="https://hcai.etf.unsa.ba/team-members/amar-halilovic.html">My page at the lab</a><br>
+            Contact of the lab: <a href="mailto:senka.krivic@etf.unsa.ba">senka.krivic@etf.unsa.ba</a>
           </p>
-          <div class="pub-tools" id="pub-tools" hidden>
-            <label class="vh" for="pub-search">Search the publications</label>
-            <input type="search" id="pub-search" placeholder="Search by title, author, venue or year" autocomplete="off" spellcheck="false">
-            <p class="pub-count" id="pub-count" aria-live="polite"></p>
-          </div>
-        </div>
-      </div>
-
-      <div class="year-group">
-        <h3 class="year">2026</h3>
-        <ol class="pubs">
-          <li class="pub">
-            <span class="venue">Expert Systems</span>
-            <p class="title"><a href="https://doi.org/10.1111/exsy.70376">AA-SHAP: Superpixel Affinity for Explainable Image Classification</a></p>
-            <p class="authors">Vahidin Hasić, <b>Amar Halilovic</b>, Senka Krivić</p>
-            <p class="where">Expert Systems 43(9), e70376, 2026. Journal article. <a class="ext" href="https://doi.org/10.1111/exsy.70376">DOI</a></p>
-          </li>
-          <li class="pub">
-            <span class="venue">HRI 2026</span>
-            <p class="title"><a href="https://doi.org/10.1145/3776734.3794487">Simulating Preference-Aware Robot Explanations: A Probabilistic Perspective on When and How to Explain</a></p>
-            <p class="authors"><b>Amar Halilovic</b>, Senka Krivić</p>
-            <p class="where">Companion Proceedings of the 21st ACM/IEEE International Conference on Human-Robot Interaction (HRI '26 Companion), ACM, 2026, pp. 706–710. <a class="ext" href="https://doi.org/10.1145/3776734.3794487">DOI</a> <a class="ext" href="https://github.com/ah96/pref_expl_sim">Code</a></p>
-          </li>
-          <li class="pub">
-            <span class="venue">ICSR 2026</span>
-            <p class="title">Adaptive Explanation Strategy Selection Under Uncertain Human Responses</p>
-            <p class="authors"><b>Amar Halilovic</b>, Vahidin Hasić, Senka Krivić</p>
-            <p class="where">Proceedings of the 18th International Conference on Social Robotics (ICSR 2026), Springer Nature, 2026. Accepted, in press. <a class="ext" href="https://github.com/ah96/adaptive-social-robot-explanations">Code</a></p>
-          </li>
-          <li class="pub">
-            <span class="venue">EvoApplications 2026</span>
-            <p class="title"><a href="https://doi.org/10.1007/978-3-032-23607-4_17">Novel Explainable Graph–Decision Forest Framework for Interpretable Pancreatic Tumor Detection on CT Images</a></p>
-            <p class="authors">Pınar Karadayı-Ataş, <b>Amar Halilovic</b></p>
-            <p class="where">Applications of Evolutionary Computation (EvoApplications 2026), Springer, 2026, pp. 271–287. <a class="ext" href="https://doi.org/10.1007/978-3-032-23607-4_17">DOI</a></p>
-          </li>
-          <li class="pub">
-            <span class="venue">ICSR 2026 Workshop</span>
-            <p class="title">Mental-Model-Aware Retail Robots: Neuro-Symbolic Explainable Assistance for Trustworthy Human–Robot Commerce</p>
-            <p class="authors">Senka Krivić, <b>Amar Halilovic</b>, Diogo S. Carvalho, Salman Ahmad</p>
-            <p class="where">ASIMOV Workshop at the 18th International Conference on Social Robotics (ICSR 2026), 2026. <a class="ext" href="https://github.com/rezaillm/robot-retail-framework-icsr26-asimov">Code</a></p>
-          </li>
-          <li class="pub">
-            <span class="venue">UMAP 2026 Workshop</span>
-            <p class="title"><a href="https://ceur-ws.org/Vol-4206/ParaAdapt-1.pdf">Parametric User Abstractions for Controllable and Adaptive Explanation in Human–Robot Interaction</a></p>
-            <p class="authors"><b>Amar Halilovic</b>, Vahidin Hasić, Senka Krivić</p>
-            <p class="where">ParaAdapt: Parametric User Modeling &amp; Adaptation for Navigating Complex Interactive Domains, in: Joint Proceedings of the ACM UMAP 2026 Workshops, CEUR Workshop Proceedings 4206, 2026, pp. 245–248. <a class="ext" href="https://ceur-ws.org/Vol-4206/ParaAdapt-1.pdf">PDF</a></p>
-          </li>
-          <li class="pub">
-            <span class="venue">ICRA 2026 Workshop</span>
-            <p class="title">Explanation-Driven Task Planning Under Social Uncertainty</p>
-            <p class="authors"><b>Amar Halilovic</b>, Vahidin Hasić, Senka Krivić</p>
-            <p class="where">ICRA 2026 Workshop on Bridging the Gap between Robot Learning and Human-Robot Interaction, 2026.</p>
-          </li>
-          <li class="pub">
-            <span class="venue">arXiv</span>
-            <p class="title"><a href="https://arxiv.org/abs/2606.00117">Ontology-Guided Reasoning for Affordance-Based Explanations of Robot Navigation</a></p>
-            <p class="authors"><b>Amar Halilovic</b>, Vahidin Hasić, Senka Krivić</p>
-            <p class="where">arXiv preprint arXiv:2606.00117, 2026. <a class="ext" href="https://arxiv.org/abs/2606.00117">arXiv</a></p>
-          </li>
-        </ol>
-      </div>
-
-      <div class="year-group">
-        <h3 class="year">2025</h3>
-        <ol class="pubs">
-          <li class="pub">
-            <span class="venue">ICRA 2025</span>
-            <p class="title"><a href="https://doi.org/10.1109/ICRA55743.2025.11128010">Affordance-Based Explanations of Robot Navigation</a></p>
-            <p class="authors"><b>Amar Halilovic</b>, Senka Krivić</p>
-            <p class="where">2025 IEEE International Conference on Robotics and Automation (ICRA 2025), IEEE, 2025, pp. 13523–13529. <a class="ext" href="https://doi.org/10.1109/ICRA55743.2025.11128010">DOI</a> <a class="ext" href="https://github.com/ah96/affordance_based_explanations">Code</a></p>
-          </li>
-          <li class="pub">
-            <span class="venue">AAAI-25</span>
-            <p class="title"><a href="https://doi.org/10.1609/aaai.v39i28.35208">Explainable Robot Navigation</a></p>
-            <p class="authors"><b>Amar Halilovic</b></p>
-            <p class="where">Proceedings of the AAAI Conference on Artificial Intelligence 39(28), AAAI-25 Doctoral Consortium Track, 2025, pp. 29261–29262. <a class="ext" href="https://doi.org/10.1609/aaai.v39i28.35208">DOI</a></p>
-          </li>
-          <li class="pub">
-            <span class="venue">AIRoV 2024</span>
-            <p class="title"><a href="https://doi.org/10.15203/99106-150-2-52">Towards Affordance-Based Explanations of Robot Motion Planning</a></p>
-            <p class="authors"><b>Amar Halilovic</b>, Senka Krivić</p>
-            <p class="where">Proceedings of the Austrian Symposium on AI, Robotics, and Vision (AIRoV 2024), innsbruck university press, 2025, pp. 283–293. <a class="ext" href="https://doi.org/10.15203/99106-150-2-52">DOI</a></p>
-          </li>
-          <li class="pub">
-            <span class="venue">xAI 2025</span>
-            <p class="title"><a href="https://doi.org/10.1007/978-3-032-08330-2_2">Superpixel Correlation for Explainable Image Classification</a></p>
-            <p class="authors">Vahidin Hasić, <b>Amar Halilovic</b>, Senka Krivić</p>
-            <p class="where">Explainable Artificial Intelligence (3rd World Conference on eXplainable Artificial Intelligence, xAI 2025), Springer, 2025, pp. 27–44. <a class="ext" href="https://doi.org/10.1007/978-3-032-08330-2_2">DOI</a></p>
-          </li>
-        </ol>
-      </div>
-
-      <div class="year-group">
-        <h3 class="year">2024</h3>
-        <ol class="pubs">
-          <li class="pub">
-            <span class="venue">ICRA 2024</span>
-            <p class="title"><a href="https://doi.org/10.1109/ICRA57147.2024.10611000">Planning of Explanations for Robot Navigation</a></p>
-            <p class="authors"><b>Amar Halilovic</b>, Senka Krivić</p>
-            <p class="where">2024 IEEE International Conference on Robotics and Automation (ICRA 2024), IEEE, 2024, pp. 5478–5484. <a class="ext" href="https://doi.org/10.1109/ICRA57147.2024.10611000">DOI</a> <a class="ext" href="https://github.com/ah96/explanation-planning-icra2024">Code</a></p>
-          </li>
-          <li class="pub">
-            <span class="venue">TAHRI 2024</span>
-            <p class="title"><a href="https://doi.org/10.1145/3648536.3648537">Exploring the Impact of Explanation Representation on User Satisfaction in Robot Navigation</a></p>
-            <p class="authors"><b>Amar Halilovic</b>, Vanchha Chandrayan, Senka Krivić</p>
-            <p class="where">Proceedings of the 2024 International Symposium on Technological Advances in Human-Robot Interaction (TAHRI 2024), ACM, 2024, pp. 1–9. <a class="ext" href="https://doi.org/10.1145/3648536.3648537">DOI</a> <a class="ext" href="https://github.com/ah96/explanation-representation-tahri2024">Code</a></p>
-          </li>
-          <li class="pub">
-            <span class="venue">HFR 2023</span>
-            <p class="title"><a href="https://doi.org/10.1007/978-3-031-55000-3_15">Towards a Holistic Framework for Explainable Robot Navigation</a></p>
-            <p class="authors"><b>Amar Halilovic</b>, Senka Krivić</p>
-            <p class="where">Human-Friendly Robotics 2023 (16th International Workshop on Human-Friendly Robotics, HFR 2023), Springer, 2024, pp. 213–228. <a class="ext" href="https://doi.org/10.1007/978-3-031-55000-3_15">DOI</a> <a class="ext" href="https://github.com/ah96/hixron-hfr2023">Code</a></p>
-          </li>
-          <li class="pub">
-            <span class="venue">RSS 2024 Workshop</span>
-            <p class="title"><a href="https://arxiv.org/abs/2411.05022">Towards Probabilistic Planning of Explanations for Robot Navigation</a></p>
-            <p class="authors"><b>Amar Halilovic</b>, Senka Krivić, Gerard Canal</p>
-            <p class="where">RSS 2024 Workshop on Unsolved Problems in Social Robot Navigation, 2024. arXiv:2411.05022. <a class="ext" href="https://arxiv.org/abs/2411.05022">arXiv</a> <a class="ext" href="https://github.com/ah96/explanation-planning-rss2024">Code</a></p>
-          </li>
-          <li class="pub">
-            <span class="venue">KDD 2024 Workshop</span>
-            <p class="title"><a href="https://ceur-ws.org/Vol-3841/Paper1.pdf">Towards Fast Visual Explanations of Local Path Planning with LIME and GAN</a></p>
-            <p class="authors"><b>Amar Halilovic</b>, Senka Krivić</p>
-            <p class="where">KDD 2024 Workshop on Human-Interpretable AI, 2024. <a class="ext" href="https://ceur-ws.org/Vol-3841/Paper1.pdf">PDF</a></p>
-          </li>
-          <li class="pub">
-            <span class="venue">MEi:CogSci 2024</span>
-            <p class="title"><a href="https://journals.phl.univie.ac.at/meicogsci/article/view/749">Framework for the Planning of Affordance-Based Explanations in Robot Path Planning</a></p>
-            <p class="authors"><b>Amar Halilovic</b></p>
-            <p class="where">Proceedings of the MEi:CogSci Conference 18, 2024. <a class="ext" href="https://journals.phl.univie.ac.at/meicogsci/article/view/749">Abstract</a></p>
-          </li>
-          <li class="pub">
-            <span class="venue">arXiv</span>
-            <p class="title"><a href="https://arxiv.org/abs/2405.13841">Robot Explanation Identity</a></p>
-            <p class="authors"><b>Amar Halilovic</b>, Senka Krivić</p>
-            <p class="where">arXiv preprint arXiv:2405.13841, 2024. <a class="ext" href="https://arxiv.org/abs/2405.13841">arXiv</a></p>
-          </li>
-        </ol>
-      </div>
-
-      <div class="year-group">
-        <h3 class="year">2023</h3>
-        <ol class="pubs">
-          <li class="pub">
-            <span class="venue">ICSR 2023</span>
-            <p class="title"><a href="https://doi.org/10.1007/978-981-99-8718-4_12">The Influence of a Robot's Personality on Real-Time Explanations of Its Navigation</a></p>
-            <p class="authors"><b>Amar Halilovic</b>, Senka Krivić</p>
-            <p class="where">Social Robotics (15th International Conference on Social Robotics, ICSR 2023), Springer, 2023, pp. 133–147. <a class="ext" href="https://doi.org/10.1007/978-981-99-8718-4_12">DOI</a> <a class="ext" href="https://github.com/ah96/personality-explanations-icsr2023">Code</a></p>
-          </li>
-          <li class="pub">
-            <span class="venue">HRI 2023</span>
-            <p class="title"><a href="https://doi.org/10.1145/3568294.3580141">Visuo-Textual Explanations of a Robot's Navigational Choices</a></p>
-            <p class="authors"><b>Amar Halilovic</b>, Felix Lindner</p>
-            <p class="where">Companion of the 2023 ACM/IEEE International Conference on Human-Robot Interaction (HRI '23 Companion), ACM, 2023, pp. 531–535. <a class="ext" href="https://doi.org/10.1145/3568294.3580141">DOI</a> <a class="ext" href="https://github.com/ah96/visuo-textual-explanations-hri2023">Code</a></p>
-          </li>
-          <li class="pub">
-            <span class="venue">arXiv</span>
-            <p class="title"><a href="https://arxiv.org/abs/2311.07132">Understanding Path Planning Explanations</a></p>
-            <p class="authors"><b>Amar Halilovic</b>, Senka Krivić</p>
-            <p class="where">arXiv preprint arXiv:2311.07132, 2023. <a class="ext" href="https://arxiv.org/abs/2311.07132">arXiv</a></p>
-          </li>
-        </ol>
-      </div>
-
-      <div class="year-group">
-        <h3 class="year">2022</h3>
-        <ol class="pubs">
-          <li class="pub">
-            <span class="venue">RAAD 2022</span>
-            <p class="title"><a href="https://doi.org/10.1007/978-3-031-04870-8_13">Explaining Local Path Plans Using LIME</a></p>
-            <p class="authors"><b>Amar Halilovic</b>, Felix Lindner</p>
-            <p class="where">Advances in Service and Industrial Robotics (31st International Conference on Robotics in Alpe-Adria Danube Region, RAAD 2022), Springer, 2022, pp. 106–113. <a class="ext" href="https://doi.org/10.1007/978-3-031-04870-8_13">DOI</a> <a class="ext" href="https://github.com/ah96/lime-path-explainer-raad2022">Code</a></p>
-          </li>
-        </ol>
-      </div>
-
-      <div class="year-group">
-        <h3 class="year">2021</h3>
-        <ol class="pubs">
-          <li class="pub">
-            <span class="venue">ICDL 2021 Workshop</span>
-            <p class="title">Explanations in, Explanations out: Human-in-the-Loop Social Navigation Learning</p>
-            <p class="authors">Jakob Karalus, <b>Amar Halilovic</b>, Felix Lindner</p>
-            <p class="where">ICDL 2021 Workshop on Human-Aligned Reinforcement Learning for Autonomous Agents and Robots, 2021.</p>
-          </li>
-          <li class="pub">
-            <span class="venue">ECBS 2021</span>
-            <p class="title"><a href="https://doi.org/10.1145/3459960.3459964">Multi-Constrained Network Occupancy Optimization</a></p>
-            <p class="authors"><b>Amar Halilovic</b>, Nedim Zaimovic, Hamid Feyzmahdavian, Tiberiu Seceleanu</p>
-            <p class="where">7th Conference on the Engineering of Computer Based Systems (ECBS 2021), ACM, 2021, pp. 1–10. <a class="ext" href="https://doi.org/10.1145/3459960.3459964">DOI</a> <a class="ext" href="https://github.com/ah96/multi-constrained-network-occupancy-optimization">Code</a></p>
-          </li>
-        </ol>
-      </div>
-      <p class="pub-none" id="pub-none" hidden>No publication matches the search.</p>
-    </div>
-  </section>
-
-  <!-- ============================================================ Teaching -->
-  <section class="section" id="teaching">
-    <div class="wrap split">
-      <h2>Teaching</h2>
-      <div class="body">
-        <p>Courses at Ulm University in which I have been involved.</p>
-        <div class="cols">
-          <div>
-            <h3 class="mini">Lectures</h3>
-            <ul class="plain">
-              <li>Robot Operating Systems</li>
-              <li>Explainable Artificial Intelligence</li>
-              <li>Knowledge-Based Artificial Intelligence</li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="mini">Project courses</h3>
-            <ul class="plain">
-              <li>Learning Robots</li>
-              <li>Explainable Artificial Intelligence</li>
-              <li>Artificial Intelligence for Autonomous Systems</li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="mini">Seminars</h3>
-            <ul class="plain">
-              <li>Advances in Artificial Intelligence</li>
-              <li>Explainable Artificial Intelligence</li>
-              <li>Proseminar Artificial Intelligence</li>
-            </ul>
-          </div>
-        </div>
-        <p>
-          I supervise Bachelor's and Master's theses. In November 2026 I gave the guest lecture
-          <cite>Ethical AI and Robotics</cite> in the Responsible AI course at the Faculty of Electrical
-          Engineering, University of Sarajevo.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================ Talks -->
-  <section class="section" id="talks">
-    <div class="wrap split">
-      <h2>Talks and media</h2>
-      <div class="body">
-        <ul class="events">
-          <li>
-            <span class="when">June 2025</span>
-            <span class="what"><b><a href="https://aihub.org/2025/06/10/interview-with-amar-halilovic-explainable-ai-for-robotics/">Interview with Amar Halilovic: Explainable AI for robotics.</a></b> AIhub, in a series of interviews with participants of the AAAI/SIGAI Doctoral Consortium.</span>
-          </li>
-          <li>
-            <span class="when">January 2025</span>
-            <span class="what"><b>Invited talk on explainable robot navigation.</b> Reasoning and Planning Group, King's College London.</span>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================ Contact -->
-  <section class="section" id="contact">
-    <div class="wrap split">
-      <h2>Contact</h2>
-      <div class="body">
-        <p class="contact-lead">I am happy to connect and to talk about research.</p>
-        <p>
-          Write to me about explainable robotics, automated planning, knowledge representation or
-          user studies, or about working together.
-        </p>
-        <div class="cols cols-2">
-          <div>
-            <h3 class="mini">Ulm University</h3>
-            <address>
-              <a class="mail" href="mailto:amar.halilovic@uni-ulm.de">amar.halilovic@uni-ulm.de</a>
-              <button type="button" class="copy" id="copy-mail" data-copy="amar.halilovic@uni-ulm.de" hidden>Copy</button><br>
-              Institute of Artificial Intelligence<br>
-              Ulm University, Germany
-            </address>
-            <p>
-              <a href="https://www.uni-ulm.de/en/in/institute-of-artificial-intelligence/inst/team/amar-halilovic/">My page at the institute</a>
-            </p>
-          </div>
-          <div>
-            <h3 class="mini">HCAI Lab Sarajevo</h3>
-            <address>
-              Human-Centered Artificial Intelligence Lab Sarajevo<br>
-              Faculty of Electrical Engineering<br>
-              University of Sarajevo, Bosnia and Herzegovina
-            </address>
-            <p>
-              <a href="https://hcai.etf.unsa.ba/">Website of the lab</a><br>
-              <a href="https://hcai.etf.unsa.ba/team-members/amar-halilovic.html">My page at the lab</a><br>
-              Contact of the lab: <a href="mailto:senka.krivic@etf.unsa.ba">senka.krivic@etf.unsa.ba</a>
-            </p>
-          </div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
 </main>
 
 <footer class="footer">
   <div class="wrap footer-inner">
     <p>© 2026 Amar Halilovic</p>
-    <p>Last updated in December 2026. This page sets no cookies and loads nothing from other servers.</p>
+    <p>Last updated in December 2026. This site sets no cookies and loads nothing from other servers.</p>
   </div>
 </footer>
 
@@ -667,7 +555,7 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
 </a>
 
-<script src="assets/site.js?v=2" defer></script>
-<script src="assets/demo.js?v=2" defer></script>
+<script src="assets/site.js?v=1496528e" defer></script>
+<script src="assets/demo.js?v=1496528e" defer></script>
 </body>
 </html>

@@ -1,0 +1,224 @@
+<!doctype html>
+<!-- This file is written by build.py from the files in content/. Change those, then run build.py. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research | Amar Halilovic</title>
+  <meta name="description" content="The research of Amar Halilovic on explainable robot navigation: the main research question, five research topics and current work.">
+  <meta name="author" content="Amar Halilovic">
+  <link rel="canonical" href="https://ah96.github.io/research/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Research | Amar Halilovic">
+  <meta property="og:description" content="The research of Amar Halilovic on explainable robot navigation: the main research question, five research topics and current work.">
+  <meta property="og:url" content="https://ah96.github.io/research/">
+  <meta property="og:image" content="https://ah96.github.io/assets/portrait.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css?v=1496528e">
+  <script>
+    /* Set the stored colour theme before the first paint, so that the page does not flash. */
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="progress" aria-hidden="true"></div>
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../">Amar Halilovic</a>
+    <nav aria-label="Pages" id="site-nav">
+      <ul class="nav">
+        <li><a href="../">About</a></li>
+        <li><a href="../research/" aria-current="page">Research</a></li>
+        <li><a href="../publications/">Publications</a></li>
+        <li class="has-menu"><a href="../papers/">Papers<span class="caret" aria-hidden="true"></span></a>
+          <ul class="menu" aria-label="Selected papers">
+            <li><a href="../papers/adaptive-explanation-strategy-selection/"><span>Adaptive explanation strategies</span><span class="menu-venue">ICSR 2026</span></a></li>
+            <li><a href="../papers/affordance-based-explanations/"><span>Affordance-based explanations</span><span class="menu-venue">ICRA 2025</span></a></li>
+            <li><a href="../papers/planning-of-explanations/"><span>Planning of explanations</span><span class="menu-venue">ICRA 2024</span></a></li>
+            <li><a href="../papers/explanation-representation/"><span>Explanation representation</span><span class="menu-venue">TAHRI 2024</span></a></li>
+            <li><a href="../papers/hixron/"><span>HiXRoN framework</span><span class="menu-venue">HFR 2023</span></a></li>
+            <li><a href="../papers/robot-personality-explanations/"><span>Robot personality and explanations</span><span class="menu-venue">ICSR 2023</span></a></li>
+            <li><a href="../papers/visuo-textual-explanations/"><span>Visuo-textual explanations</span><span class="menu-venue">HRI 2023</span></a></li>
+            <li><a href="../papers/lime-local-path-plans/"><span>LIME for local path plans</span><span class="menu-venue">RAAD 2022</span></a></li>
+            <li><a class="menu-all" href="../papers/">All papers</a></li>
+          </ul>
+        </li>
+        <li><a href="../teaching/">Teaching</a></li>
+        <li><a href="../talks/">Talks</a></li>
+        <li><a href="../#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" type="button" id="menu-toggle" aria-label="Show the pages" aria-expanded="false" aria-controls="site-nav" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch between light and dark colours">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero hero-page" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Explainable robot navigation</p>
+    <h1>Research</h1>
+    <p class="lead">
+      A robot that moves among people makes decisions that those people cannot see: it stops, waits or
+      takes another way. An explanation tells them why. Before a robot can give one, it has to settle
+      what to explain, in which form, when, and to whom.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="question">
+  <div class="wrap split">
+    <h2>Question</h2>
+    <div class="body">
+      <figure class="question">
+        <figcaption>Main research question</figcaption>
+        <blockquote>
+          How can an autonomous mobile robot generate, represent, schedule, and adapt explanations of its
+          navigational decisions, and communicate its priorities implicitly when there is no time to
+          explain, so that the humans sharing its environment can understand and accept its behaviour?
+        </blockquote>
+      </figure>
+      <p>
+        The <a href="../#demo">robot scene on the start page</a> illustrates the idea of explanations
+        that come from the robot's own planner.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="topics">
+  <div class="wrap split">
+    <h2>Five research topics</h2>
+    <div class="body">
+      <ol class="rows rows-num">
+      <li class="row">
+        <span class="num" aria-hidden="true"></span>
+        <div class="row-head">
+          <h4>Generation</h4>
+          <p class="ask">What to explain?</p>
+        </div>
+        <div class="row-body">
+          <p class="rq">How can XAI methods be applied and extended to generate intelligible, environment-grounded explanations?</p>
+          <p class="keys">LIME on the local planner · spatial language · affordances</p>
+        </div>
+      </li>
+      <li class="row">
+        <span class="num" aria-hidden="true"></span>
+        <div class="row-head">
+          <h4>Framework</h4>
+          <p class="ask">In which form?</p>
+        </div>
+        <div class="row-body">
+          <p class="rq">How can the explanation process be formalized, and which representation is best?</p>
+          <p class="keys">Decision hierarchy HiXRoN · text, visual, or both</p>
+        </div>
+      </li>
+      <li class="row">
+        <span class="num" aria-hidden="true"></span>
+        <div class="row-head">
+          <h4>Planning</h4>
+          <p class="ask">When, and for how long?</p>
+        </div>
+        <div class="row-body">
+          <p class="rq">How can the robot's profile and the context parameterize timing, duration, form and detail? How can scheduling be cast as planning?</p>
+          <p class="keys">Robot personality · temporal planning</p>
+        </div>
+      </li>
+      <li class="row">
+        <span class="num" aria-hidden="true"></span>
+        <div class="row-head">
+          <h4>Adaptation</h4>
+          <p class="ask">To whom?</p>
+        </div>
+        <div class="row-body">
+          <p class="rq">How can a robot learn and adapt its strategy to heterogeneous, uncertain preferences?</p>
+          <p class="keys">Online learning · Thompson sampling</p>
+        </div>
+      </li>
+      <li class="row">
+        <span class="num" aria-hidden="true"></span>
+        <div class="row-head">
+          <h4>Urgency</h4>
+          <p class="ask">And if there is no time?</p>
+        </div>
+        <div class="row-body">
+          <p class="rq">How can a robot communicate urgency in embodied interaction? Is it perceived as intended, effective and acceptable?</p>
+          <p class="keys">Wording and pitch of the voice</p>
+        </div>
+      </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="current">
+  <div class="wrap split">
+    <h2>Current work</h2>
+    <div class="body">
+      <ul class="rows">
+      <li class="row">
+        <div class="row-head">
+          <h4>Certified explanations</h4>
+          <p class="ask">Are you sure?</p>
+        </div>
+        <div class="row-body">
+          <p class="rq">How can the robot verify that the facts it names entail the cause?</p>
+        </div>
+      </li>
+      <li class="row">
+        <div class="row-head">
+          <h4>Plan rationales</h4>
+          <p class="ask">Why this step?</p>
+        </div>
+        <div class="row-body">
+          <p class="rq">Which function does each action have in the robot's plan?</p>
+        </div>
+      </li>
+      <li class="row">
+        <div class="row-head">
+          <h4>Timing under forgetting</h4>
+          <p class="ask">Why tell me now?</p>
+        </div>
+        <div class="row-body">
+          <p class="rq">When should an explanation end, if explaining takes time and people forget?</p>
+        </div>
+      </li>
+      </ul>
+      <p><a class="more" href="../publications/">The publications on these topics</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 Amar Halilovic</p>
+    <p>Last updated in December 2026. This site sets no cookies and loads nothing from other servers.</p>
+  </div>
+</footer>
+
+<a class="to-top" id="to-top" href="#top" aria-label="Back to the top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+</a>
+
+<script src="../assets/site.js?v=1496528e" defer></script>
+</body>
+</html>
