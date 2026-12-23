@@ -510,6 +510,71 @@ pre.bib { margin: 0; font-family: ui-monospace, "SFMono-Regular", Menlo, Consola
 .card-title { font-weight: 600; font-size: 1.02rem; line-height: 1.38; text-wrap: pretty; }
 .card-authors { margin-top: auto; font-size: .88rem; line-height: 1.45; color: var(--muted); }
 
+/* ---------- the pictures of a paper: at the top of its page, on its card, in the lists ---------- */
+.hero-paper-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.hero-paper-grid.has-teaser { grid-template-columns: minmax(0, 1fr) clamp(15rem, 30vw, 22rem); }
+.teaser { position: relative; display: block; }
+.teaser::before {
+  content: ""; position: absolute; inset: -12px; z-index: -1; border-radius: calc(var(--radius) + 12px);
+  background: conic-gradient(from var(--spin), var(--accent), var(--accent-2), transparent 45%, var(--accent-2) 75%, var(--accent));
+  filter: blur(20px); opacity: .42;
+}
+.teaser img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #fff; border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line)); box-shadow: var(--shadow); }
+.pub-thumb { display: block; margin-top: .65rem; max-width: 9.5rem; }
+.pub-thumb img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.card-img { display: block; margin: -1.05rem -1.15rem .25rem; background: #fff; border-bottom: 1px solid var(--line); overflow: hidden; }
+.card-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.card-img-none { display: grid; place-items: center; aspect-ratio: 4 / 3; padding: 1rem; text-align: center;
+  background:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--accent) 26%, transparent) 1px, transparent 1.6px) 0 0 / 14px 14px,
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--surface)), color-mix(in srgb, var(--accent-2) 10%, var(--surface))); }
+.card-img-none span { font-size: clamp(1.25rem, 2.2vw, 1.7rem); font-weight: 700; letter-spacing: .04em; line-height: 1.15; text-transform: uppercase;
+  color: color-mix(in srgb, var(--accent) 55%, transparent); text-wrap: balance; }
+.card::before { z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .teaser::before { animation: spin 14s linear infinite; }
+  .teaser img, .pub-thumb img, .card-img img, .fig-panel img { transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+  .teaser:hover img { transform: scale(1.02) rotate(-.6deg); }
+  .pub:hover .pub-thumb img { transform: scale(1.04); }
+  .card:hover .card-img img { transform: scale(1.04); }
+  .fig-panel:hover img { transform: scale(1.012); }
+}
+
+/* ---------- the figures of a paper ---------- */
+/* The figures stand on white in both colour themes, since most of them are drawn for a white page. */
+.over { display: block; font-size: .74rem; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: .3rem; }
+.keywords { margin-top: 1.4rem; }
+#figures { scroll-margin-top: 4rem; }
+.figs > * + * { margin-top: 2.5rem; }
+.fig-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; padding: .9rem; background: #fff;
+  border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.fig-cols-1 { grid-template-columns: minmax(0, 1fr); }
+.fig-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fig-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fig-panel { display: flex; flex-direction: column; justify-content: flex-end; gap: .45rem; color: #26332b; text-decoration: none; cursor: zoom-in; border-radius: 8px; }
+.fig-panel img { width: 100%; border-radius: 6px; }
+.fig-one .fig-panel img { width: auto; max-width: 100%; max-height: 34rem; margin-inline: auto; }
+.fig-sub { font-size: .8rem; line-height: 1.35; text-align: center; text-wrap: balance; }
+.fig figcaption { margin-top: .85rem; font-size: .92rem; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+.fig-n { font-size: .74rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-right: .3rem; }
+
+/* an image of a figure, opened large */
+.lightbox { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: clamp(.75rem, 3vw, 2rem); border: 0; background: transparent; color: #dfe8e1; overflow: hidden; }
+.lightbox[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .9rem; justify-items: center; }
+.lightbox::backdrop { background: rgba(6, 14, 10, .96); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.lb-stage { display: grid; place-items: center; width: 100%; height: 100%; min-height: 0; cursor: zoom-out; }
+.lb-stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; background: #fff; border-radius: 10px; box-shadow: 0 30px 80px -30px #000; cursor: default; }
+.lb-cap { max-width: 58rem; max-height: 8.1rem; overflow-y: auto; font-size: .9rem; line-height: 1.5; text-align: center; }
+.lb-cap b { color: #fff; margin-right: .3rem; }
+.lb-btn { position: fixed; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; padding: 0; cursor: pointer; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .25); background: rgba(10, 21, 16, .7); color: #fff; }
+.lb-btn:hover { border-color: #9be8d2; color: #9be8d2; }
+.lb-btn svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.lb-close { top: 1rem; right: 1rem; }
+.lb-prev { left: 1rem; top: calc(50% - 1.4rem); }
+.lb-next { right: 1rem; top: calc(50% - 1.4rem); }
+
 /* ---------- the top bar on a narrow screen: the links open below it ---------- */
 @media (max-width: 60rem) {
   .menu { display: none; }
@@ -530,6 +595,7 @@ pre.bib { margin: 0; font-family: ui-monospace, "SFMono-Regular", Menlo, Consola
 /* ---------- narrower screens ---------- */
 @media (max-width: 62rem) {
   .split, .year-group { grid-template-columns: 1fr; gap: 1rem; }
+  .hero-paper-grid.has-teaser { grid-template-columns: minmax(0, 1fr) clamp(11rem, 28vw, 16rem); }
   .year-group:first-child { margin-top: 0; }
   .demo { grid-template-columns: 1fr; }
   .say-robot { min-height: 0; }
@@ -544,6 +610,13 @@ pre.bib { margin: 0; font-family: ui-monospace, "SFMono-Regular", Menlo, Consola
   .portrait { order: -1; width: 9rem; }
   .portrait figcaption { display: none; }
   .pub { grid-template-columns: 1fr; }
+  .pub-thumb { display: none; }
+  .hero-paper-grid.has-teaser { grid-template-columns: 1fr; }
+  .teaser { max-width: 22rem; }
+  .fig-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fig-panels { padding: .6rem; gap: .5rem; }
+  .fig-sub { font-size: .72rem; }
+  .lb-prev, .lb-next { top: auto; bottom: 1rem; }
   .paper-nav { grid-template-columns: 1fr; }
   .paper-nav .older { grid-column: 1; text-align: left; }
   .cols { grid-template-columns: 1fr; }
@@ -565,7 +638,7 @@ pre.bib { margin: 0; font-family: ui-monospace, "SFMono-Regular", Menlo, Consola
 /* ---------- print ---------- */
 @media print {
   :root { --bg: #fff; --surface: #fff; --text: #000; --muted: #333; --line: #bbb; --accent: #000; --accent-soft: #fff; --on-accent: #fff; --shadow: none; }
-  .topbar, .theme-toggle, .links, .skip, .demo-map, .demo-buttons, .demo-label, .demo-note, .pub-tools, .copy, .pub-links, .paper-nav, .crumbs { display: none !important; }
+  .topbar, .theme-toggle, .links, .skip, .demo-map, .demo-buttons, .demo-label, .demo-note, .pub-tools, .copy, .pub-links, .paper-nav, .crumbs, .teaser::before, .lightbox { display: none !important; }
   .hero::before, .hero::after, .portrait-frame::before, .brand::before, h2::before, .to-top { display: none !important; }
   h1, .year { background: none; color: #000; }
   .cols > div { box-shadow: none; }
@@ -576,5 +649,6 @@ pre.bib { margin: 0; font-family: ui-monospace, "SFMono-Regular", Menlo, Consola
   h2, .year { position: static; }
   .say-robot { color: #000; background: #fff; border: 1px solid #bbb; }
   .pub, .row, .events li, .card, .bib-box { break-inside: avoid; }
-  .card, .bib-box { box-shadow: none; }
+  .card, .bib-box, .fig-panels { box-shadow: none; }
+  .fig { break-inside: avoid; }
 }

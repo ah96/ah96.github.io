@@ -1,0 +1,242 @@
+<!doctype html>
+<!-- This file is written by build.py from the files in content/. Change those, then run build.py. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-Constrained Network Occupancy Optimization | Amar Halilovic</title>
+  <meta name="description" content="The greater the number of devices on a network, the higher load in the network, the more chance of a collision occurring, and the longer it takes to transmit a message. The size of load can be …">
+  <meta name="author" content="Amar Halilovic">
+  <link rel="canonical" href="https://ah96.github.io/papers/network-occupancy-optimization-journal/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Multi-Constrained Network Occupancy Optimization | Amar Halilovic">
+  <meta property="og:description" content="The greater the number of devices on a network, the higher load in the network, the more chance of a collision occurring, and the longer it takes to transmit a message. The size of load can be …">
+  <meta property="og:url" content="https://ah96.github.io/papers/network-occupancy-optimization-journal/">
+  <meta property="og:image" content="https://ah96.github.io/assets/papers/network-occupancy-optimization-journal/thumb.webp">
+  <meta name="twitter:card" content="summary">
+
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css?v=b2a15c0c">
+  <script>
+    /* Set the stored colour theme before the first paint, so that the page does not flash. */
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="progress" aria-hidden="true"></div>
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../../">Amar Halilovic</a>
+    <nav aria-label="Pages" id="site-nav">
+      <ul class="nav">
+        <li><a href="../../">About</a></li>
+        <li><a href="../../research/">Research</a></li>
+        <li><a href="../../publications/">Publications</a></li>
+        <li class="has-menu"><a href="../../papers/" aria-current="page">Papers<span class="caret" aria-hidden="true"></span></a>
+          <ul class="menu" aria-label="Selected papers">
+            <li><a href="../../papers/adaptive-explanation-strategy-selection/"><span>Adaptive explanation strategies</span><span class="menu-venue">ICSR 2026</span></a></li>
+            <li><a href="../../papers/affordance-based-explanations/"><span>Affordance-based explanations</span><span class="menu-venue">ICRA 2025</span></a></li>
+            <li><a href="../../papers/planning-of-explanations/"><span>Planning of explanations</span><span class="menu-venue">ICRA 2024</span></a></li>
+            <li><a href="../../papers/explanation-representation/"><span>Explanation representation</span><span class="menu-venue">TAHRI 2024</span></a></li>
+            <li><a href="../../papers/hixron/"><span>HiXRoN framework</span><span class="menu-venue">HFR 2023</span></a></li>
+            <li><a href="../../papers/robot-personality-explanations/"><span>Robot personality and explanations</span><span class="menu-venue">ICSR 2023</span></a></li>
+            <li><a href="../../papers/visuo-textual-explanations/"><span>Visuo-textual explanations</span><span class="menu-venue">HRI 2023</span></a></li>
+            <li><a href="../../papers/lime-local-path-plans/"><span>LIME for local path plans</span><span class="menu-venue">RAAD 2022</span></a></li>
+            <li><a class="menu-all" href="../../papers/">All papers</a></li>
+          </ul>
+        </li>
+        <li><a href="../../teaching/">Teaching</a></li>
+        <li><a href="../../talks/">Talks</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" type="button" id="menu-toggle" aria-label="Show the pages" aria-expanded="false" aria-controls="site-nav" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch between light and dark colours">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero hero-page hero-paper" id="top">
+  <div class="wrap hero-paper-grid has-teaser">
+    <div class="hero-paper-text">
+      <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#network-occupancy-optimization-journal">Publications 2023</a></p>
+      <p class="badges"><span class="venue">ComSIS</span></p>
+      <h1>Multi-Constrained Network Occupancy Optimization</h1>
+      <p class="paper-authors"><a href="../../"><b>Amar Halilovic</b></a>, Nedim Zaimovic, Tiberiu Seceleanu, Hamid Feyzmahdavian</p>
+      <p class="paper-where">Computer Science and Information Systems 20(1), 2023, pp. 251–276. Journal article, extension of the ECBS 2021 paper.</p>
+      <ul class="links" aria-label="Links of the paper">
+        <li><a class="btn btn-primary" href="https://doi.org/10.2298/CSIS211001008H">Publication page</a></li>
+        <li><a class="btn" href="https://doiserbia.nb.rs/ft.aspx?id=1820-02142200008H">PDF</a></li>
+        <li><a class="btn" href="#figures">Figures</a></li>
+        <li><a class="btn" href="#cite">BibTeX</a></li>
+      </ul>
+    </div>
+    <a class="teaser" href="#figures" aria-label="To the figures of the paper"><img src="../../assets/papers/network-occupancy-optimization-journal/thumb.webp" width="880" height="660" alt=""></a>
+  </div>
+</section>
+
+<section class="section" id="abstract">
+  <div class="wrap split">
+    <h2><span class="over">The paper</span>Abstract</h2>
+    <div class="body abstract">
+<p>The greater the number of devices on a network, the higher load in the network, the more chance of a collision occurring, and the longer it takes to transmit a message. The size of load can be identified by measuring the network occupancy, hence it is desirable to minimize the latter. In this paper, we present an approach for network occupancy minimization by optimizing the packing process while satisfying multiple constraints. We formulate the minimization problem as a bin packing problem and we implement a modification of the Best-Fit Decreasing algorithm to find the optimal solution. The approach considers grouping signals that are sent to different destinations in the same package. The analysis is done on a medium-sized plant model, and different topologies are tested. The results show that the proposed solution lowers the network occupancy compared to a reference case.</p>
+<ul class="chips keywords" aria-label="Keywords"><li>industrial control networking</li><li>packing algorithms</li><li>network performance</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="figures">
+  <div class="wrap split">
+    <h2><span class="over">From the paper</span>Figures</h2>
+    <div class="body body-wide figs">
+<figure class="fig fig-one" id="figure-1">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/network-occupancy-optimization-journal/fig1.webp" data-figure="figure-1" data-name="Figure 1" data-sub=""><img src="../../assets/papers/network-occupancy-optimization-journal/fig1.webp" width="1800" height="629" alt="Figure 1" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 1</span> <span class="fig-text">Controller-Centric vs. Network-Centric Architectures</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-2">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/network-occupancy-optimization-journal/fig2.webp" data-figure="figure-2" data-name="Figure 2" data-sub=""><img src="../../assets/papers/network-occupancy-optimization-journal/fig2.webp" width="576" height="457" alt="Figure 2" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 2</span> <span class="fig-text">The Bin packing problem.</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-3">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/network-occupancy-optimization-journal/fig3.webp" data-figure="figure-3" data-name="Figure 3" data-sub=""><img src="../../assets/papers/network-occupancy-optimization-journal/fig3.webp" width="903" height="531" alt="Figure 3" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 3</span> <span class="fig-text">Network-Centric Control Model</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-4">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/network-occupancy-optimization-journal/fig4.webp" data-figure="figure-4" data-name="Figure 4" data-sub=""><img src="../../assets/papers/network-occupancy-optimization-journal/fig4.webp" width="1073" height="870" alt="Figure 4" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 4</span> <span class="fig-text">A: The UADP dataset payload; B: The abstract package structure.</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-5">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/network-occupancy-optimization-journal/fig5.webp" data-figure="figure-5" data-name="Figure 5" data-sub=""><img src="../../assets/papers/network-occupancy-optimization-journal/fig5.webp" width="688" height="425" alt="Figure 5" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 5</span> <span class="fig-text">Simple network</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-6">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/network-occupancy-optimization-journal/fig6.webp" data-figure="figure-6" data-name="Figure 6" data-sub=""><img src="../../assets/papers/network-occupancy-optimization-journal/fig6.webp" width="581" height="241" alt="Figure 6" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 6</span> <span class="fig-text">Reference case packing procedure</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-7">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/network-occupancy-optimization-journal/fig7.webp" data-figure="figure-7" data-name="Figure 7" data-sub=""><img src="../../assets/papers/network-occupancy-optimization-journal/fig7.webp" width="604" height="548" alt="Figure 7" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 7</span> <span class="fig-text">Representation of the first phase of the algorithm</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-8">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/network-occupancy-optimization-journal/fig8.webp" data-figure="figure-8" data-name="Figure 8" data-sub=""><img src="../../assets/papers/network-occupancy-optimization-journal/fig8.webp" width="552" height="397" alt="Figure 8" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 8</span> <span class="fig-text">Re-sending the same package.</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-9">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/network-occupancy-optimization-journal/fig9.webp" data-figure="figure-9" data-name="Figure 9" data-sub=""><img src="../../assets/papers/network-occupancy-optimization-journal/fig9.webp" width="1097" height="713" alt="Figure 9" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 9</span> <span class="fig-text">a) No package loss case. b) &quot;Re-send&quot; approach after package loss. c) Proposed solution with merging datasets into a new package.</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-10">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/network-occupancy-optimization-journal/fig10.webp" data-figure="figure-10" data-name="Figure 10" data-sub=""><img src="../../assets/papers/network-occupancy-optimization-journal/fig10.webp" width="776" height="344" alt="Figure 10" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 10</span> <span class="fig-text">Package delivery in time</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-11">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/network-occupancy-optimization-journal/fig11.webp" data-figure="figure-11" data-name="Figure 11" data-sub=""><img src="../../assets/papers/network-occupancy-optimization-journal/fig11.webp" width="469" height="341" alt="Figure 11" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 11</span> <span class="fig-text">The application GUI.</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-12">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/network-occupancy-optimization-journal/fig12.webp" data-figure="figure-12" data-name="Figure 12" data-sub=""><img src="../../assets/papers/network-occupancy-optimization-journal/fig12.webp" width="638" height="122" alt="Figure 12" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 12</span> <span class="fig-text">Sending schedule of packages and their content</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-13">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/network-occupancy-optimization-journal/fig13.webp" data-figure="figure-13" data-name="Figure 13" data-sub=""><img src="../../assets/papers/network-occupancy-optimization-journal/fig13.webp" width="1800" height="510" alt="Figure 13" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 13</span> <span class="fig-text">Topologies</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-14">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/network-occupancy-optimization-journal/fig14.webp" data-figure="figure-14" data-name="Figure 14" data-sub=""><img src="../../assets/papers/network-occupancy-optimization-journal/fig14.webp" width="1548" height="1837" alt="Figure 14" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 14</span> <span class="fig-text">Simulation results considering packet losses. Column A: Network occupancy of the proposed versions and the reference case. Column B: Absolute network occupancy difference between the proposed versions and the reference case.</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-15">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/network-occupancy-optimization-journal/fig15.webp" data-figure="figure-15" data-name="Figure 15" data-sub=""><img src="../../assets/papers/network-occupancy-optimization-journal/fig15.webp" width="418" height="316" alt="Figure 15" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 15</span> <span class="fig-text">Network occupancy in the 3 analyzed system variants, no package losses.</span></figcaption>
+</figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cite">
+  <div class="wrap split">
+    <h2><span class="over">Cite</span>Citation</h2>
+    <div class="body">
+      <div class="bib-box">
+        <button type="button" class="copy" data-copy-from="bibtex" hidden>Copy</button>
+        <pre class="bib" id="bibtex">@article{halilovic2023multi,
+  title   = {Multi-Constrained Network Occupancy Optimization},
+  author  = {Halilovic, Amar and Zaimovic, Nedim and Seceleanu, Tiberiu and Feyzmahdavian, Hamid},
+  journal = {Computer Science and Information Systems},
+  volume  = {20},
+  number  = {1},
+  pages   = {251--276},
+  year    = {2023},
+  doi     = {10.2298/CSIS211001008H}
+}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="paper-nav wrap" aria-label="Other papers">
+  <a class="newer" href="../understanding-path-planning-explanations/"><span class="dir">Newer paper</span><span class="t">Understanding Path Planning Explanations</span></a>
+  <a class="older" href="../lime-local-path-plans/"><span class="dir">Older paper</span><span class="t">Explaining Local Path Plans Using LIME</span></a>
+</nav>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 Amar Halilovic</p>
+    <p>Last updated in December 2026. This site sets no cookies and loads nothing from other servers.</p>
+  </div>
+</footer>
+
+<a class="to-top" id="to-top" href="#top" aria-label="Back to the top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+</a>
+
+<script src="../../assets/site.js?v=b2a15c0c" defer></script>
+</body>
+</html>

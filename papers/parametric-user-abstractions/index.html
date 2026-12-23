@@ -13,14 +13,14 @@
   <meta property="og:title" content="Parametric User Abstractions for Controllable and Adaptive Explanation in Human–Robot Interaction | Amar Halilovic">
   <meta property="og:description" content="Robots interacting with humans should adapt explanations to diverse user preferences. Many explanation approaches rely on fixed strategies or treat adaptation as part of a broader decision policy, …">
   <meta property="og:url" content="https://ah96.github.io/papers/parametric-user-abstractions/">
-  <meta property="og:image" content="https://ah96.github.io/assets/portrait.jpg">
+  <meta property="og:image" content="https://ah96.github.io/assets/papers/parametric-user-abstractions/thumb.webp">
   <meta name="twitter:card" content="summary">
 
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/style.css?v=1496528e">
+  <link rel="stylesheet" href="../../assets/style.css?v=b2a15c0c">
   <script>
     /* Set the stored colour theme before the first paint, so that the page does not flash. */
     document.documentElement.classList.add("js");
@@ -72,31 +72,50 @@
 <main id="main">
 
 <section class="hero hero-page hero-paper" id="top">
-  <div class="wrap">
-    <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#parametric-user-abstractions">Publications 2026</a></p>
-    <p class="badges"><span class="venue">UMAP 2026 Workshop</span></p>
-    <h1>Parametric User Abstractions for Controllable and Adaptive Explanation in Human–Robot Interaction</h1>
-    <p class="paper-authors"><a href="../../"><b>Amar Halilovic</b></a>, Vahidin Hasić, Senka Krivić</p>
-    <p class="paper-where">ParaAdapt: Parametric User Modeling &amp; Adaptation for Navigating Complex Interactive Domains, in: Joint Proceedings of the ACM UMAP 2026 Workshops, CEUR Workshop Proceedings 4206, 2026, pp. 245–248.</p>
-    <ul class="links" aria-label="Links of the paper">
-      <li><a class="btn btn-primary" href="https://ceur-ws.org/Vol-4206/ParaAdapt-1.pdf">PDF</a></li>
-      <li><a class="btn" href="#cite">BibTeX</a></li>
-    </ul>
+  <div class="wrap hero-paper-grid has-teaser">
+    <div class="hero-paper-text">
+      <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#parametric-user-abstractions">Publications 2026</a></p>
+      <p class="badges"><span class="venue">UMAP 2026 Workshop</span></p>
+      <h1>Parametric User Abstractions for Controllable and Adaptive Explanation in Human–Robot Interaction</h1>
+      <p class="paper-authors"><a href="../../"><b>Amar Halilovic</b></a>, Vahidin Hasić, Senka Krivić</p>
+      <p class="paper-where">ParaAdapt: Parametric User Modeling &amp; Adaptation for Navigating Complex Interactive Domains, in: Joint Proceedings of the ACM UMAP 2026 Workshops, CEUR Workshop Proceedings 4206, 2026, pp. 245–248.</p>
+      <ul class="links" aria-label="Links of the paper">
+        <li><a class="btn btn-primary" href="https://ceur-ws.org/Vol-4206/ParaAdapt-1.pdf">PDF</a></li>
+        <li><a class="btn" href="#figures">Figures</a></li>
+        <li><a class="btn" href="#cite">BibTeX</a></li>
+      </ul>
+    </div>
+    <a class="teaser" href="#figures" aria-label="To the figures of the paper"><img src="../../assets/papers/parametric-user-abstractions/thumb.webp" width="880" height="660" alt=""></a>
   </div>
 </section>
 
 <section class="section" id="abstract">
   <div class="wrap split">
-    <h2>Abstract</h2>
+    <h2><span class="over">The paper</span>Abstract</h2>
     <div class="body abstract">
 <p>Robots interacting with humans should adapt explanations to diverse user preferences. Many explanation approaches rely on fixed strategies or treat adaptation as part of a broader decision policy, which can make user modeling difficult to inspect. We propose parametric user abstraction, a structured representation in which each user is modeled through latent parameters encoding explanation preferences, context sensitivity, and dependencies between explanation attributes. These parameters serve as an interpretable control interface for selecting and constraining explanation generation. We ground the approach in a robot librarian scenario, where a robot assists visitors while encountering interruptions, delays, and failures that call for adaptive explanations.</p>
+<ul class="chips keywords" aria-label="Keywords"><li>Human–Robot Interaction</li><li>Explainable AI</li><li>Personalization</li><li>Adaptive Robot Explanations</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="figures">
+  <div class="wrap split">
+    <h2><span class="over">From the paper</span>Figures</h2>
+    <div class="body body-wide figs">
+<figure class="fig fig-one" id="figure-1">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/parametric-user-abstractions/fig1.webp" data-figure="figure-1" data-name="Figure 1" data-sub=""><img src="../../assets/papers/parametric-user-abstractions/fig1.webp" width="1010" height="762" alt="Figure 1" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 1</span> <span class="fig-text">Parametric user abstraction in the robot librarian scenario. A library robot encounters an explanation-triggering event, such as a blocked path, a delay, or a deviation. The current interaction context is combined with a user-specific latent parameter vector encoding explanation preferences, context sensitivity, and attribute dependencies. The resulting explanation is adapted to the user and updated over time from feedback.</span></figcaption>
+</figure>
     </div>
   </div>
 </section>
 
 <section class="section" id="cite">
   <div class="wrap split">
-    <h2>Citation</h2>
+    <h2><span class="over">Cite</span>Citation</h2>
     <div class="body">
       <div class="bib-box">
         <button type="button" class="copy" data-copy-from="bibtex" hidden>Copy</button>
@@ -133,6 +152,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
 </a>
 
-<script src="../../assets/site.js?v=1496528e" defer></script>
+<script src="../../assets/site.js?v=b2a15c0c" defer></script>
 </body>
 </html>

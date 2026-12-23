@@ -13,14 +13,14 @@
   <meta property="og:title" content="Adaptive Explanation Strategy Selection Under Uncertain Human Responses | Amar Halilovic">
   <meta property="og:description" content="Social robots often communicate explanations to justify their behavior. However, explanations are not universally beneficial because human responses vary with context, expectations, and individual …">
   <meta property="og:url" content="https://ah96.github.io/papers/adaptive-explanation-strategy-selection/">
-  <meta property="og:image" content="https://ah96.github.io/assets/portrait.jpg">
+  <meta property="og:image" content="https://ah96.github.io/assets/papers/adaptive-explanation-strategy-selection/thumb.webp">
   <meta name="twitter:card" content="summary">
 
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/style.css?v=1496528e">
+  <link rel="stylesheet" href="../../assets/style.css?v=b2a15c0c">
   <script>
     /* Set the stored colour theme before the first paint, so that the page does not flash. */
     document.documentElement.classList.add("js");
@@ -72,31 +72,97 @@
 <main id="main">
 
 <section class="hero hero-page hero-paper" id="top">
-  <div class="wrap">
-    <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#adaptive-explanation-strategy-selection">Publications 2026</a></p>
-    <p class="badges"><span class="venue">ICSR 2026</span><span class="status">Accepted, in press</span></p>
-    <h1>Adaptive Explanation Strategy Selection Under Uncertain Human Responses</h1>
-    <p class="paper-authors"><a href="../../"><b>Amar Halilovic</b></a>, Vahidin Hasić, Senka Krivić</p>
-    <p class="paper-where">Proceedings of the 18th International Conference on Social Robotics (ICSR 2026), Springer Nature, 2026. Accepted, in press.</p>
-    <ul class="links" aria-label="Links of the paper">
-      <li><a class="btn btn-primary" href="https://github.com/ah96/adaptive-social-robot-explanations">Code</a></li>
-      <li><a class="btn" href="#cite">BibTeX</a></li>
-    </ul>
+  <div class="wrap hero-paper-grid has-teaser">
+    <div class="hero-paper-text">
+      <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#adaptive-explanation-strategy-selection">Publications 2026</a></p>
+      <p class="badges"><span class="venue">ICSR 2026</span><span class="status">Accepted, in press</span></p>
+      <h1>Adaptive Explanation Strategy Selection Under Uncertain Human Responses</h1>
+      <p class="paper-authors"><a href="../../"><b>Amar Halilovic</b></a>, Vahidin Hasić, Senka Krivić</p>
+      <p class="paper-where">Proceedings of the 18th International Conference on Social Robotics (ICSR 2026), Springer Nature, 2026. Accepted, in press.</p>
+      <ul class="links" aria-label="Links of the paper">
+        <li><a class="btn btn-primary" href="https://github.com/ah96/adaptive-social-robot-explanations">Code</a></li>
+        <li><a class="btn" href="#figures">Figures</a></li>
+        <li><a class="btn" href="#cite">BibTeX</a></li>
+      </ul>
+    </div>
+    <a class="teaser" href="#figures" aria-label="To the figures of the paper"><img src="../../assets/papers/adaptive-explanation-strategy-selection/thumb.webp" width="880" height="660" alt=""></a>
   </div>
 </section>
 
 <section class="section" id="abstract">
   <div class="wrap split">
-    <h2>Abstract</h2>
+    <h2><span class="over">The paper</span>Abstract</h2>
     <div class="body abstract">
 <p>Social robots often communicate explanations to justify their behavior. However, explanations are not universally beneficial because human responses vary with context, expectations, and individual preferences. Selecting whether and how to explain is, therefore, a decision problem under uncertainty. In this paper, we formalize explanation strategy selection as a stochastic interaction process in which communication actions influence downstream task outcomes through uncertain human responses. We introduce a Bayesian framework that models response uncertainty and enables online adaptation. To motivate this formulation, we report a controlled user study showing that the communication strategy affects user perceptions. We further present a simulation demonstrating that adaptive policies can outperform fixed strategies under heterogeneous response models. Overall, our results frame explanation as an adaptive social action rather than a static post-hoc justification, providing a principled foundation for long-term socially aware robot interaction.</p>
+<ul class="chips keywords" aria-label="Keywords"><li>Social robot communication</li><li>Adaptive interaction</li><li>Bayesian preference learning</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="figures">
+  <div class="wrap split">
+    <h2><span class="over">From the paper</span>Figures</h2>
+    <div class="body body-wide figs">
+<figure class="fig" id="figure-1">
+  <div class="fig-panels fig-cols-2">
+    <a class="fig-panel" href="../../assets/papers/adaptive-explanation-strategy-selection/fig1a.webp" data-figure="figure-1" data-name="Figure 1 (a)" data-sub="Cooperative interaction trajectory"><img src="../../assets/papers/adaptive-explanation-strategy-selection/fig1a.webp" width="1300" height="1624" alt="Figure 1 (a)" loading="lazy"><span class="fig-sub"><b>(a)</b> Cooperative interaction trajectory</span></a>
+    <a class="fig-panel" href="../../assets/papers/adaptive-explanation-strategy-selection/fig1b.webp" data-figure="figure-1" data-name="Figure 1 (b)" data-sub="Degraded interaction trajectory"><img src="../../assets/papers/adaptive-explanation-strategy-selection/fig1b.webp" width="1300" height="1624" alt="Figure 1 (b)" loading="lazy"><span class="fig-sub"><b>(b)</b> Degraded interaction trajectory</span></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 1</span> <span class="fig-text">In a library assistance scenario, a delay in retrieving a requested item may lead to different interaction trajectories depending on the robot&#x27;s communicative strategy and the human&#x27;s response: (a) communication supports continued cooperation, (b) absence of explanation or mismatched communication can degrade interaction quality.</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-2">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/adaptive-explanation-strategy-selection/fig2.webp" data-figure="figure-2" data-name="Figure 2" data-sub=""><img src="../../assets/papers/adaptive-explanation-strategy-selection/fig2.webp" width="1800" height="864" alt="Figure 2" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 2</span> <span class="fig-text">Effect of proactive explanations on user curiosity. Bars show the percentage of participants selecting each curiosity item in the Explanation Curiosity Checklist. Participants in the silent condition (G1) reported consistently higher curiosity across most questions, indicating that the absence of explanations increases informational demand and perceived uncertainty about the robot&#x27;s behavior. G1 participants were less curious than G2 ones only regarding robot&#x27;s answers to their questions (Q8).</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-3">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/adaptive-explanation-strategy-selection/fig3.webp" data-figure="figure-3" data-name="Figure 3" data-sub=""><img src="../../assets/papers/adaptive-explanation-strategy-selection/fig3.webp" width="1800" height="864" alt="Figure 3" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 3</span> <span class="fig-text">Distribution of responses to the Explanation Satisfaction questionnaire (Likert scale 1–5). Scores in the explanation condition (G2) trend slightly higher on several items, but the overall difference (mean across Q1–Q7) is small and not statistically significant in this study.</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-4">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/adaptive-explanation-strategy-selection/fig4.webp" data-figure="figure-4" data-name="Figure 4" data-sub=""><img src="../../assets/papers/adaptive-explanation-strategy-selection/fig4.webp" width="1356" height="445" alt="Figure 4" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 4</span> <span class="fig-text">Conceptual interaction loop of the proposed framework. The robot observes the current situation, selects a communication strategy, observes the human response, and updates its belief for future interactions.</span></figcaption>
+</figure>
+<figure class="fig" id="figure-5">
+  <div class="fig-panels fig-cols-2">
+    <a class="fig-panel" href="../../assets/papers/adaptive-explanation-strategy-selection/fig5a.webp" data-figure="figure-5" data-name="Figure 5 (a)" data-sub="Average utility over interaction steps for the explanation-oriented user (Type 1). The fixed Always Explain policy achieves the highest performance, while the adaptive policy gradually converges toward it."><img src="../../assets/papers/adaptive-explanation-strategy-selection/fig5a.webp" width="1300" height="975" alt="Figure 5 (a)" loading="lazy"><span class="fig-sub"><b>(a)</b> Average utility over interaction steps for the explanation-oriented user (Type 1). The fixed Always Explain policy achieves the highest performance, while the adaptive policy gradually converges toward it.</span></a>
+    <a class="fig-panel" href="../../assets/papers/adaptive-explanation-strategy-selection/fig5b.webp" data-figure="figure-5" data-name="Figure 5 (b)" data-sub="Cumulative regret for the explanation-oriented user. The adaptive policy initially explores different communication actions before converging toward the optimal strategy."><img src="../../assets/papers/adaptive-explanation-strategy-selection/fig5b.webp" width="1300" height="975" alt="Figure 5 (b)" loading="lazy"><span class="fig-sub"><b>(b)</b> Cumulative regret for the explanation-oriented user. The adaptive policy initially explores different communication actions before converging toward the optimal strategy.</span></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 5</span> <span class="fig-text">Results for the explanation-oriented user (Type 1). When a single communication strategy is globally optimal, the adaptive policy converges to the best fixed policy, whereas mismatched strategies accumulate regret.</span></figcaption>
+</figure>
+<figure class="fig" id="figure-6">
+  <div class="fig-panels fig-cols-2">
+    <a class="fig-panel" href="../../assets/papers/adaptive-explanation-strategy-selection/fig6a.webp" data-figure="figure-6" data-name="Figure 6 (a)" data-sub="Average utility over interaction steps for the minimalist user (Type 2). The fixed Always Update policy achieves the highest performance, while the adaptive policy converges toward this strategy over time."><img src="../../assets/papers/adaptive-explanation-strategy-selection/fig6a.webp" width="1300" height="975" alt="Figure 6 (a)" loading="lazy"><span class="fig-sub"><b>(a)</b> Average utility over interaction steps for the minimalist user (Type 2). The fixed Always Update policy achieves the highest performance, while the adaptive policy converges toward this strategy over time.</span></a>
+    <a class="fig-panel" href="../../assets/papers/adaptive-explanation-strategy-selection/fig6b.webp" data-figure="figure-6" data-name="Figure 6 (b)" data-sub="Cumulative regret for the minimalist user. The adaptive strategy approaches the regret of the optimal fixed policy, whereas mismatched policies accumulate substantially higher regret."><img src="../../assets/papers/adaptive-explanation-strategy-selection/fig6b.webp" width="1300" height="975" alt="Figure 6 (b)" loading="lazy"><span class="fig-sub"><b>(b)</b> Cumulative regret for the minimalist user. The adaptive strategy approaches the regret of the optimal fixed policy, whereas mismatched policies accumulate substantially higher regret.</span></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 6</span> <span class="fig-text">Results for the minimalist user (Type 2). When concise updates are consistently preferred, the adaptive strategy identifies and converges toward the optimal communication policy.</span></figcaption>
+</figure>
+<figure class="fig" id="figure-7">
+  <div class="fig-panels fig-cols-2">
+    <a class="fig-panel" href="../../assets/papers/adaptive-explanation-strategy-selection/fig7a.webp" data-figure="figure-7" data-name="Figure 7 (a)" data-sub="Because the optimal communication action varies across situations, no single fixed strategy performs optimally. The adaptive policy progressively improves performance through learning."><img src="../../assets/papers/adaptive-explanation-strategy-selection/fig7a.webp" width="1300" height="975" alt="Figure 7 (a)" loading="lazy"><span class="fig-sub"><b>(a)</b> Because the optimal communication action varies across situations, no single fixed strategy performs optimally. The adaptive policy progressively improves performance through learning.</span></a>
+    <a class="fig-panel" href="../../assets/papers/adaptive-explanation-strategy-selection/fig7b.webp" data-figure="figure-7" data-name="Figure 7 (b)" data-sub="Cumulative regret for the situation-sensitive user. Fixed strategies accumulate regret when their action choice does not match the context, while the adaptive policy reduces regret through belief updating."><img src="../../assets/papers/adaptive-explanation-strategy-selection/fig7b.webp" width="1300" height="975" alt="Figure 7 (b)" loading="lazy"><span class="fig-sub"><b>(b)</b> Cumulative regret for the situation-sensitive user. Fixed strategies accumulate regret when their action choice does not match the context, while the adaptive policy reduces regret through belief updating.</span></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 7</span> <span class="fig-text">Results for the heterogeneous user (Type 3). In environments with situation-dependent preferences, adaptive explanation strategy selection achieves higher long-term utility and lower regret than static policies.</span></figcaption>
+</figure>
+<figure class="fig" id="figure-8">
+  <div class="fig-panels fig-cols-2">
+    <a class="fig-panel" href="../../assets/papers/adaptive-explanation-strategy-selection/fig8a.webp" data-figure="figure-8" data-name="Figure 8 (a)" data-sub="Average utility under switching preferences."><img src="../../assets/papers/adaptive-explanation-strategy-selection/fig8a.webp" width="1300" height="975" alt="Figure 8 (a)" loading="lazy"><span class="fig-sub"><b>(a)</b> Average utility under switching preferences.</span></a>
+    <a class="fig-panel" href="../../assets/papers/adaptive-explanation-strategy-selection/fig8b.webp" data-figure="figure-8" data-name="Figure 8 (b)" data-sub="Cumulative regret under switching preferences."><img src="../../assets/papers/adaptive-explanation-strategy-selection/fig8b.webp" width="1300" height="975" alt="Figure 8 (b)" loading="lazy"><span class="fig-sub"><b>(b)</b> Cumulative regret under switching preferences.</span></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 8</span> <span class="fig-text">Dynamic preference regime (Type 4). Under noisy preference switching, fixed strategies become brittle when user preferences change, while the adaptive policy remains responsive through belief updating.</span></figcaption>
+</figure>
     </div>
   </div>
 </section>
 
 <section class="section" id="cite">
   <div class="wrap split">
-    <h2>Citation</h2>
+    <h2><span class="over">Cite</span>Citation</h2>
     <div class="body">
       <div class="bib-box">
         <button type="button" class="copy" data-copy-from="bibtex" hidden>Copy</button>
@@ -131,6 +197,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
 </a>
 
-<script src="../../assets/site.js?v=1496528e" defer></script>
+<script src="../../assets/site.js?v=b2a15c0c" defer></script>
 </body>
 </html>

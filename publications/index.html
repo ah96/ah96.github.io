@@ -20,7 +20,7 @@
   <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/style.css?v=1496528e">
+  <link rel="stylesheet" href="../assets/style.css?v=b2a15c0c">
   <script>
     /* Set the stored colour theme before the first paint, so that the page does not flash. */
     document.documentElement.classList.add("js");
@@ -73,7 +73,7 @@
 
 <section class="hero hero-page" id="top">
   <div class="wrap">
-    <p class="eyebrow">25 publications, 2021 to 2026</p>
+    <p class="eyebrow">26 publications, 2021 to 2026</p>
     <h1>Publications</h1>
     <p class="lead">
       Peer-reviewed articles, conference and workshop papers, and preprints, newest first.
@@ -94,7 +94,7 @@
 <h2 class="year">2026</h2>
 <ol class="pubs">
 <li class="pub" id="aa-shap">
-  <div class="pub-side"><span class="venue">Expert Systems</span></div>
+  <div class="pub-side"><span class="venue">Expert Systems</span><a class="pub-thumb" href="../papers/aa-shap/" tabindex="-1" aria-hidden="true"><img src="../assets/papers/aa-shap/thumb.webp" width="880" height="660" alt="" loading="lazy"></a></div>
   <div class="pub-main">
     <p class="title"><a href="../papers/aa-shap/">AA-SHAP: Superpixel Affinity for Explainable Image Classification</a></p>
     <p class="authors">Vahidin Hasić, <b>Amar Halilovic</b>, Senka Krivić</p>
@@ -117,7 +117,7 @@
   </div>
 </li>
 <li class="pub" id="preference-aware-explanations">
-  <div class="pub-side"><span class="venue">HRI 2026</span></div>
+  <div class="pub-side"><span class="venue">HRI 2026</span><a class="pub-thumb" href="../papers/preference-aware-explanations/" tabindex="-1" aria-hidden="true"><img src="../assets/papers/preference-aware-explanations/thumb.webp" width="880" height="660" alt="" loading="lazy"></a></div>
   <div class="pub-main">
     <p class="title"><a href="../papers/preference-aware-explanations/">Simulating Preference-Aware Robot Explanations: A Probabilistic Perspective on When and How to Explain</a></p>
     <p class="authors"><b>Amar Halilovic</b>, Senka Krivić</p>
@@ -138,7 +138,7 @@
   </div>
 </li>
 <li class="pub" id="adaptive-explanation-strategy-selection">
-  <div class="pub-side"><span class="venue">ICSR 2026</span></div>
+  <div class="pub-side"><span class="venue">ICSR 2026</span><a class="pub-thumb" href="../papers/adaptive-explanation-strategy-selection/" tabindex="-1" aria-hidden="true"><img src="../assets/papers/adaptive-explanation-strategy-selection/thumb.webp" width="880" height="660" alt="" loading="lazy"></a></div>
   <div class="pub-main">
     <p class="title"><a href="../papers/adaptive-explanation-strategy-selection/">Adaptive Explanation Strategy Selection Under Uncertain Human Responses</a></p>
     <p class="authors"><b>Amar Halilovic</b>, Vahidin Hasić, Senka Krivić</p>
@@ -158,12 +158,15 @@
   </div>
 </li>
 <li class="pub" id="graph-decision-forest">
-  <div class="pub-side"><span class="venue">EvoApplications 2026</span></div>
+  <div class="pub-side"><span class="venue">EvoApplications 2026</span><a class="pub-thumb" href="../papers/graph-decision-forest/" tabindex="-1" aria-hidden="true"><img src="../assets/papers/graph-decision-forest/thumb.webp" width="880" height="660" alt="" loading="lazy"></a></div>
   <div class="pub-main">
     <p class="title"><a href="../papers/graph-decision-forest/">Novel Explainable Graph–Decision Forest Framework for Interpretable Pancreatic Tumor Detection on CT Images</a></p>
     <p class="authors">Pınar Karadayı-Ataş, <b>Amar Halilovic</b></p>
     <p class="where">Applications of Evolutionary Computation (EvoApplications 2026), Springer, 2026, pp. 271–287.</p>
-    <p class="pub-links"><a class="tag" href="https://doi.org/10.1007/978-3-032-23607-4_17">DOI</a> <button type="button" class="tag" data-panel="bib-graph-decision-forest" aria-expanded="false" aria-controls="bib-graph-decision-forest" hidden>Bib</button> <a class="tag tag-page" href="../papers/graph-decision-forest/">Page</a></p>
+    <p class="pub-links"><button type="button" class="tag" data-panel="abs-graph-decision-forest" aria-expanded="false" aria-controls="abs-graph-decision-forest" hidden>Abs</button> <a class="tag" href="https://doi.org/10.1007/978-3-032-23607-4_17">DOI</a> <button type="button" class="tag" data-panel="bib-graph-decision-forest" aria-expanded="false" aria-controls="bib-graph-decision-forest" hidden>Bib</button> <a class="tag tag-page" href="../papers/graph-decision-forest/">Page</a></p>
+    <div class="pub-panel" id="abs-graph-decision-forest" hidden>
+<p>Early and accurate detection of pancreatic tumors remains a critical challenge due to the organ’s deep anatomical location, the low contrast of CT images, and the subtle morphological differences between malignant and normal tissues. To overcome these restrictions, this work presents Graph-ForestXAI, an innovative and comprehensible hybrid framework that combines neural decision forests, convolutional texture learning, and region-based graph representation for transparent tumor classification. To describe the structural continuity and regional interdependence within pancreatic tissue, a Region Adjacency Graph (RAG) is created after each CT image is initially divided into homogenous superpixel sections using the SLIC algorithm. A lightweight CNN learns deep texture embeddings, which are then combined with descriptive graph characteristics. A Neural-Decision-Forest (NDF) classifier that combines rule-path reasoning and prediction processes the combined feature space. The suggested model is unique in combining topological and deep descriptors in an understandable way, presenting CT data as relational structures rather than raw pixels. Furthermore, its multi-layer explainability module produces human-readable evidence through rule-based decision paths, Grad-CAM saliency maps, and concept-level indicators such as texture irregularity, boundary asymmetry, and regional contrast. Experiments on pancreatic CT datasets demonstrate that Graph-ForestXAI achieves 91.3% accuracy and outperforms conventional CNN and handcrafted-feature methods, while maintaining high clinical transparency and partial interpretability through its rule-based reasoning module. The proposed approach thus bridges data-driven precision and clinical transparency, providing radiologists with a region-aware and trustworthy decision-support tool for early pancreatic tumor detection.</p>
+</div>
     <div class="pub-panel" id="bib-graph-decision-forest" hidden><pre class="bib">@inproceedings{karadayiatas2026novel,
   title     = {Novel Explainable Graph--Decision Forest Framework for Interpretable Pancreatic Tumor Detection on CT Images},
   author    = {Karaday{\i}-Ata{\c{s}}, P{\i}nar and Halilovic, Amar},
@@ -177,12 +180,15 @@
   </div>
 </li>
 <li class="pub" id="mental-model-aware-retail-robots">
-  <div class="pub-side"><span class="venue">ICSR 2026 Workshop</span></div>
+  <div class="pub-side"><span class="venue">ICSR 2026 Workshop</span><a class="pub-thumb" href="../papers/mental-model-aware-retail-robots/" tabindex="-1" aria-hidden="true"><img src="../assets/papers/mental-model-aware-retail-robots/thumb.webp" width="880" height="660" alt="" loading="lazy"></a></div>
   <div class="pub-main">
     <p class="title"><a href="../papers/mental-model-aware-retail-robots/">Mental-Model-Aware Retail Robots: Neuro-Symbolic Explainable Assistance for Trustworthy Human–Robot Commerce</a></p>
     <p class="authors">Senka Krivić, <b>Amar Halilovic</b>, Diogo S. Carvalho, Salman Ahmad</p>
     <p class="where">ASIMOV Workshop at the 18th International Conference on Social Robotics (ICSR 2026), 2026.</p>
-    <p class="pub-links"><a class="tag" href="https://github.com/rezaillm/robot-retail-framework-icsr26-asimov">Code</a> <button type="button" class="tag" data-panel="bib-mental-model-aware-retail-robots" aria-expanded="false" aria-controls="bib-mental-model-aware-retail-robots" hidden>Bib</button> <a class="tag tag-page" href="../papers/mental-model-aware-retail-robots/">Page</a></p>
+    <p class="pub-links"><button type="button" class="tag" data-panel="abs-mental-model-aware-retail-robots" aria-expanded="false" aria-controls="abs-mental-model-aware-retail-robots" hidden>Abs</button> <a class="tag" href="https://github.com/rezaillm/robot-retail-framework-icsr26-asimov">Code</a> <button type="button" class="tag" data-panel="bib-mental-model-aware-retail-robots" aria-expanded="false" aria-controls="bib-mental-model-aware-retail-robots" hidden>Bib</button> <a class="tag tag-page" href="../papers/mental-model-aware-retail-robots/">Page</a></p>
+    <div class="pub-panel" id="abs-mental-model-aware-retail-robots" hidden>
+<p>Service robots are increasingly envisioned for commercial environments, where they may support customers through product discovery, recommendation, and purchase assistance. This paper proposes a neuro-symbolic framework for trustworthy retail robots that combines LLM-based dialogue with symbolic reasoning over verified interaction state, explicit customer mental models, and PDDL-style planning constraints. The framework aims to make recommendations more grounded, transparent, and contestable while preserving natural interaction. We implement a prototype and run a 200-interaction simulation, which shows that the LLM already achieves near-perfect budget compliance, while the symbolic layer&#x27;s primary contribution is to guarantee systematic contestability cues and an auditable plan trace.</p>
+</div>
     <div class="pub-panel" id="bib-mental-model-aware-retail-robots" hidden><pre class="bib">@inproceedings{krivic2026mental,
   title     = {Mental-Model-Aware Retail Robots: Neuro-Symbolic Explainable Assistance for Trustworthy Human--Robot Commerce},
   author    = {Krivi{\&#x27;c}, Senka and Halilovic, Amar and Carvalho, Diogo S. and Ahmad, Salman},
@@ -192,7 +198,7 @@
   </div>
 </li>
 <li class="pub" id="parametric-user-abstractions">
-  <div class="pub-side"><span class="venue">UMAP 2026 Workshop</span></div>
+  <div class="pub-side"><span class="venue">UMAP 2026 Workshop</span><a class="pub-thumb" href="../papers/parametric-user-abstractions/" tabindex="-1" aria-hidden="true"><img src="../assets/papers/parametric-user-abstractions/thumb.webp" width="880" height="660" alt="" loading="lazy"></a></div>
   <div class="pub-main">
     <p class="title"><a href="../papers/parametric-user-abstractions/">Parametric User Abstractions for Controllable and Adaptive Explanation in Human–Robot Interaction</a></p>
     <p class="authors"><b>Amar Halilovic</b>, Vahidin Hasić, Senka Krivić</p>
@@ -229,7 +235,7 @@
   </div>
 </li>
 <li class="pub" id="ontology-guided-affordance-explanations">
-  <div class="pub-side"><span class="venue">arXiv</span></div>
+  <div class="pub-side"><span class="venue">arXiv</span><a class="pub-thumb" href="../papers/ontology-guided-affordance-explanations/" tabindex="-1" aria-hidden="true"><img src="../assets/papers/ontology-guided-affordance-explanations/thumb.webp" width="880" height="660" alt="" loading="lazy"></a></div>
   <div class="pub-main">
     <p class="title"><a href="../papers/ontology-guided-affordance-explanations/">Ontology-Guided Reasoning for Affordance-Based Explanations of Robot Navigation</a></p>
     <p class="authors"><b>Amar Halilovic</b>, Vahidin Hasić, Senka Krivić</p>
@@ -254,7 +260,7 @@
 <h2 class="year">2025</h2>
 <ol class="pubs">
 <li class="pub" id="affordance-based-explanations">
-  <div class="pub-side"><span class="venue">ICRA 2025</span></div>
+  <div class="pub-side"><span class="venue">ICRA 2025</span><a class="pub-thumb" href="../papers/affordance-based-explanations/" tabindex="-1" aria-hidden="true"><img src="../assets/papers/affordance-based-explanations/thumb.webp" width="880" height="660" alt="" loading="lazy"></a></div>
   <div class="pub-main">
     <p class="title"><a href="../papers/affordance-based-explanations/">Affordance-Based Explanations of Robot Navigation</a></p>
     <p class="authors"><b>Amar Halilovic</b>, Senka Krivić</p>
@@ -297,12 +303,15 @@
   </div>
 </li>
 <li class="pub" id="affordance-explanations-motion-planning">
-  <div class="pub-side"><span class="venue">AIRoV 2024</span></div>
+  <div class="pub-side"><span class="venue">AIRoV 2024</span><a class="pub-thumb" href="../papers/affordance-explanations-motion-planning/" tabindex="-1" aria-hidden="true"><img src="../assets/papers/affordance-explanations-motion-planning/thumb.webp" width="880" height="660" alt="" loading="lazy"></a></div>
   <div class="pub-main">
     <p class="title"><a href="../papers/affordance-explanations-motion-planning/">Towards Affordance-Based Explanations of Robot Motion Planning</a></p>
     <p class="authors"><b>Amar Halilovic</b>, Senka Krivić</p>
     <p class="where">Proceedings of the Austrian Symposium on AI, Robotics, and Vision (AIRoV 2024), innsbruck university press, 2025, pp. 283–293.</p>
-    <p class="pub-links"><a class="tag" href="https://doi.org/10.15203/99106-150-2-52">DOI</a> <button type="button" class="tag" data-panel="bib-affordance-explanations-motion-planning" aria-expanded="false" aria-controls="bib-affordance-explanations-motion-planning" hidden>Bib</button> <a class="tag tag-page" href="../papers/affordance-explanations-motion-planning/">Page</a></p>
+    <p class="pub-links"><button type="button" class="tag" data-panel="abs-affordance-explanations-motion-planning" aria-expanded="false" aria-controls="abs-affordance-explanations-motion-planning" hidden>Abs</button> <a class="tag" href="https://doi.org/10.15203/99106-150-2-52">DOI</a> <button type="button" class="tag" data-panel="bib-affordance-explanations-motion-planning" aria-expanded="false" aria-controls="bib-affordance-explanations-motion-planning" hidden>Bib</button> <a class="tag tag-page" href="../papers/affordance-explanations-motion-planning/">Page</a></p>
+    <div class="pub-panel" id="abs-affordance-explanations-motion-planning" hidden>
+<p>With the rapid integration of robots across diverse domains, explaining decision-making processes governing their behavior is essential for enhancing transparency and trust in human-robot collaboration. This paper explores the concept of affordance-based explanations as a novel approach to understanding motion planning decisions. Affordances, rooted in ecological psychology, provide a theoretical framework for understanding inherent action possibilities of static and dynamic entities in the world to whom a robot can refer in its explanations. We show the integration of affordances into visual and textual explanations of typical robot motion explanatory scenarios, such as planning failures and trajectory preferences. Through this research, we aim to contribute to the growing body of knowledge in explainable robotics, particularly in the context of robot motion planning, paving the way for safer, more understandable, and collaborative human-robot interactions.</p>
+</div>
     <div class="pub-panel" id="bib-affordance-explanations-motion-planning" hidden><pre class="bib">@inproceedings{halilovic2025towards,
   title     = {Towards Affordance-Based Explanations of Robot Motion Planning},
   author    = {Halilovic, Amar and Krivi{\&#x27;c}, Senka},
@@ -315,7 +324,7 @@
   </div>
 </li>
 <li class="pub" id="corrshap">
-  <div class="pub-side"><span class="venue">xAI 2025</span></div>
+  <div class="pub-side"><span class="venue">xAI 2025</span><a class="pub-thumb" href="../papers/corrshap/" tabindex="-1" aria-hidden="true"><img src="../assets/papers/corrshap/thumb.webp" width="880" height="660" alt="" loading="lazy"></a></div>
   <div class="pub-main">
     <p class="title"><a href="../papers/corrshap/">Superpixel Correlation for Explainable Image Classification</a></p>
     <p class="authors">Vahidin Hasić, <b>Amar Halilovic</b>, Senka Krivić</p>
@@ -342,7 +351,7 @@
 <h2 class="year">2024</h2>
 <ol class="pubs">
 <li class="pub" id="planning-of-explanations">
-  <div class="pub-side"><span class="venue">ICRA 2024</span></div>
+  <div class="pub-side"><span class="venue">ICRA 2024</span><a class="pub-thumb" href="../papers/planning-of-explanations/" tabindex="-1" aria-hidden="true"><img src="../assets/papers/planning-of-explanations/thumb.webp" width="880" height="660" alt="" loading="lazy"></a></div>
   <div class="pub-main">
     <p class="title"><a href="../papers/planning-of-explanations/">Planning of Explanations for Robot Navigation</a></p>
     <p class="authors"><b>Amar Halilovic</b>, Senka Krivić</p>
@@ -363,7 +372,7 @@
   </div>
 </li>
 <li class="pub" id="explanation-representation">
-  <div class="pub-side"><span class="venue">TAHRI 2024</span></div>
+  <div class="pub-side"><span class="venue">TAHRI 2024</span><a class="pub-thumb" href="../papers/explanation-representation/" tabindex="-1" aria-hidden="true"><img src="../assets/papers/explanation-representation/thumb.webp" width="880" height="660" alt="" loading="lazy"></a></div>
   <div class="pub-main">
     <p class="title"><a href="../papers/explanation-representation/">Exploring the Impact of Explanation Representation on User Satisfaction in Robot Navigation</a></p>
     <p class="authors"><b>Amar Halilovic</b>, Vanchha Chandrayan, Senka Krivić</p>
@@ -384,7 +393,7 @@
   </div>
 </li>
 <li class="pub" id="hixron">
-  <div class="pub-side"><span class="venue">HFR 2023</span></div>
+  <div class="pub-side"><span class="venue">HFR 2023</span><a class="pub-thumb" href="../papers/hixron/" tabindex="-1" aria-hidden="true"><img src="../assets/papers/hixron/thumb.webp" width="880" height="660" alt="" loading="lazy"></a></div>
   <div class="pub-main">
     <p class="title"><a href="../papers/hixron/">Towards a Holistic Framework for Explainable Robot Navigation</a></p>
     <p class="authors"><b>Amar Halilovic</b>, Senka Krivić</p>
@@ -406,7 +415,7 @@
   </div>
 </li>
 <li class="pub" id="probabilistic-planning-of-explanations">
-  <div class="pub-side"><span class="venue">RSS 2024 Workshop</span></div>
+  <div class="pub-side"><span class="venue">RSS 2024 Workshop</span><a class="pub-thumb" href="../papers/probabilistic-planning-of-explanations/" tabindex="-1" aria-hidden="true"><img src="../assets/papers/probabilistic-planning-of-explanations/thumb.webp" width="880" height="660" alt="" loading="lazy"></a></div>
   <div class="pub-main">
     <p class="title"><a href="../papers/probabilistic-planning-of-explanations/">Towards Probabilistic Planning of Explanations for Robot Navigation</a></p>
     <p class="authors"><b>Amar Halilovic</b>, Senka Krivić, Gerard Canal</p>
@@ -427,7 +436,7 @@
   </div>
 </li>
 <li class="pub" id="lime-gan-explanations">
-  <div class="pub-side"><span class="venue">KDD 2024 Workshop</span></div>
+  <div class="pub-side"><span class="venue">KDD 2024 Workshop</span><a class="pub-thumb" href="../papers/lime-gan-explanations/" tabindex="-1" aria-hidden="true"><img src="../assets/papers/lime-gan-explanations/thumb.webp" width="880" height="660" alt="" loading="lazy"></a></div>
   <div class="pub-main">
     <p class="title"><a href="../papers/lime-gan-explanations/">Towards Fast Visual Explanations of Local Path Planning with LIME and GAN</a></p>
     <p class="authors"><b>Amar Halilovic</b>, Senka Krivić</p>
@@ -448,12 +457,15 @@
   </div>
 </li>
 <li class="pub" id="planning-affordance-based-explanations">
-  <div class="pub-side"><span class="venue">MEi:CogSci 2024</span></div>
+  <div class="pub-side"><span class="venue">MEi:CogSci 2024</span><a class="pub-thumb" href="../papers/planning-affordance-based-explanations/" tabindex="-1" aria-hidden="true"><img src="../assets/papers/planning-affordance-based-explanations/thumb.webp" width="880" height="660" alt="" loading="lazy"></a></div>
   <div class="pub-main">
     <p class="title"><a href="../papers/planning-affordance-based-explanations/">Framework for the Planning of Affordance-Based Explanations in Robot Path Planning</a></p>
     <p class="authors"><b>Amar Halilovic</b></p>
     <p class="where">Proceedings of the MEi:CogSci Conference 18, 2024.</p>
-    <p class="pub-links"><a class="tag" href="https://journals.phl.univie.ac.at/meicogsci/article/view/749">Abstract</a> <button type="button" class="tag" data-panel="bib-planning-affordance-based-explanations" aria-expanded="false" aria-controls="bib-planning-affordance-based-explanations" hidden>Bib</button> <a class="tag tag-page" href="../papers/planning-affordance-based-explanations/">Page</a></p>
+    <p class="pub-links"><button type="button" class="tag" data-panel="abs-planning-affordance-based-explanations" aria-expanded="false" aria-controls="abs-planning-affordance-based-explanations" hidden>Abs</button> <a class="tag" href="https://journals.phl.univie.ac.at/meicogsci/article/view/749">Abstract</a> <button type="button" class="tag" data-panel="bib-planning-affordance-based-explanations" aria-expanded="false" aria-controls="bib-planning-affordance-based-explanations" hidden>Bib</button> <a class="tag tag-page" href="../papers/planning-affordance-based-explanations/">Page</a></p>
+    <div class="pub-panel" id="abs-planning-affordance-based-explanations" hidden>
+<p>This paper introduces a framework for planning the generation of affordance-based explanations in robot motion planning. Leveraging ecological psychology&#x27;s affordance concept, our framework integrates affordances in the process of explanation generation, which is embedded in the automated planning of robot motion. This work contributes to advancing the field of explainable robot motion planning.</p>
+</div>
     <div class="pub-panel" id="bib-planning-affordance-based-explanations" hidden><pre class="bib">@inproceedings{halilovic2024framework,
   title     = {Framework for the Planning of Affordance-Based Explanations in Robot Path Planning},
   author    = {Halilovic, Amar},
@@ -465,7 +477,7 @@
   </div>
 </li>
 <li class="pub" id="robot-explanation-identity">
-  <div class="pub-side"><span class="venue">arXiv</span></div>
+  <div class="pub-side"><span class="venue">arXiv</span><a class="pub-thumb" href="../papers/robot-explanation-identity/" tabindex="-1" aria-hidden="true"><img src="../assets/papers/robot-explanation-identity/thumb.webp" width="880" height="660" alt="" loading="lazy"></a></div>
   <div class="pub-main">
     <p class="title"><a href="../papers/robot-explanation-identity/">Robot Explanation Identity</a></p>
     <p class="authors"><b>Amar Halilovic</b>, Senka Krivić</p>
@@ -490,7 +502,7 @@
 <h2 class="year">2023</h2>
 <ol class="pubs">
 <li class="pub" id="robot-personality-explanations">
-  <div class="pub-side"><span class="venue">ICSR 2023</span></div>
+  <div class="pub-side"><span class="venue">ICSR 2023</span><a class="pub-thumb" href="../papers/robot-personality-explanations/" tabindex="-1" aria-hidden="true"><img src="../assets/papers/robot-personality-explanations/thumb.webp" width="880" height="660" alt="" loading="lazy"></a></div>
   <div class="pub-main">
     <p class="title"><a href="../papers/robot-personality-explanations/">The Influence of a Robot&#x27;s Personality on Real-Time Explanations of Its Navigation</a></p>
     <p class="authors"><b>Amar Halilovic</b>, Senka Krivić</p>
@@ -512,7 +524,7 @@
   </div>
 </li>
 <li class="pub" id="visuo-textual-explanations">
-  <div class="pub-side"><span class="venue">HRI 2023</span></div>
+  <div class="pub-side"><span class="venue">HRI 2023</span><a class="pub-thumb" href="../papers/visuo-textual-explanations/" tabindex="-1" aria-hidden="true"><img src="../assets/papers/visuo-textual-explanations/thumb.webp" width="880" height="660" alt="" loading="lazy"></a></div>
   <div class="pub-main">
     <p class="title"><a href="../papers/visuo-textual-explanations/">Visuo-Textual Explanations of a Robot&#x27;s Navigational Choices</a></p>
     <p class="authors"><b>Amar Halilovic</b>, Felix Lindner</p>
@@ -533,7 +545,7 @@
   </div>
 </li>
 <li class="pub" id="understanding-path-planning-explanations">
-  <div class="pub-side"><span class="venue">arXiv</span></div>
+  <div class="pub-side"><span class="venue">arXiv</span><a class="pub-thumb" href="../papers/understanding-path-planning-explanations/" tabindex="-1" aria-hidden="true"><img src="../assets/papers/understanding-path-planning-explanations/thumb.webp" width="880" height="660" alt="" loading="lazy"></a></div>
   <div class="pub-main">
     <p class="title"><a href="../papers/understanding-path-planning-explanations/">Understanding Path Planning Explanations</a></p>
     <p class="authors"><b>Amar Halilovic</b>, Senka Krivić</p>
@@ -552,13 +564,35 @@
 }</pre></div>
   </div>
 </li>
+<li class="pub" id="network-occupancy-optimization-journal">
+  <div class="pub-side"><span class="venue">ComSIS</span><a class="pub-thumb" href="../papers/network-occupancy-optimization-journal/" tabindex="-1" aria-hidden="true"><img src="../assets/papers/network-occupancy-optimization-journal/thumb.webp" width="880" height="660" alt="" loading="lazy"></a></div>
+  <div class="pub-main">
+    <p class="title"><a href="../papers/network-occupancy-optimization-journal/">Multi-Constrained Network Occupancy Optimization</a></p>
+    <p class="authors"><b>Amar Halilovic</b>, Nedim Zaimovic, Tiberiu Seceleanu, Hamid Feyzmahdavian</p>
+    <p class="where">Computer Science and Information Systems 20(1), 2023, pp. 251–276. Journal article, extension of the ECBS 2021 paper.</p>
+    <p class="pub-links"><button type="button" class="tag" data-panel="abs-network-occupancy-optimization-journal" aria-expanded="false" aria-controls="abs-network-occupancy-optimization-journal" hidden>Abs</button> <a class="tag" href="https://doi.org/10.2298/CSIS211001008H">DOI</a> <a class="tag" href="https://doiserbia.nb.rs/ft.aspx?id=1820-02142200008H">PDF</a> <button type="button" class="tag" data-panel="bib-network-occupancy-optimization-journal" aria-expanded="false" aria-controls="bib-network-occupancy-optimization-journal" hidden>Bib</button> <a class="tag tag-page" href="../papers/network-occupancy-optimization-journal/">Page</a></p>
+    <div class="pub-panel" id="abs-network-occupancy-optimization-journal" hidden>
+<p>The greater the number of devices on a network, the higher load in the network, the more chance of a collision occurring, and the longer it takes to transmit a message. The size of load can be identified by measuring the network occupancy, hence it is desirable to minimize the latter. In this paper, we present an approach for network occupancy minimization by optimizing the packing process while satisfying multiple constraints. We formulate the minimization problem as a bin packing problem and we implement a modification of the Best-Fit Decreasing algorithm to find the optimal solution. The approach considers grouping signals that are sent to different destinations in the same package. The analysis is done on a medium-sized plant model, and different topologies are tested. The results show that the proposed solution lowers the network occupancy compared to a reference case.</p>
+</div>
+    <div class="pub-panel" id="bib-network-occupancy-optimization-journal" hidden><pre class="bib">@article{halilovic2023multi,
+  title   = {Multi-Constrained Network Occupancy Optimization},
+  author  = {Halilovic, Amar and Zaimovic, Nedim and Seceleanu, Tiberiu and Feyzmahdavian, Hamid},
+  journal = {Computer Science and Information Systems},
+  volume  = {20},
+  number  = {1},
+  pages   = {251--276},
+  year    = {2023},
+  doi     = {10.2298/CSIS211001008H}
+}</pre></div>
+  </div>
+</li>
 </ol>
 </div>
 <div class="year-group">
 <h2 class="year">2022</h2>
 <ol class="pubs">
 <li class="pub" id="lime-local-path-plans">
-  <div class="pub-side"><span class="venue">RAAD 2022</span></div>
+  <div class="pub-side"><span class="venue">RAAD 2022</span><a class="pub-thumb" href="../papers/lime-local-path-plans/" tabindex="-1" aria-hidden="true"><img src="../assets/papers/lime-local-path-plans/thumb.webp" width="880" height="660" alt="" loading="lazy"></a></div>
   <div class="pub-main">
     <p class="title"><a href="../papers/lime-local-path-plans/">Explaining Local Path Plans Using LIME</a></p>
     <p class="authors"><b>Amar Halilovic</b>, Felix Lindner</p>
@@ -585,12 +619,15 @@
 <h2 class="year">2021</h2>
 <ol class="pubs">
 <li class="pub" id="explanations-in-explanations-out">
-  <div class="pub-side"><span class="venue">ICDL 2021 Workshop</span></div>
+  <div class="pub-side"><span class="venue">ICDL 2021 Workshop</span><a class="pub-thumb" href="../papers/explanations-in-explanations-out/" tabindex="-1" aria-hidden="true"><img src="../assets/papers/explanations-in-explanations-out/thumb.webp" width="880" height="660" alt="" loading="lazy"></a></div>
   <div class="pub-main">
     <p class="title"><a href="../papers/explanations-in-explanations-out/">Explanations in, Explanations out: Human-in-the-Loop Social Navigation Learning</a></p>
     <p class="authors">Jakob Karalus, <b>Amar Halilovic</b>, Felix Lindner</p>
     <p class="where">ICDL 2021 Workshop on Human-Aligned Reinforcement Learning for Autonomous Agents and Robots, 2021.</p>
-    <p class="pub-links"><button type="button" class="tag" data-panel="bib-explanations-in-explanations-out" aria-expanded="false" aria-controls="bib-explanations-in-explanations-out" hidden>Bib</button> <a class="tag tag-page" href="../papers/explanations-in-explanations-out/">Page</a></p>
+    <p class="pub-links"><button type="button" class="tag" data-panel="abs-explanations-in-explanations-out" aria-expanded="false" aria-controls="abs-explanations-in-explanations-out" hidden>Abs</button> <button type="button" class="tag" data-panel="bib-explanations-in-explanations-out" aria-expanded="false" aria-controls="bib-explanations-in-explanations-out" hidden>Bib</button> <a class="tag tag-page" href="../papers/explanations-in-explanations-out/">Page</a></p>
+    <div class="pub-panel" id="abs-explanations-in-explanations-out" hidden>
+<p>Social navigation is a desirable capacity of every mobile robot to smoothly blend itself into a human-populated environment. A core challenge of realizing robot social navigation is the need to account for a vast number of possible configurations of social spaces, interaction contexts, and individual preferences. We assert that a mobile robot should be able to explain its navigational choices to humans in terms of social aspects of a situation. This way, humans can challenge the robot&#x27;s decisions and give corrective feedback. In our approach, explanations are first-class citizens employed both as inputs and as outputs. As inputs, explanations enhance human feedback (“Robot, you should not go this way, because …”). Our preliminary results indicate that allowing humans to formulate explanations as feedback can speed up training. As outputs, explanations can be used to verify that the learnt model incorporates the intended social norms, and to make navigational decisions transparent to laymen. We show how explanation-generation methods known from explainable AI (XAI) community can be adopted for this task. We sketch the project in its early stage and point out planned research directions.</p>
+</div>
     <div class="pub-panel" id="bib-explanations-in-explanations-out" hidden><pre class="bib">@inproceedings{karalus2021explanations,
   title     = {Explanations in, Explanations out: Human-in-the-Loop Social Navigation Learning},
   author    = {Karalus, Jakob and Halilovic, Amar and Lindner, Felix},
@@ -639,6 +676,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
 </a>
 
-<script src="../assets/site.js?v=1496528e" defer></script>
+<script src="../assets/site.js?v=b2a15c0c" defer></script>
 </body>
 </html>

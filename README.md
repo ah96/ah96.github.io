@@ -17,7 +17,9 @@ A change made directly in `index.html` or in one of the folders `research/`, `pu
 | A new publication | one `[[publication]]` block in `content/publications.toml`, at its place in the order. It then has its entry in the list, its card in the overview and its page `papers/<slug>/` |
 | The links of a paper (publication page, arXiv, PDF, code, demo, video) | the fields `doi`, `arxiv`, `url`, `pdf`, `code`, `demo`, `video` of its block |
 | The papers on the start page and in the Papers menu | `selected = true` and a short label `menu` in the block |
-| A figure on the page of a paper | the image goes to `assets/papers/`, its name to `figure`, its caption to `figure_caption` |
+| The figures on the page of a paper | the images go to `assets/papers/<slug>/`, and each figure gets a `[[publication.figure]]` block with its number, caption and images |
+| The picture of a paper on its card, in the lists and at the top of its page | `assets/papers/<slug>/thumb.webp`, 4:3, about 880 by 660 pixels |
+| The keywords below the abstract | the field `keywords` of the block |
 | Top bar, footer, the form of the lists and of the paper pages | `build.py` |
 | Colours | the variables at the top of `assets/style.css` |
 | The robot scene on the start page | `assets/demo.js`, `assets/demo-3d.js`, `assets/demo-2d.js` |

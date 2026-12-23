@@ -10,6 +10,7 @@ repository, since the site is served as plain files.
 import hashlib
 import html
 import json
+import struct
 import sys
 import tomllib
 from datetime import date
@@ -126,6 +127,72 @@ def link_items(pub, long_labels=False):
     return items
 
 
+def image_size(path):
+    """Width and height of a WebP, PNG or JPEG file, read from its first bytes."""
+    data = path.read_bytes()
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        kind = data[12:16]
+        if kind == b"VP8 ":
+            width, height = struct.unpack("<HH", data[26:30])
+            return width & 0x3FFF, height & 0x3FFF
+        if kind == b"VP8L":
+            bits = int.from_bytes(data[21:25], "little")
+            return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+        if kind == b"VP8X":
+            return int.from_bytes(data[24:27], "little") + 1, int.from_bytes(data[27:30], "little") + 1
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", data[16:24])
+    if data[:2] == b"\xff\xd8":
+        at = 2
+        while at + 9 < len(data):
+            marker, length = data[at + 1], struct.unpack(">H", data[at + 2:at + 4])[0]
+            if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+                height, width = struct.unpack(">HH", data[at + 5:at + 9])
+                return width, height
+            at += 2 + length
+    fail("the size of %s cannot be read. Use WebP, PNG or JPEG." % path.relative_to(ROOT))
+
+
+def thumb(pub):
+    """The small picture of a paper, assets/papers/<slug>/thumb.webp, or None if there is none."""
+    path = ROOT / "assets" / "papers" / pub["slug"] / "thumb.webp"
+    return "assets/papers/%s/thumb.webp" % pub["slug"] if path.is_file() else None
+
+
+def thumb_tag(pub, root):
+    width, height = image_size(ROOT / thumb(pub))
+    return '<img src="%s%s" width="%d" height="%d" alt="" loading="lazy">' % (root, thumb(pub), width, height)
+
+
+def figure_html(pub, figure, root):
+    """One figure of a paper: its images side by side, each opening large, and the caption below."""
+    slug = pub["slug"]
+    panels = figure["panels"]
+    columns = figure.get("columns") or (2 if len(panels) == 4 else min(len(panels), 3))
+    label = "Figure %d" % figure["number"]
+    items = []
+    for index, panel in enumerate(panels):
+        path = ROOT / "assets" / "papers" / slug / panel["file"]
+        if not path.is_file():
+            fail("'%s' names the image %s, which is not in assets/papers/%s/" % (slug, panel["file"], slug))
+        width, height = image_size(path)
+        letter = "(%s)" % "abcdefghijklmnopqrstuvwxyz"[index] if len(panels) > 1 else ""
+        name = " ".join(part for part in (label, letter) if part)
+        sub = ""
+        if letter:
+            sub = '<span class="fig-sub"><b>%s</b> %s</span>' % (letter, esc(panel.get("caption", "")))
+        items.append('<a class="fig-panel" href="{root}assets/papers/{slug}/{file}" data-figure="figure-{number}" data-name="{name}" data-sub="{text}">'
+                     '<img src="{root}assets/papers/{slug}/{file}" width="{width}" height="{height}" alt="{name}" loading="lazy">{sub}</a>'
+                     .format(root=root, slug=slug, file=esc(panel["file"]), number=figure["number"], name=name,
+                             text=esc(panel.get("caption", "")), width=width, height=height, sub=sub))
+    return """<figure class="fig{one}" id="figure-{number}">
+  <div class="fig-panels fig-cols-{columns}">
+    {items}
+  </div>
+  <figcaption><span class="fig-n">{label}</span> <span class="fig-text">{caption}</span></figcaption>
+</figure>""".format(one=" fig-one" if len(panels) == 1 else "", number=figure["number"], columns=columns, items="\n    ".join(items), label=label, caption=esc(figure["caption"]))
+
+
 def author_line(pub, link_owner=None):
     parts = []
     for author in pub["authors"]:
@@ -155,9 +222,10 @@ def entry(pub, root):
     links.append('<button type="button" class="tag" data-panel="bib-%s" aria-expanded="false" aria-controls="bib-%s" hidden>Bib</button>' % (slug, slug))
     panels.append('<div class="pub-panel" id="bib-%s" hidden><pre class="bib">%s</pre></div>' % (slug, esc(bibtex(pub))))
     links.append('<a class="tag tag-page" href="%s">Page</a>' % page)
+    picture = '<a class="pub-thumb" href="%s" tabindex="-1" aria-hidden="true">%s</a>' % (page, thumb_tag(pub, root)) if thumb(pub) else ""
     return "\n".join([
         '<li class="pub" id="%s">' % slug,
-        '  <div class="pub-side"><span class="venue">%s</span></div>' % esc(pub["venue"]),
+        '  <div class="pub-side"><span class="venue">%s</span>%s</div>' % (esc(pub["venue"]), picture),
         '  <div class="pub-main">',
         '    <p class="title"><a href="%s">%s</a></p>' % (page, esc(pub["title"])),
         '    <p class="authors">%s</p>' % author_line(pub),
@@ -226,7 +294,7 @@ def top_bar(current, root, pubs):
 </header>""" % (root or "./", OWNER, "\n        ".join(items), BARS, MOON, SUN)
 
 
-def frame(*, path, title, description, body, current, pubs, version, scripts=("site.js",), head=""):
+def frame(*, path, title, description, body, current, pubs, version, scripts=("site.js",), head="", image="assets/portrait.jpg"):
     root = "../" * path.count("/")
     today = date.today()
     script_tags = "\n".join('<script src="%sassets/%s?v=%s" defer></script>' % (root, name, version) for name in scripts)
@@ -245,7 +313,7 @@ def frame(*, path, title, description, body, current, pubs, version, scripts=("s
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{description}">
   <meta property="og:url" content="{site}{path}">
-  <meta property="og:image" content="{site}assets/portrait.jpg">
+  <meta property="og:image" content="{site}{image}">
   <meta name="twitter:card" content="summary">
 
   <meta name="color-scheme" content="light dark">
@@ -290,7 +358,7 @@ def frame(*, path, title, description, body, current, pubs, version, scripts=("s
 </html>
 """.format(title=esc(title), description=esc(description), owner=OWNER, site=SITE, path=path,
            og_type="profile" if path == "" else "article" if path.startswith("papers/") and path != "papers/" else "website",
-           root=root, version=version, head=head, top_bar=top_bar(current, root, pubs), body=body.strip("\n"),
+           root=root, version=version, head=head, image=image, top_bar=top_bar(current, root, pubs), body=body.strip("\n"),
            year=today.year, month=today.strftime("%B %Y"), arrow=ARROW_UP, scripts=script_tags)
 
 
@@ -365,19 +433,23 @@ def publications_page(pubs, version):
 def papers_page(pubs, version):
     cards = []
     for pub in pubs:
-        cards.append("""<li><a class="card" href="{slug}/">
+        if thumb(pub):
+            picture = '\n  <span class="card-img">%s</span>' % thumb_tag(pub, "../")
+        else:
+            picture = '\n  <span class="card-img card-img-none" aria-hidden="true"><span>%s</span></span>' % esc(pub["venue"])
+        cards.append("""<li><a class="card" href="{slug}/">{picture}
   <span class="card-top"><span class="venue">{venue}</span><span class="card-year">{year}</span></span>
   <span class="card-title">{title}</span>
   <span class="card-authors">{authors}</span>
-</a></li>""".format(slug=pub["slug"], venue=esc(pub["venue"]), year=pub["year"], title=esc(pub["title"]),
+</a></li>""".format(picture=picture, slug=pub["slug"], venue=esc(pub["venue"]), year=pub["year"], title=esc(pub["title"]),
                     authors=esc(", ".join(pub["authors"]))))
     body = """<section class="hero hero-page" id="top">
   <div class="wrap">
     <p class="eyebrow">One page per paper</p>
     <h1>Papers</h1>
     <p class="lead">
-      Each paper has a page of its own, with the abstract, the links to the publication, the PDF and the code
-      where they exist, and the BibTeX entry.
+      Each paper has a page of its own, with the abstract, the figures, the links to the publication, the PDF
+      and the code where they exist, and the BibTeX entry.
     </p>
   </div>
 </section>
@@ -391,7 +463,7 @@ def papers_page(pubs, version):
 </section>""".format(cards="\n".join(cards))
     return "papers/", frame(
         path="papers/", title="Papers | " + OWNER, current="papers", pubs=pubs, version=version, body=body,
-        description="The papers of %s, each with a page of its own: abstract, links to publication, PDF and code, and BibTeX entry." % OWNER)
+        description="The papers of %s, each with a page of its own: abstract, figures, links to publication, PDF and code, and BibTeX entry." % OWNER)
 
 
 def paper_page(pubs, index, version):
@@ -402,46 +474,58 @@ def paper_page(pubs, index, version):
     for position, (label, address) in enumerate(link_items(pub, long_labels=True)):
         kind = "btn btn-primary" if position == 0 else "btn"
         buttons.append('<li><a class="%s" href="%s">%s</a></li>' % (kind, esc(address), esc(label)))
+    figures = pub.get("figure", [])
+    if figures:
+        buttons.append('<li><a class="btn" href="#figures">Figures</a></li>')
     buttons.append('<li><a class="btn" href="#cite">BibTeX</a></li>')
+    teaser = ""
+    if thumb(pub):
+        teaser = '\n    <a class="teaser" href="%s" aria-label="To the figures of the paper">%s</a>' % (
+            "#figures" if figures else "#cite", thumb_tag(pub, root).replace(' loading="lazy"', ""))
     status = '<span class="status">%s</span>' % esc(pub["status"]) if pub.get("status") else ""
 
     parts = ["""<section class="hero hero-page hero-paper" id="top">
-  <div class="wrap">
-    <p class="crumbs"><a href="{root}papers/">Papers</a><span aria-hidden="true">/</span><a href="{root}publications/#{slug}">Publications {year}</a></p>
-    <p class="badges"><span class="venue">{venue}</span>{status}</p>
-    <h1>{title}</h1>
-    <p class="paper-authors">{authors}</p>
-    <p class="paper-where">{where}</p>
-    <ul class="links" aria-label="Links of the paper">
-      {buttons}
-    </ul>
+  <div class="wrap hero-paper-grid{with_teaser}">
+    <div class="hero-paper-text">
+      <p class="crumbs"><a href="{root}papers/">Papers</a><span aria-hidden="true">/</span><a href="{root}publications/#{slug}">Publications {year}</a></p>
+      <p class="badges"><span class="venue">{venue}</span>{status}</p>
+      <h1>{title}</h1>
+      <p class="paper-authors">{authors}</p>
+      <p class="paper-where">{where}</p>
+      <ul class="links" aria-label="Links of the paper">
+        {buttons}
+      </ul>
+    </div>{teaser}
   </div>
-</section>""".format(root=root, slug=slug, year=pub["year"], venue=esc(pub["venue"]), status=status, title=esc(pub["title"]),
-                     authors=author_line(pub, link_owner=root), where=esc(pub["where"]), buttons="\n      ".join(buttons))]
-
-    if pub.get("figure"):
-        if not (ROOT / "assets" / "papers" / pub["figure"]).is_file():
-            fail("'%s' names the figure %s, which is not in assets/papers/" % (slug, pub["figure"]))
-        caption = "<figcaption>%s</figcaption>" % esc(pub["figure_caption"]) if pub.get("figure_caption") else ""
-        parts.append("""<section class="section section-figure">
-  <div class="wrap">
-    <figure class="paper-figure"><img src="{root}assets/papers/{figure}" alt="{alt}" loading="lazy">{caption}</figure>
-  </div>
-</section>""".format(root=root, figure=esc(pub["figure"]), alt=esc(pub.get("figure_caption", "Figure of the paper")), caption=caption))
+</section>""".format(teaser=teaser, with_teaser=" has-teaser" if teaser else "", root=root, slug=slug, year=pub["year"], venue=esc(pub["venue"]), status=status, title=esc(pub["title"]),
+                     authors=author_line(pub, link_owner=root), where=esc(pub["where"]), buttons="\n        ".join(buttons))]
 
     if pub.get("abstract"):
+        keywords = ""
+        if pub.get("keywords"):
+            keywords = '\n<ul class="chips keywords" aria-label="Keywords">%s</ul>' % "".join("<li>%s</li>" % esc(word) for word in pub["keywords"])
         parts.append("""<section class="section" id="abstract">
   <div class="wrap split">
-    <h2>Abstract</h2>
+    <h2><span class="over">The paper</span>Abstract</h2>
     <div class="body abstract">
-{abstract}
+{abstract}{keywords}
     </div>
   </div>
-</section>""".format(abstract=paragraphs(pub["abstract"])))
+</section>""".format(abstract=paragraphs(pub["abstract"]), keywords=keywords))
+
+    if figures:
+        parts.append("""<section class="section" id="figures">
+  <div class="wrap split">
+    <h2><span class="over">From the paper</span>Figures</h2>
+    <div class="body body-wide figs">
+{figures}
+    </div>
+  </div>
+</section>""".format(figures="\n".join(figure_html(pub, figure, root) for figure in figures)))
 
     parts.append("""<section class="section" id="cite">
   <div class="wrap split">
-    <h2>Citation</h2>
+    <h2><span class="over">Cite</span>Citation</h2>
     <div class="body">
       <div class="bib-box">
         <button type="button" class="copy" data-copy-from="bibtex" hidden>Copy</button>
@@ -468,7 +552,8 @@ def paper_page(pubs, index, version):
         description = "%s. %s" % (", ".join(pub["authors"]), pub["where"])
     path = "papers/%s/" % slug
     return path, frame(path=path, title="%s | %s" % (pub["title"], OWNER), description=description,
-                       body="\n\n".join(parts), current="papers", pubs=pubs, version=version)
+                       body="\n\n".join(parts), current="papers", pubs=pubs, version=version,
+                       image=thumb(pub) or "assets/portrait.jpg")
 
 
 def main():

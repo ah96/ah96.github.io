@@ -5,22 +5,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Explanations in, Explanations out: Human-in-the-Loop Social Navigation Learning | Amar Halilovic</title>
-  <meta name="description" content="Jakob Karalus, Amar Halilovic, Felix Lindner. ICDL 2021 Workshop on Human-Aligned Reinforcement Learning for Autonomous Agents and Robots, 2021.">
+  <meta name="description" content="Social navigation is a desirable capacity of every mobile robot to smoothly blend itself into a human-populated environment. A core challenge of realizing robot social navigation is the need to …">
   <meta name="author" content="Amar Halilovic">
   <link rel="canonical" href="https://ah96.github.io/papers/explanations-in-explanations-out/">
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="Explanations in, Explanations out: Human-in-the-Loop Social Navigation Learning | Amar Halilovic">
-  <meta property="og:description" content="Jakob Karalus, Amar Halilovic, Felix Lindner. ICDL 2021 Workshop on Human-Aligned Reinforcement Learning for Autonomous Agents and Robots, 2021.">
+  <meta property="og:description" content="Social navigation is a desirable capacity of every mobile robot to smoothly blend itself into a human-populated environment. A core challenge of realizing robot social navigation is the need to …">
   <meta property="og:url" content="https://ah96.github.io/papers/explanations-in-explanations-out/">
-  <meta property="og:image" content="https://ah96.github.io/assets/portrait.jpg">
+  <meta property="og:image" content="https://ah96.github.io/assets/papers/explanations-in-explanations-out/thumb.webp">
   <meta name="twitter:card" content="summary">
 
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/style.css?v=1496528e">
+  <link rel="stylesheet" href="../../assets/style.css?v=b2a15c0c">
   <script>
     /* Set the stored colour theme before the first paint, so that the page does not flash. */
     document.documentElement.classList.add("js");
@@ -72,21 +72,51 @@
 <main id="main">
 
 <section class="hero hero-page hero-paper" id="top">
-  <div class="wrap">
-    <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#explanations-in-explanations-out">Publications 2021</a></p>
-    <p class="badges"><span class="venue">ICDL 2021 Workshop</span></p>
-    <h1>Explanations in, Explanations out: Human-in-the-Loop Social Navigation Learning</h1>
-    <p class="paper-authors">Jakob Karalus, <a href="../../"><b>Amar Halilovic</b></a>, Felix Lindner</p>
-    <p class="paper-where">ICDL 2021 Workshop on Human-Aligned Reinforcement Learning for Autonomous Agents and Robots, 2021.</p>
-    <ul class="links" aria-label="Links of the paper">
-      <li><a class="btn" href="#cite">BibTeX</a></li>
-    </ul>
+  <div class="wrap hero-paper-grid has-teaser">
+    <div class="hero-paper-text">
+      <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#explanations-in-explanations-out">Publications 2021</a></p>
+      <p class="badges"><span class="venue">ICDL 2021 Workshop</span></p>
+      <h1>Explanations in, Explanations out: Human-in-the-Loop Social Navigation Learning</h1>
+      <p class="paper-authors">Jakob Karalus, <a href="../../"><b>Amar Halilovic</b></a>, Felix Lindner</p>
+      <p class="paper-where">ICDL 2021 Workshop on Human-Aligned Reinforcement Learning for Autonomous Agents and Robots, 2021.</p>
+      <ul class="links" aria-label="Links of the paper">
+        <li><a class="btn" href="#figures">Figures</a></li>
+        <li><a class="btn" href="#cite">BibTeX</a></li>
+      </ul>
+    </div>
+    <a class="teaser" href="#figures" aria-label="To the figures of the paper"><img src="../../assets/papers/explanations-in-explanations-out/thumb.webp" width="880" height="660" alt=""></a>
+  </div>
+</section>
+
+<section class="section" id="abstract">
+  <div class="wrap split">
+    <h2><span class="over">The paper</span>Abstract</h2>
+    <div class="body abstract">
+<p>Social navigation is a desirable capacity of every mobile robot to smoothly blend itself into a human-populated environment. A core challenge of realizing robot social navigation is the need to account for a vast number of possible configurations of social spaces, interaction contexts, and individual preferences. We assert that a mobile robot should be able to explain its navigational choices to humans in terms of social aspects of a situation. This way, humans can challenge the robot&#x27;s decisions and give corrective feedback. In our approach, explanations are first-class citizens employed both as inputs and as outputs. As inputs, explanations enhance human feedback (“Robot, you should not go this way, because …”). Our preliminary results indicate that allowing humans to formulate explanations as feedback can speed up training. As outputs, explanations can be used to verify that the learnt model incorporates the intended social norms, and to make navigational decisions transparent to laymen. We show how explanation-generation methods known from explainable AI (XAI) community can be adopted for this task. We sketch the project in its early stage and point out planned research directions.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="figures">
+  <div class="wrap split">
+    <h2><span class="over">From the paper</span>Figures</h2>
+    <div class="body body-wide figs">
+<figure class="fig" id="figure-1">
+  <div class="fig-panels fig-cols-2">
+    <a class="fig-panel" href="../../assets/papers/explanations-in-explanations-out/fig1a.webp" data-figure="figure-1" data-name="Figure 1 (a)" data-sub="Explanatory Feedback"><img src="../../assets/papers/explanations-in-explanations-out/fig1a.webp" width="1300" height="975" alt="Figure 1 (a)" loading="lazy"><span class="fig-sub"><b>(a)</b> Explanatory Feedback</span></a>
+    <a class="fig-panel" href="../../assets/papers/explanations-in-explanations-out/fig1b.webp" data-figure="figure-1" data-name="Figure 1 (b)" data-sub="Learning"><img src="../../assets/papers/explanations-in-explanations-out/fig1b.webp" width="1115" height="659" alt="Figure 1 (b)" loading="lazy"><span class="fig-sub"><b>(b)</b> Learning</span></a>
+    <a class="fig-panel" href="../../assets/papers/explanations-in-explanations-out/fig1c.webp" data-figure="figure-1" data-name="Figure 1 (c)" data-sub="Detour"><img src="../../assets/papers/explanations-in-explanations-out/fig1c.webp" width="1300" height="975" alt="Figure 1 (c)" loading="lazy"><span class="fig-sub"><b>(c)</b> Detour</span></a>
+    <a class="fig-panel" href="../../assets/papers/explanations-in-explanations-out/fig1d.webp" data-figure="figure-1" data-name="Figure 1 (d)" data-sub="Explanation"><img src="../../assets/papers/explanations-in-explanations-out/fig1d.webp" width="640" height="480" alt="Figure 1 (d)" loading="lazy"><span class="fig-sub"><b>(d)</b> Explanation</span></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 1</span> <span class="fig-text">Envisioned full lifecycle: a) A person is watching a soccer game, while a robot (R) is about to move through the person&#x27;s cone of vision. The person reacts and gives the robot feedback that it should not move through the field of vision because he is watching the game. b) This explanatory feedback is then used by the HRL algorithm to learn a suitable policy respecting the person&#x27;s needs. Here, the robot updates its policy to account for the human (H), its personal space (PS), and the field of view (FV). c) The robot then uses the updated policy to create a different path that respects the learnt social norm. d) Finally, the trainer can inspect the learnt policy of the robot with the help of XAI methods like LIME. Here, it can be verified that the robot&#x27;s behaviour is based correctly on the field of vision (and not on the person itself or his personal space).</span></figcaption>
+</figure>
+    </div>
   </div>
 </section>
 
 <section class="section" id="cite">
   <div class="wrap split">
-    <h2>Citation</h2>
+    <h2><span class="over">Cite</span>Citation</h2>
     <div class="body">
       <div class="bib-box">
         <button type="button" class="copy" data-copy-from="bibtex" hidden>Copy</button>
@@ -119,6 +149,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
 </a>
 
-<script src="../../assets/site.js?v=1496528e" defer></script>
+<script src="../../assets/site.js?v=b2a15c0c" defer></script>
 </body>
 </html>

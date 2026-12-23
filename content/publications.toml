@@ -7,7 +7,14 @@
 # doi, arxiv, url, pdf, code, demo, video     the links of the paper. Leave out what does not exist.
 # selected  true puts the paper on the start page and into the Papers menu, under the label "menu"
 # abstract  the abstract as published. Without it the page shows links and citation only.
-# figure, figure_caption     optional: an image in assets/papers/ shown on the page, and its caption
+# keywords  optional: the keywords of the paper, shown below the abstract
+#
+# The figures of a paper lie in assets/papers/<slug>/. One [[publication.figure]] block each, after [publication.bibtex]:
+#   number   the number of the figure in the paper
+#   caption  its caption
+#   panels   its images from left to right, each { file = "...", caption = "..." }. The caption of an image is optional.
+#   columns  optional: how many images stand in one row
+# The picture thumb.webp in that folder, 4:3, is shown on the card of the paper, in the lists and at the top of its page.
 # [publication.bibtex]       the fields of the BibTeX entry. Title, authors, year, DOI and arXiv number are added from above.
 
 [[publication]]
@@ -34,6 +41,7 @@ classification architectures show that AA-SHAP produces more faithful attributio
 methods while improving computational speed and maintaining SHAP's theoretical axioms. The source
 code is available at https://github.com/vhasic/AA-SHAP.
 '''
+keywords = ["Explainable AI", "Explainability", "Interpretability", "Image Classification", "Deep Neural Networks", "XAI", "SHAP"]
 [publication.bibtex]
 type = "article"
 key = "hasic2026aashap"
@@ -42,6 +50,12 @@ volume = "43"
 number = "9"
 pages = "e70376"
 publisher = "Wiley"
+[[publication.figure]]
+number = 2
+caption = "Visualization of the Superpixel Attention Affinity matrix C and the resulting meta-superpixel formation for an example ImageNet image. Further qualitative analysis is provided in Section 5."
+panels = [
+  { file = "fig2.webp" },
+]
 
 [[publication]]
 slug = "preference-aware-explanations"
@@ -64,12 +78,37 @@ and alignment across diverse user archetypes. These findings motivate the develo
 preference-aware, uncertainty-driven explanation mechanisms for robust, adaptive robot communication
 in heterogeneous HRI settings.
 '''
+keywords = ["Human-Robot Interaction", "Explainable Robotics", "Preference-aware Explanations", "Adaptive Robot Explanations"]
 [publication.bibtex]
 type = "inproceedings"
 key = "halilovic2026simulating"
 booktitle = "Companion Proceedings of the 21st ACM/IEEE International Conference on Human-Robot Interaction"
 pages = "706--710"
 publisher = "ACM"
+[[publication.figure]]
+number = 1
+caption = "Robots interact with users who differ widely in goals, knowledge, and explanation preferences. A fixed explanation strategy fails to accommodate this diversity; instead, robots must adaptively learn user-specific preferences while maintaining robustness across them."
+panels = [
+  { file = "fig1.webp" },
+]
+[[publication.figure]]
+number = 2
+caption = "Experiment 1: Final-episode regret as a function of the BA mixing parameter α for all user archetypes. Fixed baselines are insensitive to α, while BA exhibits structured sensitivity: different values of α shift regret across user types, with α = 0.25 achieving zero regret for all archetypes in this experiment."
+panels = [
+  { file = "fig2.webp" },
+]
+[[publication.figure]]
+number = 3
+caption = "Experiment 2: Mean utility (bars, left axis) and mean explanation-preference alignment (lines, right axis) per policy and user archetype. The BA policy achieves consistently high utility and alignment across all archetypes."
+panels = [
+  { file = "fig3.webp" },
+]
+[[publication.figure]]
+number = 4
+caption = "Experiment 3: Learning curves showing final-episode regret as a function of episode budget. The BA policy rapidly converges to low regret, demonstrating efficient online adaptation."
+panels = [
+  { file = "fig4.webp" },
+]
 
 [[publication]]
 slug = "adaptive-explanation-strategy-selection"
@@ -95,12 +134,66 @@ adaptive policies can outperform fixed strategies under heterogeneous response m
 results frame explanation as an adaptive social action rather than a static post-hoc justification,
 providing a principled foundation for long-term socially aware robot interaction.
 '''
+keywords = ["Social robot communication", "Adaptive interaction", "Bayesian preference learning"]
 [publication.bibtex]
 type = "inproceedings"
 key = "halilovic2026adaptive"
 booktitle = "Proceedings of the 18th International Conference on Social Robotics (ICSR 2026)"
 publisher = "Springer Nature"
 note = "Accepted, in press"
+[[publication.figure]]
+number = 1
+caption = "In a library assistance scenario, a delay in retrieving a requested item may lead to different interaction trajectories depending on the robot's communicative strategy and the human's response: (a) communication supports continued cooperation, (b) absence of explanation or mismatched communication can degrade interaction quality."
+panels = [
+  { file = "fig1a.webp", caption = "Cooperative interaction trajectory" },
+  { file = "fig1b.webp", caption = "Degraded interaction trajectory" },
+]
+[[publication.figure]]
+number = 2
+caption = "Effect of proactive explanations on user curiosity. Bars show the percentage of participants selecting each curiosity item in the Explanation Curiosity Checklist. Participants in the silent condition (G1) reported consistently higher curiosity across most questions, indicating that the absence of explanations increases informational demand and perceived uncertainty about the robot's behavior. G1 participants were less curious than G2 ones only regarding robot's answers to their questions (Q8)."
+panels = [
+  { file = "fig2.webp" },
+]
+[[publication.figure]]
+number = 3
+caption = "Distribution of responses to the Explanation Satisfaction questionnaire (Likert scale 1–5). Scores in the explanation condition (G2) trend slightly higher on several items, but the overall difference (mean across Q1–Q7) is small and not statistically significant in this study."
+panels = [
+  { file = "fig3.webp" },
+]
+[[publication.figure]]
+number = 4
+caption = "Conceptual interaction loop of the proposed framework. The robot observes the current situation, selects a communication strategy, observes the human response, and updates its belief for future interactions."
+panels = [
+  { file = "fig4.webp" },
+]
+[[publication.figure]]
+number = 5
+caption = "Results for the explanation-oriented user (Type 1). When a single communication strategy is globally optimal, the adaptive policy converges to the best fixed policy, whereas mismatched strategies accumulate regret."
+panels = [
+  { file = "fig5a.webp", caption = "Average utility over interaction steps for the explanation-oriented user (Type 1). The fixed Always Explain policy achieves the highest performance, while the adaptive policy gradually converges toward it." },
+  { file = "fig5b.webp", caption = "Cumulative regret for the explanation-oriented user. The adaptive policy initially explores different communication actions before converging toward the optimal strategy." },
+]
+[[publication.figure]]
+number = 6
+caption = "Results for the minimalist user (Type 2). When concise updates are consistently preferred, the adaptive strategy identifies and converges toward the optimal communication policy."
+panels = [
+  { file = "fig6a.webp", caption = "Average utility over interaction steps for the minimalist user (Type 2). The fixed Always Update policy achieves the highest performance, while the adaptive policy converges toward this strategy over time." },
+  { file = "fig6b.webp", caption = "Cumulative regret for the minimalist user. The adaptive strategy approaches the regret of the optimal fixed policy, whereas mismatched policies accumulate substantially higher regret." },
+]
+[[publication.figure]]
+number = 7
+caption = "Results for the heterogeneous user (Type 3). In environments with situation-dependent preferences, adaptive explanation strategy selection achieves higher long-term utility and lower regret than static policies."
+panels = [
+  { file = "fig7a.webp", caption = "Because the optimal communication action varies across situations, no single fixed strategy performs optimally. The adaptive policy progressively improves performance through learning." },
+  { file = "fig7b.webp", caption = "Cumulative regret for the situation-sensitive user. Fixed strategies accumulate regret when their action choice does not match the context, while the adaptive policy reduces regret through belief updating." },
+]
+[[publication.figure]]
+number = 8
+caption = "Dynamic preference regime (Type 4). Under noisy preference switching, fixed strategies become brittle when user preferences change, while the adaptive policy remains responsive through belief updating."
+panels = [
+  { file = "fig8a.webp", caption = "Average utility under switching preferences." },
+  { file = "fig8b.webp", caption = "Cumulative regret under switching preferences." },
+]
 
 [[publication]]
 slug = "graph-decision-forest"
@@ -110,6 +203,29 @@ title = "Novel Explainable Graph–Decision Forest Framework for Interpretable P
 authors = ["Pınar Karadayı-Ataş", "Amar Halilovic"]
 where = "Applications of Evolutionary Computation (EvoApplications 2026), Springer, 2026, pp. 271–287."
 doi = "10.1007/978-3-032-23607-4_17"
+abstract = '''
+Early and accurate detection of pancreatic tumors remains a critical challenge due to the organ’s
+deep anatomical location, the low contrast of CT images, and the subtle morphological differences
+between malignant and normal tissues. To overcome these restrictions, this work presents
+Graph-ForestXAI, an innovative and comprehensible hybrid framework that combines neural decision
+forests, convolutional texture learning, and region-based graph representation for transparent tumor
+classification. To describe the structural continuity and regional interdependence within pancreatic
+tissue, a Region Adjacency Graph (RAG) is created after each CT image is initially divided into
+homogenous superpixel sections using the SLIC algorithm. A lightweight CNN learns deep texture
+embeddings, which are then combined with descriptive graph characteristics. A Neural-Decision-Forest
+(NDF) classifier that combines rule-path reasoning and prediction processes the combined feature
+space. The suggested model is unique in combining topological and deep descriptors in an
+understandable way, presenting CT data as relational structures rather than raw pixels. Furthermore,
+its multi-layer explainability module produces human-readable evidence through rule-based decision
+paths, Grad-CAM saliency maps, and concept-level indicators such as texture irregularity, boundary
+asymmetry, and regional contrast. Experiments on pancreatic CT datasets demonstrate that
+Graph-ForestXAI achieves 91.3% accuracy and outperforms conventional CNN and handcrafted-feature
+methods, while maintaining high clinical transparency and partial interpretability through its
+rule-based reasoning module. The proposed approach thus bridges data-driven precision and clinical
+transparency, providing radiologists with a region-aware and trustworthy decision-support tool for
+early pancreatic tumor detection.
+'''
+keywords = ["Explainable Artificial Intelligence (XAI)", "Graph-based Medical Image Analysis", "Pancreatic Tumor Detection"]
 [publication.bibtex]
 type = "inproceedings"
 key = "karadayiatas2026novel"
@@ -117,6 +233,31 @@ booktitle = "Applications of Evolutionary Computation"
 series = "Lecture Notes in Computer Science"
 pages = "271--287"
 publisher = "Springer"
+[[publication.figure]]
+number = 1
+caption = "Overall flowchart of the proposed Graph-ForestXAI framework describing the pipeline from CT input to explainable diagnostic output."
+panels = [
+  { file = "fig1.webp" },
+]
+[[publication.figure]]
+number = 2
+caption = "ROC curve of the proposed Graph-ForestXAI model showing an AUC of approximately 0.95, with an optimal operating point (Sensitivity ≈ 0.93, Specificity ≈ 0.90)."
+panels = [
+  { file = "fig2.webp" },
+]
+[[publication.figure]]
+number = 3
+caption = "Confusion matrix for the test set of 424 CT images (210 tumor, 214 healthy), showing overall accuracy of 91.5%, sensitivity of 93.3%, and specificity of 89.7%."
+panels = [
+  { file = "fig3.webp" },
+]
+[[publication.figure]]
+number = 4
+caption = "Grad-CAM visualizations on representative pancreatic CT slices showing model attention over potential tumor regions."
+panels = [
+  { file = "fig4a.webp" },
+  { file = "fig4b.webp" },
+]
 
 [[publication]]
 slug = "mental-model-aware-retail-robots"
@@ -126,10 +267,28 @@ title = "Mental-Model-Aware Retail Robots: Neuro-Symbolic Explainable Assistance
 authors = ["Senka Krivić", "Amar Halilovic", "Diogo S. Carvalho", "Salman Ahmad"]
 where = "ASIMOV Workshop at the 18th International Conference on Social Robotics (ICSR 2026), 2026."
 code = "https://github.com/rezaillm/robot-retail-framework-icsr26-asimov"
+abstract = '''
+Service robots are increasingly envisioned for commercial environments, where they may support
+customers through product discovery, recommendation, and purchase assistance. This paper proposes a
+neuro-symbolic framework for trustworthy retail robots that combines LLM-based dialogue with
+symbolic reasoning over verified interaction state, explicit customer mental models, and PDDL-style
+planning constraints. The framework aims to make recommendations more grounded, transparent, and
+contestable while preserving natural interaction. We implement a prototype and run a 200-interaction
+simulation, which shows that the LLM already achieves near-perfect budget compliance, while the
+symbolic layer's primary contribution is to guarantee systematic contestability cues and an
+auditable plan trace.
+'''
+keywords = ["Human-Robot Interaction (HRI)", "Retail Robots", "Large Language Model (LLM)", "Symbolic Planning", "Explainable AI", "Trustworthy Commerce"]
 [publication.bibtex]
 type = "inproceedings"
 key = "krivic2026mental"
 booktitle = "ASIMOV Workshop at the 18th International Conference on Social Robotics (ICSR 2026)"
+[[publication.figure]]
+number = 1
+caption = "LLM handles conversational interpretation and response realization. Symbolic state and PDDL-style planner constrain recommendation behavior using verified interaction state, inferred mental model, retail world state, and ethical interaction constraints."
+panels = [
+  { file = "fig1.webp" },
+]
 
 [[publication]]
 slug = "parametric-user-abstractions"
@@ -149,6 +308,7 @@ parameters serve as an interpretable control interface for selecting and constra
 generation. We ground the approach in a robot librarian scenario, where a robot assists visitors
 while encountering interruptions, delays, and failures that call for adaptive explanations.
 '''
+keywords = ["Human–Robot Interaction", "Explainable AI", "Personalization", "Adaptive Robot Explanations"]
 [publication.bibtex]
 type = "inproceedings"
 key = "halilovic2026parametric"
@@ -157,6 +317,12 @@ series = "CEUR Workshop Proceedings"
 volume = "4206"
 pages = "245--248"
 url = "https://ceur-ws.org/Vol-4206/ParaAdapt-1.pdf"
+[[publication.figure]]
+number = 1
+caption = "Parametric user abstraction in the robot librarian scenario. A library robot encounters an explanation-triggering event, such as a blocked path, a delay, or a deviation. The current interaction context is combined with a user-specific latent parameter vector encoding explanation preferences, context sensitivity, and attribute dependencies. The resulting explanation is adapted to the user and updated over time from feedback."
+panels = [
+  { file = "fig1.webp" },
+]
 
 [[publication]]
 slug = "explanation-driven-task-planning"
@@ -196,6 +362,18 @@ explainability and reliable robot autonomy.
 [publication.bibtex]
 type = "misc"
 key = "halilovic2026ontology"
+[[publication.figure]]
+number = 1
+caption = "A robot librarian holding a book navigates a library environment, where nearby objects may obstruct the path and prompt an explanation."
+panels = [
+  { file = "fig1.webp" },
+]
+[[publication.figure]]
+number = 2
+caption = "Ontology-guided affordance reasoning in the library scenario. The robot reasons about nearby objects, their affordances, current affordance states, and robot-centered qualitative spatial relations to identify relevant and actionable explanation factors."
+panels = [
+  { file = "fig2.webp" },
+]
 
 [[publication]]
 slug = "affordance-based-explanations"
@@ -227,6 +405,57 @@ key = "halilovic2025affordance"
 booktitle = "2025 IEEE International Conference on Robotics and Automation (ICRA)"
 pages = "13523--13529"
 publisher = "IEEE"
+[[publication.figure]]
+number = 1
+caption = "A robot (TIAGo from PAL Robotics) is supposed to fetch a book, but its path is blocked by objects in front of it. The robot knows the possibilities of objects and thinks about the possible actions with which one can act on objects."
+panels = [
+  { file = "fig1.webp" },
+]
+[[publication.figure]]
+number = 2
+caption = "Besides spatial and semantic attributes, the object (table in the image) also has actionable attributes (affordances)."
+panels = [
+  { file = "fig2.webp" },
+]
+[[publication.figure]]
+number = 3
+caption = "Besides spatial and semantic, the affordance-based ontology also contains affordance properties. Affordances and other properties of the same object can be located in different regions at different times."
+panels = [
+  { file = "fig3.webp" },
+]
+[[publication.figure]]
+number = 4
+caption = "(a) The possible disposition of the activity space regions is where an agent can act on two objects. The agent shares a transactional region with each object that allows activity realization. (b) A modified single-cross calculus allows for making semantic (qualitative) spatial relations between an agent (relatum) and affordants (referents)."
+panels = [
+  { file = "fig4a.webp" },
+  { file = "fig4b.webp" },
+]
+[[publication.figure]]
+number = 5
+caption = "Visual explanations for the example planning failure case from Fig. 1. Objects blocking the robot's progression toward the book in the cabinet are colored red, illustrating their negative influence on the path planning. Objects with no such influence are colored with a neutral light gray."
+panels = [
+  { file = "fig5.webp" },
+]
+[[publication.figure]]
+number = 6
+caption = "The explanation generation framework."
+panels = [
+  { file = "fig6.webp" },
+]
+[[publication.figure]]
+number = 7
+caption = "The figure illustrates a stacked histogram of responses for each question (Table II). The median and mode responses for each question were 4 (Somewhat Agree) or 5 (Strongly Agree), indicating a generally positive participants' perception of the multimodal affordance-based explanations."
+panels = [
+  { file = "fig7.webp" },
+]
+[[publication.figure]]
+number = 8
+caption = "Effect of the verbalization space parameters on the average number of generated words in the verbalization."
+panels = [
+  { file = "fig8a.webp", caption = "Average number of words for abstraction and specificity." },
+  { file = "fig8b.webp", caption = "Average number of words for abstraction and explanation." },
+  { file = "fig8c.webp", caption = "Average number of words for explanation and specificity." },
+]
 
 [[publication]]
 slug = "explainable-robot-navigation"
@@ -263,12 +492,50 @@ title = "Towards Affordance-Based Explanations of Robot Motion Planning"
 authors = ["Amar Halilovic", "Senka Krivić"]
 where = "Proceedings of the Austrian Symposium on AI, Robotics, and Vision (AIRoV 2024), innsbruck university press, 2025, pp. 283–293."
 doi = "10.15203/99106-150-2-52"
+abstract = '''
+With the rapid integration of robots across diverse domains, explaining decision-making processes
+governing their behavior is essential for enhancing transparency and trust in human-robot
+collaboration. This paper explores the concept of affordance-based explanations as a novel approach
+to understanding motion planning decisions. Affordances, rooted in ecological psychology, provide a
+theoretical framework for understanding inherent action possibilities of static and dynamic entities
+in the world to whom a robot can refer in its explanations. We show the integration of affordances
+into visual and textual explanations of typical robot motion explanatory scenarios, such as planning
+failures and trajectory preferences. Through this research, we aim to contribute to the growing body
+of knowledge in explainable robotics, particularly in the context of robot motion planning, paving
+the way for safer, more understandable, and collaborative human-robot interactions.
+'''
 [publication.bibtex]
 type = "inproceedings"
 key = "halilovic2025towards"
 booktitle = "Proceedings of the Austrian Symposium on AI, Robotics, and Vision (AIRoV 2024)"
 pages = "283--293"
 publisher = "innsbruck university press"
+[[publication.figure]]
+number = 1
+caption = "Single-cross and TPCC QSR calculi are used for making semantic (qualitative) spatial relations between an agent (relatum) and affordants (referents). Single-cross allows for more human-friendly spatial relations, while TPCC allows for more fine-grained spatial relations."
+panels = [
+  { file = "fig1a.webp", caption = "Single-cross" },
+  { file = "fig1b.webp", caption = "TPCC" },
+]
+[[publication.figure]]
+number = 2
+caption = "The example of an ontology structure. Besides spatial and semantic, the ontology contains also affordance properties. Objects are said to have affordances or that they afford an activity of the type defined by an affordance. Besides that, affordances and other properties of the same object can be located in different regions at different times."
+panels = [
+  { file = "fig2.webp" },
+]
+[[publication.figure]]
+number = 3
+caption = "Affordance-based visual explanations are in the form of an explanation map that shows a bird-eye view of the robot, its surroundings, and the contribution of all object-affordance pairs. Each object with an affordance has two affordance states: movability (not-moved, moved) and openability (closed, open). The initial states of the objects in this example are: not-moved for chair, closed for door1, and open for door2. Objects that are important for the robot's decision that is being explained are colored with either green (positively impacting robot behavior) or red (negatively impacting robot behavior) color. In this example, both chair and door 1 colored in red are blocking the robot's way forward and making it choose the blue trajectory, which door 2, colored in green, allows."
+panels = [
+  { file = "fig3.webp" },
+]
+[[publication.figure]]
+number = 4
+caption = "Example cases of an object relocation problem with multiple affordance spaces (a) and explainer positioning problem around an explainee (b). The robot (explainer) is marked with R, the humans (explainees) with H and the affordance spaces with AS."
+panels = [
+  { file = "fig4a.webp", caption = "Multiple affordance regions object moving problem" },
+  { file = "fig4b.webp", caption = "Robot-human positioning" },
+]
 
 [[publication]]
 slug = "corrshap"
@@ -297,6 +564,7 @@ demonstrate that CorrSHAP outperforms the comparable Monte Carlo SHAP method in 
 faithfulness, achieving this in a fraction of a second, with a 55-fold speed improvement. The source
 code is available on the link (https://github.com/vhasic/CorrSHAP).
 '''
+keywords = ["Explainable AI", "Image classification", "SHAP", "Concept-based explanations", "Pearson Correlation"]
 [publication.bibtex]
 type = "inproceedings"
 key = "hasic2025superpixel"
@@ -304,6 +572,40 @@ booktitle = "Explainable Artificial Intelligence"
 series = "Communications in Computer and Information Science"
 pages = "27--44"
 publisher = "Springer"
+[[publication.figure]]
+number = 1
+caption = "Framework of the proposed CorrSHAP method. Input image x is segmented into superpixels S. Superpixels are vectorized and centralized into vectors V. Correlation matrix C between superpixels is calculated using cosine similarity between individual vectors. For each superpixel, we take correlated superpixels, where correlation is higher than threshold |C_ij| > τ, and perform perturbations on all combinations to calculate superpixel attribution."
+panels = [
+  { file = "fig1.webp" },
+]
+[[publication.figure]]
+number = 2
+caption = "Performance analysis as a function of the threshold τ. Option 1 - raw pixel vectorization, Option 2 - feature map vectorization, and Option 3 - gradient vectorization. Lower AUC deletion, higher AUC insertion scores, and lower execution time indicate superior performance. The execution time decreases sharply until τ = 0.5, without sacrificing method faithfulness. Further reductions in τ yield diminishing returns in performance. Consequently, τ = 0.5 was selected as the optimal threshold for subsequent experiments."
+panels = [
+  { file = "fig2a.webp", caption = "Mean AUC insertion performance depending on threshold." },
+  { file = "fig2b.webp", caption = "Mean AUC deletion performance depending on threshold." },
+  { file = "fig2c.webp", caption = "Execution time depending on threshold." },
+]
+[[publication.figure]]
+number = 3
+caption = "Correlation matrices for CorrSHAP variants, showing the two most correlated superpixels with superpixel 5 in a \"jeep\" image. Correlation values generally range from ±0.1 to ±0.3, indicating weak superpixel correlations. Diagonal elements (self-correlation) are, in some cases, 1.01 due to rounding errors."
+panels = [
+  { file = "fig3a.webp", caption = "Correlation matrix Option 1." },
+  { file = "fig3b.webp", caption = "Correlation matrix Option 2." },
+  { file = "fig3c.webp", caption = "Correlation matrix Option 3." },
+]
+[[publication.figure]]
+number = 4
+caption = "Qualitative comparison of explanations generated by CorrSHAP and MCSHAP. Visual inspection reveals that CorrSHAP's explanations are more consistent with human perception of important image features (like in the elephant image explanation)."
+panels = [
+  { file = "fig4.webp" },
+]
+[[publication.figure]]
+number = 5
+caption = "Number of Possible Coalitions for SHAP Calculation. The graph illustrates the exponential growth in the number of possible coalitions as the number of features (n) increases. The y-axis represents the number of possible coalitions, calculated as (2ⁿ). A red dotted line is drawn at y = 100 to highlight the threshold of 100 coalitions used for MCSHAP. The plot demonstrates the rapid increase in computational complexity with adding each feature, emphasizing the challenges in SHAP value calculations."
+panels = [
+  { file = "fig5.webp" },
+]
 
 [[publication]]
 slug = "planning-of-explanations"
@@ -335,6 +637,39 @@ key = "halilovic2024planning"
 booktitle = "2024 IEEE International Conference on Robotics and Automation (ICRA)"
 pages = "5478--5484"
 publisher = "IEEE"
+[[publication.figure]]
+number = 1
+caption = "The autonomous robot (TIAGo by PAL Robotics, marked by the white-bordered circle in visual explanation in Fig. 1b) encounters a stoppage trying to follow its original path (depicted in light grey in Fig. 1b). The motion planner cannot find an alternative path triggered by the presence of the chair in front of the robot and the nearby human. The primary causes (the chair and the human) of this planning failure are emphasized in the visual explanation (highlighted in red). Other objects are color-coded with a heat map, which reflects their distances from the robot. The textual explanation provides the key reason (in terms of objects) underlying the robot's stoppage."
+panels = [
+  { file = "fig1a.webp", caption = "Navigation scenario" },
+  { file = "fig1b.webp", caption = "Corresponding explanation" },
+]
+[[publication.figure]]
+number = 2
+caption = "HiXRoN - Hierarchical eXplainable Robot Navigation Framework. We are modeling three hierarchical levels of explanation generation in HiXRoN (timing, representation, and duration) with automated planning."
+panels = [
+  { file = "fig2.webp" },
+]
+[[publication.figure]]
+number = 3
+caption = "a) Textual explanations consist of carefully crafted, straightforward statements that provide participants with information about the robot's current action, objects in the vicinity, and the rationale behind any unexpected behavior it exhibits; b) A robot's social space is divided into four zones (Lindner, 2015; Hall, 1966): intimate, personal, social and public, respectively increasing in the distance from the robot. Each zone can be divided into two regions: near and far."
+panels = [
+  { file = "fig3a.webp", caption = "Textual explanations" },
+  { file = "fig3b.webp", caption = "Zones of Hall's social space" },
+]
+[[publication.figure]]
+number = 4
+caption = "The figures illustrate possible plans for the example failure situation illustrated in Fig. 1. The robot first detects the failure and a nearby human (explainee) and then starts the explanation generation process. First, it calculates the explanation timing value, proceeds with choosing an explanation representation, and finishes with calculating the explanation duration value. Explanation timing is expressed as the duration of the durative action wait, while explanation duration is expressed as the duration of the durative action explain. Both these values are calculated from a robot extroversion probability value. The durations of other functions are set to 1.0 for the sake of simplicity. The chosen explanation representation is realized by low-level actionable code; (a) The robot has an extroversion probability of 1.0. Its explanation representation threshold is small and it usually produces visual-textual explanations. In this example, its distance to the explainee was bigger than the threshold. The robot's timing and duration are both 1 second (N=10; see red-bordered rectangular areas); (b) The robot has an extroversion probability of 0.0. Its explanation representation threshold is higher and it is expected to more often produce visual-textual explanations than the extroverted counterpart. In this example, its distance to the explainee was lower than the threshold. The robot's timing and duration are both 11 seconds (N=10; see red-bordered rectangular areas)."
+panels = [
+  { file = "fig4a.webp", caption = "Explanation plan of a totally extroverted robot" },
+  { file = "fig4b.webp", caption = "Explanation plan of a totally introverted robot" },
+]
+[[publication.figure]]
+number = 5
+caption = "We used the Explanation Satisfaction Scale in our study to gather data from both control (Group 1) and experimental (Group 2) groups. The Likert bar plot illustrates the distribution of users' attitudes towards received explanations."
+panels = [
+  { file = "fig5.webp" },
+]
 
 [[publication]]
 slug = "explanation-representation"
@@ -358,12 +693,39 @@ satisfaction across different forms of explanation representation. Our empirical
 notable discrepancy in user satisfaction, with significantly higher levels observed for explanations
 that adopt a multimodal format, as opposed to those relying solely on unimodal representations.
 '''
+keywords = ["human-robot interaction", "explainable robotics", "robot navigation"]
 [publication.bibtex]
 type = "inproceedings"
 key = "halilovic2024exploring"
 booktitle = "Proceedings of the 2024 International Symposium on Technological Advances in Human-Robot Interaction"
 pages = "1--9"
 publisher = "ACM"
+[[publication.figure]]
+number = 1
+caption = "The autonomous robot (TIAGo by PAL Robotics), indicated by the white-bordered circle, experiences a planning failure trying to follow its initial trajectory (depicted in light grey) when it encounters obstructions (a trash bin and a closed door). The robot cannot produce an alternative trajectory to navigate around these obstacles. The primary factors responsible for this failure are highlighted in red and referred to as trash_bin and door in the visual representation. Other objects are color-coded with a heat map that indicates their proximity to the robot. The written explanation clarifies the main reasons for the robot's failure and suggests the actions a nearby human can take so the robot can continue towards its target."
+panels = [
+  { file = "fig1a.webp", caption = "Navigation scenario" },
+  { file = "fig1b.webp", caption = "Corresponding explanation" },
+]
+[[publication.figure]]
+number = 2
+caption = "a) Technique of giving spatial and social context to a robot: a robot's social space is divided into four zones: intimate, personal, social, and public, respectively increasing in the distance from the robot. Each zone consists of two subzones: near and far. b) Textual explanations are direct statements informing participants of the current robot action, nearby objects, and reasons for its unpredicted behavior."
+panels = [
+  { file = "fig2a.webp", caption = "Hall's social space (Lindner, 2015; Hall, 1966)" },
+  { file = "fig2b.webp", caption = "Textual explanations" },
+]
+[[publication.figure]]
+number = 3
+caption = "Visualization schemes (pilot study): Scenario 1 (obstacle visualization: red, path visualization: solid arrows); Scenario 2 (obstacle visualization: red, path visualization: solid line); Scenario 3 (obstacle visualization: red heatmap with varying intensities, path visualization: solid arrows); Scenario 4 (obstacle visualization: red heatmap with varying intensities, path visualization: solid line); Scenario 5 (obstacle visualization: red-yellow-green heatmap with varying intensities, path visualization: solid arrows); Scenario 6 (obstacle visualization: red-yellow-green heatmap with varying intensities, path visualization: solid line)."
+panels = [
+  { file = "fig3.webp" },
+]
+[[publication.figure]]
+number = 4
+caption = "The office setting used in the main study"
+panels = [
+  { file = "fig4.webp" },
+]
 
 [[publication]]
 slug = "hixron"
@@ -385,6 +747,7 @@ hierarchical framework for explaining robot navigational choices. Besides provid
 robot navigation, our framework encompasses qualitative, quantitative, and temporal strategies for
 explanation conveyance. We further discuss its possibilities and limitations.
 '''
+keywords = ["motion planning", "explainable navigation", "explainable robotics"]
 [publication.bibtex]
 type = "inproceedings"
 key = "halilovic2024holistic"
@@ -392,6 +755,12 @@ booktitle = "Human-Friendly Robotics 2023"
 series = "Springer Proceedings in Advanced Robotics"
 pages = "213--228"
 publisher = "Springer"
+[[publication.figure]]
+number = 1
+caption = "HiXRoN framework architecture, following the steps described in Section 3.1."
+panels = [
+  { file = "fig1.webp" },
+]
 
 [[publication]]
 slug = "probabilistic-planning-of-explanations"
@@ -417,6 +786,24 @@ types of explanations that will satisfy individual users.
 type = "inproceedings"
 key = "halilovic2024probabilistic"
 booktitle = "RSS 2024 Workshop on Unsolved Problems in Social Robot Navigation"
+[[publication.figure]]
+number = 1
+caption = "Human preferences are represented as probabilities. Probabilities of variables that are values of the random preference variables, e.g., visual and textual for explanation representation, are instantiated such that the sum of their probabilities is 1.0 to have a valid probability distribution."
+panels = [
+  { file = "fig1.webp" },
+]
+[[publication.figure]]
+number = 2
+caption = "Propagation of preference variables through Bernoulli functions. Robots can probabilistically track changing human preferences but also sometimes make mistakes, which more closely mimics real behavior compared to using only deterministic planning."
+panels = [
+  { file = "fig2.webp" },
+]
+[[publication.figure]]
+number = 3
+caption = "Robot librarian starts from start_location and heads towards book_location to pick up the book. After picking up the book, it heads towards the visitor's location to hand it to the visitor. Assuming that the robot is too late, it explains its actions to the visitor while choosing visual representation, the poor level of detail, the long duration, and the global scope of its explanation while trying to respect visitor explanation preferences."
+panels = [
+  { file = "fig3.webp" },
+]
 
 [[publication]]
 slug = "lime-gan-explanations"
@@ -437,6 +824,7 @@ can be trained and used for fast explanation generation. We also analyze the qua
 GAN explanations and present a tool for visualizing these explanations online as the robot
 navigates.
 '''
+keywords = ["Robotics", "Path Planning", "Explainable Artificial Intelligence", "Explainability", "Interpretability"]
 [publication.bibtex]
 type = "inproceedings"
 key = "halilovic2024fast"
@@ -444,6 +832,31 @@ booktitle = "KDD 2024 Workshop on Human-Interpretable AI"
 series = "CEUR Workshop Proceedings"
 volume = "3841"
 url = "https://ceur-ws.org/Vol-3841/Paper1.pdf"
+[[publication.figure]]
+number = 1
+columns = 4
+caption = "C1: A free doorway allows TIAGo to follow the initial trajectory and move through the doorway. Because TIAGo is too close to the right wall, it has to adjust its position and proceed through the doorway. C2: The same doorway is blocked with a chair, so TIAGo cannot progress through the doorway. It stops and rotates in place to try to go left. C3: A table, box, and wall form two doorways where the right doorway through which TIAGo should go is suddenly blocked by the trash can. The robot must deviate from the initial trajectory, traversing through the free doorway."
+panels = [
+  { file = "fig1a.webp", caption = "C1: robot" },
+  { file = "fig1b.webp", caption = "C1: costmap" },
+  { file = "fig1c.webp", caption = "C1: LIME expl." },
+  { file = "fig1d.webp", caption = "C1: GAN expl." },
+  { file = "fig1e.webp", caption = "C2: robot" },
+  { file = "fig1f.webp", caption = "C2: costmap" },
+  { file = "fig1g.webp", caption = "C2: LIME expl." },
+  { file = "fig1h.webp", caption = "C2: GAN expl." },
+  { file = "fig1i.webp", caption = "C3: robot" },
+  { file = "fig1j.webp", caption = "C3: costmap" },
+  { file = "fig1k.webp", caption = "C3: LIME expl." },
+  { file = "fig1l.webp", caption = "C3: GAN expl." },
+]
+[[publication.figure]]
+number = 2
+caption = "a) Total runtimes of different parts of the explanation method. b) Visualization of the visual explanations in Rviz in real-time as generated by the GAN: TIAGo is adapting its initial trajectory, deviating from the global plan, which would lead to the collision with the wall."
+panels = [
+  { file = "fig2a.webp", caption = "Runtime" },
+  { file = "fig2b.webp", caption = "Visualization" },
+]
 
 [[publication]]
 slug = "planning-affordance-based-explanations"
@@ -454,12 +867,25 @@ authors = ["Amar Halilovic"]
 where = "Proceedings of the MEi:CogSci Conference 18, 2024."
 url = "https://journals.phl.univie.ac.at/meicogsci/article/view/749"
 url_label = "Abstract"
+abstract = '''
+This paper introduces a framework for planning the generation of affordance-based explanations in
+robot motion planning. Leveraging ecological psychology's affordance concept, our framework
+integrates affordances in the process of explanation generation, which is embedded in the automated
+planning of robot motion. This work contributes to advancing the field of explainable robot motion
+planning.
+'''
 [publication.bibtex]
 type = "inproceedings"
 key = "halilovic2024framework"
 booktitle = "Proceedings of the MEi:CogSci Conference"
 volume = "18"
 url = "https://journals.phl.univie.ac.at/meicogsci/article/view/749"
+[[publication.figure]]
+number = 1
+caption = "HiXRoN framework architecture"
+panels = [
+  { file = "fig1.webp" },
+]
 
 [[publication]]
 slug = "robot-explanation-identity"
@@ -485,6 +911,12 @@ improve user engagement and acceptance.
 [publication.bibtex]
 type = "misc"
 key = "halilovic2024identity"
+[[publication.figure]]
+number = 1
+caption = "The robot (a TIAGo from PAL robotics) has an explanation identity as a part of its personality. Its explanation identity forms an explanation ID card, defined by different explanation-important variables (features), which are estimates of a user's (explainee) preferences at an explanation time. Each variable is accompanied by the percentage (probability, value), which defines the probability of whether that explanation feature will be activated for a specific user at a specific time. The probabilities of features fluctuate over time and are dependent on the environment, context, explainees, and the robot's previous explanation identity state. One approach for adapting these probabilities is through life-long (open-ended) learning, where through interactions the robot continuously adapts its initially learned (usually with supervised learning) explanation identity based on data from sensor inputs and its current explanation identity state."
+panels = [
+  { file = "fig1.webp" },
+]
 
 [[publication]]
 slug = "robot-personality-explanations"
@@ -507,6 +939,7 @@ more extroverted the robot is, its explanations are less detailed and more often
 we discuss potential avenues and constraints for future research. Our work promotes social and safe
 robot navigation.
 '''
+keywords = ["explainable navigation", "explainable robotics", "motion planning"]
 [publication.bibtex]
 type = "inproceedings"
 key = "halilovic2023influence"
@@ -514,6 +947,43 @@ booktitle = "Social Robotics"
 series = "Lecture Notes in Computer Science"
 pages = "133--147"
 publisher = "Springer"
+[[publication.figure]]
+number = 1
+caption = "The robot (TIAGo from PAL Robotics) deviates from its initial trajectory (grey) deviating around the table while following an alternative trajectory (blue), after the human pulls the chair from under the table. In the given visual explanation, the main reason for the deviation is highlighted—chair_1 (red), while other objects are colored with a probabilistic heat map (see Section 3.1) based on their distance from the robot. The textual explanation shown under the visual explanation mentions the main reason for the robot's deviation."
+panels = [
+  { file = "fig1a.webp", caption = "Navigation scenario" },
+  { file = "fig1b.webp", caption = "Corresponding explanation" },
+]
+[[publication.figure]]
+number = 2
+caption = "HiXRoN - Hierarchical eXplainable Robot Navigation Framework"
+panels = [
+  { file = "fig2.webp" },
+]
+[[publication.figure]]
+number = 3
+caption = "Techniques of giving spatial and social context to a robot"
+panels = [
+  { file = "fig3a.webp", caption = "QSR calculus" },
+  { file = "fig3b.webp", caption = "Zones of Hall's social space (Hall, 1966; Lindner, 2015)" },
+]
+[[publication.figure]]
+number = 4
+caption = "Two unexpected deviations during robot navigation. The robot deviates from its initial trajectory (white arrow) taking an alternative trajectory (light blue arrow). Red circles mark the objects responsible for deviation (chairs), while a green star denotes the navigation goal pose (near the bookshelf)."
+panels = [
+  { file = "fig4a.webp", caption = "First deviation" },
+  { file = "fig4b.webp", caption = "Second deviation" },
+]
+[[publication.figure]]
+number = 5
+columns = 2
+caption = "Quantitative and qualitative results a) Number of visual and textual explanations generated in relation to the extroversion level. b) Average number of objects in visual explanations. Average number of words in textual explanations. Total number of deviations explained. All values are plotted in relation to the extroversion level. c) Average runtimes of visual and textual explanations in relation to the extroversion level. d) Visualization of visual explanations in RViz and textual explanations in a textual GUI."
+panels = [
+  { file = "fig5a.webp", caption = "Number of explanations" },
+  { file = "fig5b.webp", caption = "Number of details and deviations" },
+  { file = "fig5c.webp", caption = "Runtime" },
+  { file = "fig5d.webp", caption = "Explanation visualization" },
+]
 
 [[publication]]
 slug = "visuo-textual-explanations"
@@ -537,12 +1007,36 @@ Qualitative Spatial Reasoning (QSR) to enrich visual explanations with knowledge
 information. We outline how a robot can generate visual and textual explanations simultaneously and
 test our approach in simulation.
 '''
+keywords = ["human-robot interaction", "explainable artificial intelligence", "robot navigation", "obstacle avoidance"]
 [publication.bibtex]
 type = "inproceedings"
 key = "halilovic2023visuo"
 booktitle = "Companion of the 2023 ACM/IEEE International Conference on Human-Robot Interaction"
 pages = "531--535"
 publisher = "ACM"
+[[publication.figure]]
+number = 1
+caption = "The structure of the semantic map"
+panels = [
+  { file = "fig1.webp" },
+]
+[[publication.figure]]
+number = 2
+caption = "Intrinsic reference system"
+panels = [
+  { file = "fig2.webp" },
+]
+[[publication.figure]]
+number = 3
+caption = "Along with the visual explanations come the textual explanations and suggestions: c) \"Because of the chair right-front of me, I deviate from the initial plan.\"; \"Dear human, please move the chair, so I proceed more smoothly.\"; d) \"If the cabinet left-front of me was not there, I would deviate more from the initial plan.\"; e) \"If the cabinet left-front of me was open, I would deviate less from the initial plan.\""
+panels = [
+  { file = "fig3a.webp", caption = "Gazebo simulation scenario" },
+  { file = "fig3b.webp", caption = "Local semantic map" },
+  { file = "fig3c.webp", caption = "Chair-movability explanation map" },
+  { file = "fig3d.webp", caption = "Cabinet-movability explanation map" },
+  { file = "fig3e.webp", caption = "Cabinet-openability explanation map" },
+  { file = "fig3f.webp", caption = "Table-movability explanation map" },
+]
 
 [[publication]]
 slug = "understanding-path-planning-explanations"
@@ -563,6 +1057,136 @@ understandability and simplicity of the robot explanations and outline our furth
 [publication.bibtex]
 type = "misc"
 key = "halilovic2023understanding"
+[[publication.figure]]
+number = 1
+columns = 4
+caption = "Explanation multi-modality coherence (Halilovic and Lindner, 2023): Fig. 1a shows a navigation scenario. The robot TIAGo tries to follow the initial path which leads it to pass between the table and the closed cabinet, but the pathway in front of it is narrowed by a chair. Instead of going straight, the robot starts deviating to its left following a new, locally created, path to avoid hitting the chair. Each object is accompanied by its actionable properties (movability, openability, etc.), viz. affordances. Together with the initial path (blue), local path (yellow), and the robot's position and orientation (white), the objects (colored to the corresponding affordances) constitute explanation maps (see Fig. 1b, 1c, and 1d). Object-affordance pairs are colored according to their contributions to the robots' deviation from the initial path (green—increase in deviation, red–decrease in deviation). On one explanation map one object is colored according to one object-affordance pair. The chair (Fig. 1b) forces the robot to deviate from the initial path. The cabinet (Fig. 1c) limits the size of the deviation, and if it was moved the robot would deviate more. If the cabinet was open (Fig. 1d) the robot would not have space to deviate this much, and it would potentially have the strongest influence (most brightly colored) on the change (decrease) in the deviation. The table is far enough from the robot that it has no effect on its navigation. Along with the visual explanations come the textual counterfactual explanations and suggestions: 1b) \"Because of the chair right-front of me, I deviate from the initial plan.\" or \"If the chair right-front of me was not there, I would deviate less from the initial plan.\"; \"Dear human, please move the chair, so I can proceed more smoothly.\"; 1c) \"If the cabinet left-front of me was not there, I would deviate more from the initial plan.\"; 1d) \"If the cabinet left-front of me was open, I would deviate less from the initial plan.\""
+panels = [
+  { file = "fig1a.webp", caption = "Navigation situation" },
+  { file = "fig1b.webp", caption = "Chair-movability expl." },
+  { file = "fig1c.webp", caption = "Cabinet-movability expl." },
+  { file = "fig1d.webp", caption = "Cabinet-openability expl." },
+]
+
+[[publication]]
+slug = "network-occupancy-optimization-journal"
+year = 2023
+venue = "ComSIS"
+title = "Multi-Constrained Network Occupancy Optimization"
+authors = ["Amar Halilovic", "Nedim Zaimovic", "Tiberiu Seceleanu", "Hamid Feyzmahdavian"]
+where = "Computer Science and Information Systems 20(1), 2023, pp. 251–276. Journal article, extension of the ECBS 2021 paper."
+doi = "10.2298/CSIS211001008H"
+pdf = "https://doiserbia.nb.rs/ft.aspx?id=1820-02142200008H"
+abstract = '''
+The greater the number of devices on a network, the higher load in the network, the more chance of a
+collision occurring, and the longer it takes to transmit a message. The size of load can be
+identified by measuring the network occupancy, hence it is desirable to minimize the latter. In this
+paper, we present an approach for network occupancy minimization by optimizing the packing process
+while satisfying multiple constraints. We formulate the minimization problem as a bin packing
+problem and we implement a modification of the Best-Fit Decreasing algorithm to find the optimal
+solution. The approach considers grouping signals that are sent to different destinations in the
+same package. The analysis is done on a medium-sized plant model, and different topologies are
+tested. The results show that the proposed solution lowers the network occupancy compared to a
+reference case.
+'''
+keywords = ["industrial control networking", "packing algorithms", "network performance"]
+[publication.bibtex]
+type = "article"
+key = "halilovic2023multi"
+journal = "Computer Science and Information Systems"
+volume = "20"
+number = "1"
+pages = "251--276"
+[[publication.figure]]
+number = 1
+caption = "Controller-Centric vs. Network-Centric Architectures"
+panels = [
+  { file = "fig1.webp" },
+]
+[[publication.figure]]
+number = 2
+caption = "The Bin packing problem."
+panels = [
+  { file = "fig2.webp" },
+]
+[[publication.figure]]
+number = 3
+caption = "Network-Centric Control Model"
+panels = [
+  { file = "fig3.webp" },
+]
+[[publication.figure]]
+number = 4
+caption = "A: The UADP dataset payload; B: The abstract package structure."
+panels = [
+  { file = "fig4.webp" },
+]
+[[publication.figure]]
+number = 5
+caption = "Simple network"
+panels = [
+  { file = "fig5.webp" },
+]
+[[publication.figure]]
+number = 6
+caption = "Reference case packing procedure"
+panels = [
+  { file = "fig6.webp" },
+]
+[[publication.figure]]
+number = 7
+caption = "Representation of the first phase of the algorithm"
+panels = [
+  { file = "fig7.webp" },
+]
+[[publication.figure]]
+number = 8
+caption = "Re-sending the same package."
+panels = [
+  { file = "fig8.webp" },
+]
+[[publication.figure]]
+number = 9
+caption = "a) No package loss case. b) \"Re-send\" approach after package loss. c) Proposed solution with merging datasets into a new package."
+panels = [
+  { file = "fig9.webp" },
+]
+[[publication.figure]]
+number = 10
+caption = "Package delivery in time"
+panels = [
+  { file = "fig10.webp" },
+]
+[[publication.figure]]
+number = 11
+caption = "The application GUI."
+panels = [
+  { file = "fig11.webp" },
+]
+[[publication.figure]]
+number = 12
+caption = "Sending schedule of packages and their content"
+panels = [
+  { file = "fig12.webp" },
+]
+[[publication.figure]]
+number = 13
+caption = "Topologies"
+panels = [
+  { file = "fig13.webp" },
+]
+[[publication.figure]]
+number = 14
+caption = "Simulation results considering packet losses. Column A: Network occupancy of the proposed versions and the reference case. Column B: Absolute network occupancy difference between the proposed versions and the reference case."
+panels = [
+  { file = "fig14.webp" },
+]
+[[publication.figure]]
+number = 15
+caption = "Network occupancy in the 3 analyzed system variants, no package losses."
+panels = [
+  { file = "fig15.webp" },
+]
 
 [[publication]]
 slug = "lime-local-path-plans"
@@ -584,6 +1208,7 @@ Model-agnostic Explanations (LIME), a popular approach from the Explainable Arti
 applied to a robot's local path planner. We experimentally evaluate the explanation method's
 runtime, quality, and robustness, and discuss implications for the robotic domain.
 '''
+keywords = ["Explainable Artificial Intelligence", "Robot Navigation", "Obstacle Avoidance"]
 [publication.bibtex]
 type = "inproceedings"
 key = "halilovic2022explaining"
@@ -591,6 +1216,28 @@ booktitle = "Advances in Service and Industrial Robotics"
 series = "Mechanisms and Machine Science"
 pages = "106--113"
 publisher = "Springer"
+[[publication.figure]]
+number = 1
+caption = "C1: A free doorway connects two rooms thus allowing the robot to follow the initial trajectory and move through the doorway. Because the robot is too close to the right wall it has to adjust its position and then proceed through the doorway. C2: The same doorway is blocked with a chair, so the robot cannot progress through the doorway. It stops and rotates in place to try to go left. C3: A table, box, and a wall forming two doorways where the right doorway through which the robot should go is suddenly blocked with a trash can. The robot must deviate from the initial trajectory traversing through the free doorway."
+panels = [
+  { file = "fig1a.webp", caption = "C1: robot" },
+  { file = "fig1b.webp", caption = "C1: costmap" },
+  { file = "fig1c.webp", caption = "C1: explanation" },
+  { file = "fig1d.webp", caption = "C2: robot" },
+  { file = "fig1e.webp", caption = "C2: costmap" },
+  { file = "fig1f.webp", caption = "C2: explanation" },
+  { file = "fig1g.webp", caption = "C3: robot" },
+  { file = "fig1h.webp", caption = "C3: costmap" },
+  { file = "fig1i.webp", caption = "C3: explanation" },
+]
+[[publication.figure]]
+number = 2
+caption = "a) The difference of variance and mean of absolute values of the explanations' coefficients. The higher the better. b) Percentage of the order of coefficients preserved in relation to the decrease of the number of perturbations. The higher the better. c) Total runtimes of different parts of the explanation method."
+panels = [
+  { file = "fig2a.webp", caption = "Quality" },
+  { file = "fig2b.webp", caption = "Robustness" },
+  { file = "fig2c.webp", caption = "Runtime" },
+]
 
 [[publication]]
 slug = "explanations-in-explanations-out"
@@ -599,10 +1246,34 @@ venue = "ICDL 2021 Workshop"
 title = "Explanations in, Explanations out: Human-in-the-Loop Social Navigation Learning"
 authors = ["Jakob Karalus", "Amar Halilovic", "Felix Lindner"]
 where = "ICDL 2021 Workshop on Human-Aligned Reinforcement Learning for Autonomous Agents and Robots, 2021."
+abstract = '''
+Social navigation is a desirable capacity of every mobile robot to smoothly blend itself into a
+human-populated environment. A core challenge of realizing robot social navigation is the need to
+account for a vast number of possible configurations of social spaces, interaction contexts, and
+individual preferences. We assert that a mobile robot should be able to explain its navigational
+choices to humans in terms of social aspects of a situation. This way, humans can challenge the
+robot's decisions and give corrective feedback. In our approach, explanations are first-class
+citizens employed both as inputs and as outputs. As inputs, explanations enhance human feedback
+(“Robot, you should not go this way, because …”). Our preliminary results indicate that allowing
+humans to formulate explanations as feedback can speed up training. As outputs, explanations can be
+used to verify that the learnt model incorporates the intended social norms, and to make
+navigational decisions transparent to laymen. We show how explanation-generation methods known from
+explainable AI (XAI) community can be adopted for this task. We sketch the project in its early
+stage and point out planned research directions.
+'''
 [publication.bibtex]
 type = "inproceedings"
 key = "karalus2021explanations"
 booktitle = "ICDL 2021 Workshop on Human-Aligned Reinforcement Learning for Autonomous Agents and Robots"
+[[publication.figure]]
+number = 1
+caption = "Envisioned full lifecycle: a) A person is watching a soccer game, while a robot (R) is about to move through the person's cone of vision. The person reacts and gives the robot feedback that it should not move through the field of vision because he is watching the game. b) This explanatory feedback is then used by the HRL algorithm to learn a suitable policy respecting the person's needs. Here, the robot updates its policy to account for the human (H), its personal space (PS), and the field of view (FV). c) The robot then uses the updated policy to create a different path that respects the learnt social norm. d) Finally, the trainer can inspect the learnt policy of the robot with the help of XAI methods like LIME. Here, it can be verified that the robot's behaviour is based correctly on the field of vision (and not on the person itself or his personal space)."
+panels = [
+  { file = "fig1a.webp", caption = "Explanatory Feedback" },
+  { file = "fig1b.webp", caption = "Learning" },
+  { file = "fig1c.webp", caption = "Detour" },
+  { file = "fig1d.webp", caption = "Explanation" },
+]
 
 [[publication]]
 slug = "network-occupancy-optimization"

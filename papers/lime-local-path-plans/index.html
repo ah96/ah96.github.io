@@ -13,14 +13,14 @@
   <meta property="og:title" content="Explaining Local Path Plans Using LIME | Amar Halilovic">
   <meta property="og:description" content="As robots are becoming a more significant part of humans&#x27; daily life, there is a challenge to bridge the gap between robots&#x27; actions and humans&#x27; understanding of what robots are doing and how they …">
   <meta property="og:url" content="https://ah96.github.io/papers/lime-local-path-plans/">
-  <meta property="og:image" content="https://ah96.github.io/assets/portrait.jpg">
+  <meta property="og:image" content="https://ah96.github.io/assets/papers/lime-local-path-plans/thumb.webp">
   <meta name="twitter:card" content="summary">
 
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/style.css?v=1496528e">
+  <link rel="stylesheet" href="../../assets/style.css?v=b2a15c0c">
   <script>
     /* Set the stored colour theme before the first paint, so that the page does not flash. */
     document.documentElement.classList.add("js");
@@ -72,32 +72,67 @@
 <main id="main">
 
 <section class="hero hero-page hero-paper" id="top">
-  <div class="wrap">
-    <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#lime-local-path-plans">Publications 2022</a></p>
-    <p class="badges"><span class="venue">RAAD 2022</span></p>
-    <h1>Explaining Local Path Plans Using LIME</h1>
-    <p class="paper-authors"><a href="../../"><b>Amar Halilovic</b></a>, Felix Lindner</p>
-    <p class="paper-where">Advances in Service and Industrial Robotics (31st International Conference on Robotics in Alpe-Adria Danube Region, RAAD 2022), Springer, 2022, pp. 106–113.</p>
-    <ul class="links" aria-label="Links of the paper">
-      <li><a class="btn btn-primary" href="https://doi.org/10.1007/978-3-031-04870-8_13">Publication page</a></li>
-      <li><a class="btn" href="https://github.com/ah96/lime-path-explainer-raad2022">Code</a></li>
-      <li><a class="btn" href="#cite">BibTeX</a></li>
-    </ul>
+  <div class="wrap hero-paper-grid has-teaser">
+    <div class="hero-paper-text">
+      <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#lime-local-path-plans">Publications 2022</a></p>
+      <p class="badges"><span class="venue">RAAD 2022</span></p>
+      <h1>Explaining Local Path Plans Using LIME</h1>
+      <p class="paper-authors"><a href="../../"><b>Amar Halilovic</b></a>, Felix Lindner</p>
+      <p class="paper-where">Advances in Service and Industrial Robotics (31st International Conference on Robotics in Alpe-Adria Danube Region, RAAD 2022), Springer, 2022, pp. 106–113.</p>
+      <ul class="links" aria-label="Links of the paper">
+        <li><a class="btn btn-primary" href="https://doi.org/10.1007/978-3-031-04870-8_13">Publication page</a></li>
+        <li><a class="btn" href="https://github.com/ah96/lime-path-explainer-raad2022">Code</a></li>
+        <li><a class="btn" href="#figures">Figures</a></li>
+        <li><a class="btn" href="#cite">BibTeX</a></li>
+      </ul>
+    </div>
+    <a class="teaser" href="#figures" aria-label="To the figures of the paper"><img src="../../assets/papers/lime-local-path-plans/thumb.webp" width="880" height="660" alt=""></a>
   </div>
 </section>
 
 <section class="section" id="abstract">
   <div class="wrap split">
-    <h2>Abstract</h2>
+    <h2><span class="over">The paper</span>Abstract</h2>
     <div class="body abstract">
 <p>As robots are becoming a more significant part of humans&#x27; daily life, there is a challenge to bridge the gap between robots&#x27; actions and humans&#x27; understanding of what robots are doing and how they make their decisions. We present an approach to local navigation explanation based on Local Interpretable Model-agnostic Explanations (LIME), a popular approach from the Explainable Artificial Intelligence (XAI) community for explaining individual predictions of black-box models. We show how LIME can be applied to a robot&#x27;s local path planner. We experimentally evaluate the explanation method&#x27;s runtime, quality, and robustness, and discuss implications for the robotic domain.</p>
+<ul class="chips keywords" aria-label="Keywords"><li>Explainable Artificial Intelligence</li><li>Robot Navigation</li><li>Obstacle Avoidance</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="figures">
+  <div class="wrap split">
+    <h2><span class="over">From the paper</span>Figures</h2>
+    <div class="body body-wide figs">
+<figure class="fig" id="figure-1">
+  <div class="fig-panels fig-cols-3">
+    <a class="fig-panel" href="../../assets/papers/lime-local-path-plans/fig1a.webp" data-figure="figure-1" data-name="Figure 1 (a)" data-sub="C1: robot"><img src="../../assets/papers/lime-local-path-plans/fig1a.webp" width="666" height="518" alt="Figure 1 (a)" loading="lazy"><span class="fig-sub"><b>(a)</b> C1: robot</span></a>
+    <a class="fig-panel" href="../../assets/papers/lime-local-path-plans/fig1b.webp" data-figure="figure-1" data-name="Figure 1 (b)" data-sub="C1: costmap"><img src="../../assets/papers/lime-local-path-plans/fig1b.webp" width="480" height="480" alt="Figure 1 (b)" loading="lazy"><span class="fig-sub"><b>(b)</b> C1: costmap</span></a>
+    <a class="fig-panel" href="../../assets/papers/lime-local-path-plans/fig1c.webp" data-figure="figure-1" data-name="Figure 1 (c)" data-sub="C1: explanation"><img src="../../assets/papers/lime-local-path-plans/fig1c.webp" width="480" height="480" alt="Figure 1 (c)" loading="lazy"><span class="fig-sub"><b>(c)</b> C1: explanation</span></a>
+    <a class="fig-panel" href="../../assets/papers/lime-local-path-plans/fig1d.webp" data-figure="figure-1" data-name="Figure 1 (d)" data-sub="C2: robot"><img src="../../assets/papers/lime-local-path-plans/fig1d.webp" width="668" height="520" alt="Figure 1 (d)" loading="lazy"><span class="fig-sub"><b>(d)</b> C2: robot</span></a>
+    <a class="fig-panel" href="../../assets/papers/lime-local-path-plans/fig1e.webp" data-figure="figure-1" data-name="Figure 1 (e)" data-sub="C2: costmap"><img src="../../assets/papers/lime-local-path-plans/fig1e.webp" width="480" height="480" alt="Figure 1 (e)" loading="lazy"><span class="fig-sub"><b>(e)</b> C2: costmap</span></a>
+    <a class="fig-panel" href="../../assets/papers/lime-local-path-plans/fig1f.webp" data-figure="figure-1" data-name="Figure 1 (f)" data-sub="C2: explanation"><img src="../../assets/papers/lime-local-path-plans/fig1f.webp" width="480" height="480" alt="Figure 1 (f)" loading="lazy"><span class="fig-sub"><b>(f)</b> C2: explanation</span></a>
+    <a class="fig-panel" href="../../assets/papers/lime-local-path-plans/fig1g.webp" data-figure="figure-1" data-name="Figure 1 (g)" data-sub="C3: robot"><img src="../../assets/papers/lime-local-path-plans/fig1g.webp" width="1300" height="599" alt="Figure 1 (g)" loading="lazy"><span class="fig-sub"><b>(g)</b> C3: robot</span></a>
+    <a class="fig-panel" href="../../assets/papers/lime-local-path-plans/fig1h.webp" data-figure="figure-1" data-name="Figure 1 (h)" data-sub="C3: costmap"><img src="../../assets/papers/lime-local-path-plans/fig1h.webp" width="480" height="480" alt="Figure 1 (h)" loading="lazy"><span class="fig-sub"><b>(h)</b> C3: costmap</span></a>
+    <a class="fig-panel" href="../../assets/papers/lime-local-path-plans/fig1i.webp" data-figure="figure-1" data-name="Figure 1 (i)" data-sub="C3: explanation"><img src="../../assets/papers/lime-local-path-plans/fig1i.webp" width="480" height="480" alt="Figure 1 (i)" loading="lazy"><span class="fig-sub"><b>(i)</b> C3: explanation</span></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 1</span> <span class="fig-text">C1: A free doorway connects two rooms thus allowing the robot to follow the initial trajectory and move through the doorway. Because the robot is too close to the right wall it has to adjust its position and then proceed through the doorway. C2: The same doorway is blocked with a chair, so the robot cannot progress through the doorway. It stops and rotates in place to try to go left. C3: A table, box, and a wall forming two doorways where the right doorway through which the robot should go is suddenly blocked with a trash can. The robot must deviate from the initial trajectory traversing through the free doorway.</span></figcaption>
+</figure>
+<figure class="fig" id="figure-2">
+  <div class="fig-panels fig-cols-3">
+    <a class="fig-panel" href="../../assets/papers/lime-local-path-plans/fig2a.webp" data-figure="figure-2" data-name="Figure 2 (a)" data-sub="Quality"><img src="../../assets/papers/lime-local-path-plans/fig2a.webp" width="640" height="480" alt="Figure 2 (a)" loading="lazy"><span class="fig-sub"><b>(a)</b> Quality</span></a>
+    <a class="fig-panel" href="../../assets/papers/lime-local-path-plans/fig2b.webp" data-figure="figure-2" data-name="Figure 2 (b)" data-sub="Robustness"><img src="../../assets/papers/lime-local-path-plans/fig2b.webp" width="640" height="480" alt="Figure 2 (b)" loading="lazy"><span class="fig-sub"><b>(b)</b> Robustness</span></a>
+    <a class="fig-panel" href="../../assets/papers/lime-local-path-plans/fig2c.webp" data-figure="figure-2" data-name="Figure 2 (c)" data-sub="Runtime"><img src="../../assets/papers/lime-local-path-plans/fig2c.webp" width="640" height="480" alt="Figure 2 (c)" loading="lazy"><span class="fig-sub"><b>(c)</b> Runtime</span></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 2</span> <span class="fig-text">a) The difference of variance and mean of absolute values of the explanations&#x27; coefficients. The higher the better. b) Percentage of the order of coefficients preserved in relation to the decrease of the number of perturbations. The higher the better. c) Total runtimes of different parts of the explanation method.</span></figcaption>
+</figure>
     </div>
   </div>
 </section>
 
 <section class="section" id="cite">
   <div class="wrap split">
-    <h2>Citation</h2>
+    <h2><span class="over">Cite</span>Citation</h2>
     <div class="body">
       <div class="bib-box">
         <button type="button" class="copy" data-copy-from="bibtex" hidden>Copy</button>
@@ -117,7 +152,7 @@
 </section>
 
 <nav class="paper-nav wrap" aria-label="Other papers">
-  <a class="newer" href="../understanding-path-planning-explanations/"><span class="dir">Newer paper</span><span class="t">Understanding Path Planning Explanations</span></a>
+  <a class="newer" href="../network-occupancy-optimization-journal/"><span class="dir">Newer paper</span><span class="t">Multi-Constrained Network Occupancy Optimization</span></a>
   <a class="older" href="../explanations-in-explanations-out/"><span class="dir">Older paper</span><span class="t">Explanations in, Explanations out: Human-in-the-Loop Social Navigation Learning</span></a>
 </nav>
 
@@ -134,6 +169,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
 </a>
 
-<script src="../../assets/site.js?v=1496528e" defer></script>
+<script src="../../assets/site.js?v=b2a15c0c" defer></script>
 </body>
 </html>

@@ -13,14 +13,14 @@
   <meta property="og:title" content="AA-SHAP: Superpixel Affinity for Explainable Image Classification | Amar Halilovic">
   <meta property="og:description" content="Explainable AI (XAI) is essential for building trust in Deep Neural Networks (DNNs). SHAP (SHapley Additive exPlanations) is a well-known XAI technique for attributing feature importance, but it …">
   <meta property="og:url" content="https://ah96.github.io/papers/aa-shap/">
-  <meta property="og:image" content="https://ah96.github.io/assets/portrait.jpg">
+  <meta property="og:image" content="https://ah96.github.io/assets/papers/aa-shap/thumb.webp">
   <meta name="twitter:card" content="summary">
 
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/style.css?v=1496528e">
+  <link rel="stylesheet" href="../../assets/style.css?v=b2a15c0c">
   <script>
     /* Set the stored colour theme before the first paint, so that the page does not flash. */
     document.documentElement.classList.add("js");
@@ -72,32 +72,51 @@
 <main id="main">
 
 <section class="hero hero-page hero-paper" id="top">
-  <div class="wrap">
-    <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#aa-shap">Publications 2026</a></p>
-    <p class="badges"><span class="venue">Expert Systems</span></p>
-    <h1>AA-SHAP: Superpixel Affinity for Explainable Image Classification</h1>
-    <p class="paper-authors">Vahidin Hasić, <a href="../../"><b>Amar Halilovic</b></a>, Senka Krivić</p>
-    <p class="paper-where">Expert Systems 43(9), e70376, 2026. Journal article.</p>
-    <ul class="links" aria-label="Links of the paper">
-      <li><a class="btn btn-primary" href="https://doi.org/10.1111/exsy.70376">Publication page</a></li>
-      <li><a class="btn" href="https://github.com/vhasic/AA-SHAP">Code</a></li>
-      <li><a class="btn" href="#cite">BibTeX</a></li>
-    </ul>
+  <div class="wrap hero-paper-grid has-teaser">
+    <div class="hero-paper-text">
+      <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#aa-shap">Publications 2026</a></p>
+      <p class="badges"><span class="venue">Expert Systems</span></p>
+      <h1>AA-SHAP: Superpixel Affinity for Explainable Image Classification</h1>
+      <p class="paper-authors">Vahidin Hasić, <a href="../../"><b>Amar Halilovic</b></a>, Senka Krivić</p>
+      <p class="paper-where">Expert Systems 43(9), e70376, 2026. Journal article.</p>
+      <ul class="links" aria-label="Links of the paper">
+        <li><a class="btn btn-primary" href="https://doi.org/10.1111/exsy.70376">Publication page</a></li>
+        <li><a class="btn" href="https://github.com/vhasic/AA-SHAP">Code</a></li>
+        <li><a class="btn" href="#figures">Figures</a></li>
+        <li><a class="btn" href="#cite">BibTeX</a></li>
+      </ul>
+    </div>
+    <a class="teaser" href="#figures" aria-label="To the figures of the paper"><img src="../../assets/papers/aa-shap/thumb.webp" width="880" height="660" alt=""></a>
   </div>
 </section>
 
 <section class="section" id="abstract">
   <div class="wrap split">
-    <h2>Abstract</h2>
+    <h2><span class="over">The paper</span>Abstract</h2>
     <div class="body abstract">
 <p>Explainable AI (XAI) is essential for building trust in Deep Neural Networks (DNNs). SHAP (SHapley Additive exPlanations) is a well-known XAI technique for attributing feature importance, but it struggles with exponential computational complexity as the number of features increases. Various approximation methods have been suggested, but they compromise SHAP&#x27;s theoretical principles. We introduce AA-SHAP, a novel approach that derives superpixel affinity from the explained model&#x27;s internals to identify and group superpixels. AA-SHAP constructs a relevance-consistency affinity between superpixel interdependence, enabling much faster SHAP calculations on a reduced set of meta-superpixels while outperforming previous methods in explanation faithfulness. Exact Shapley values are computed on the reduced meta-superpixel game, preserving all axiomatic guarantees within the aggregated feature space. Evaluated across multiple datasets, both convolutional and transformer classification architectures show that AA-SHAP produces more faithful attributions than competing methods while improving computational speed and maintaining SHAP&#x27;s theoretical axioms. The source code is available at https://github.com/vhasic/AA-SHAP.</p>
+<ul class="chips keywords" aria-label="Keywords"><li>Explainable AI</li><li>Explainability</li><li>Interpretability</li><li>Image Classification</li><li>Deep Neural Networks</li><li>XAI</li><li>SHAP</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="figures">
+  <div class="wrap split">
+    <h2><span class="over">From the paper</span>Figures</h2>
+    <div class="body body-wide figs">
+<figure class="fig fig-one" id="figure-2">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/aa-shap/fig2.webp" data-figure="figure-2" data-name="Figure 2" data-sub=""><img src="../../assets/papers/aa-shap/fig2.webp" width="1609" height="1796" alt="Figure 2" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 2</span> <span class="fig-text">Visualization of the Superpixel Attention Affinity matrix C and the resulting meta-superpixel formation for an example ImageNet image. Further qualitative analysis is provided in Section 5.</span></figcaption>
+</figure>
     </div>
   </div>
 </section>
 
 <section class="section" id="cite">
   <div class="wrap split">
-    <h2>Citation</h2>
+    <h2><span class="over">Cite</span>Citation</h2>
     <div class="body">
       <div class="bib-box">
         <button type="button" class="copy" data-copy-from="bibtex" hidden>Copy</button>
@@ -134,6 +153,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
 </a>
 
-<script src="../../assets/site.js?v=1496528e" defer></script>
+<script src="../../assets/site.js?v=b2a15c0c" defer></script>
 </body>
 </html>

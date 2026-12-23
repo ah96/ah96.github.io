@@ -13,14 +13,14 @@
   <meta property="og:title" content="Towards Probabilistic Planning of Explanations for Robot Navigation | Amar Halilovic">
   <meta property="og:description" content="In robotics, ensuring that autonomous systems are comprehensible and accountable to users is essential for effective human-robot interaction. This paper introduces a novel approach that integrates …">
   <meta property="og:url" content="https://ah96.github.io/papers/probabilistic-planning-of-explanations/">
-  <meta property="og:image" content="https://ah96.github.io/assets/portrait.jpg">
+  <meta property="og:image" content="https://ah96.github.io/assets/papers/probabilistic-planning-of-explanations/thumb.webp">
   <meta name="twitter:card" content="summary">
 
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/style.css?v=1496528e">
+  <link rel="stylesheet" href="../../assets/style.css?v=b2a15c0c">
   <script>
     /* Set the stored colour theme before the first paint, so that the page does not flash. */
     document.documentElement.classList.add("js");
@@ -72,33 +72,63 @@
 <main id="main">
 
 <section class="hero hero-page hero-paper" id="top">
-  <div class="wrap">
-    <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#probabilistic-planning-of-explanations">Publications 2024</a></p>
-    <p class="badges"><span class="venue">RSS 2024 Workshop</span></p>
-    <h1>Towards Probabilistic Planning of Explanations for Robot Navigation</h1>
-    <p class="paper-authors"><a href="../../"><b>Amar Halilovic</b></a>, Senka Krivić, Gerard Canal</p>
-    <p class="paper-where">RSS 2024 Workshop on Unsolved Problems in Social Robot Navigation, 2024. arXiv:2411.05022.</p>
-    <ul class="links" aria-label="Links of the paper">
-      <li><a class="btn btn-primary" href="https://arxiv.org/abs/2411.05022">arXiv</a></li>
-      <li><a class="btn" href="https://arxiv.org/pdf/2411.05022">PDF</a></li>
-      <li><a class="btn" href="https://github.com/ah96/explanation-planning-rss2024">Code</a></li>
-      <li><a class="btn" href="#cite">BibTeX</a></li>
-    </ul>
+  <div class="wrap hero-paper-grid has-teaser">
+    <div class="hero-paper-text">
+      <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#probabilistic-planning-of-explanations">Publications 2024</a></p>
+      <p class="badges"><span class="venue">RSS 2024 Workshop</span></p>
+      <h1>Towards Probabilistic Planning of Explanations for Robot Navigation</h1>
+      <p class="paper-authors"><a href="../../"><b>Amar Halilovic</b></a>, Senka Krivić, Gerard Canal</p>
+      <p class="paper-where">RSS 2024 Workshop on Unsolved Problems in Social Robot Navigation, 2024. arXiv:2411.05022.</p>
+      <ul class="links" aria-label="Links of the paper">
+        <li><a class="btn btn-primary" href="https://arxiv.org/abs/2411.05022">arXiv</a></li>
+        <li><a class="btn" href="https://arxiv.org/pdf/2411.05022">PDF</a></li>
+        <li><a class="btn" href="https://github.com/ah96/explanation-planning-rss2024">Code</a></li>
+        <li><a class="btn" href="#figures">Figures</a></li>
+        <li><a class="btn" href="#cite">BibTeX</a></li>
+      </ul>
+    </div>
+    <a class="teaser" href="#figures" aria-label="To the figures of the paper"><img src="../../assets/papers/probabilistic-planning-of-explanations/thumb.webp" width="880" height="660" alt=""></a>
   </div>
 </section>
 
 <section class="section" id="abstract">
   <div class="wrap split">
-    <h2>Abstract</h2>
+    <h2><span class="over">The paper</span>Abstract</h2>
     <div class="body abstract">
 <p>In robotics, ensuring that autonomous systems are comprehensible and accountable to users is essential for effective human-robot interaction. This paper introduces a novel approach that integrates user-centered design principles directly into the core of robot path planning processes. We propose a probabilistic framework for automated planning of explanations for robot navigation, where the preferences of different users regarding explanations are probabilistically modeled to tailor the stochasticity of the real-world human-robot interaction and the communication of decisions of the robot and its actions towards humans. This approach aims to enhance the transparency of robot path planning and adapt to diverse user explanation needs by anticipating the types of explanations that will satisfy individual users.</p>
     </div>
   </div>
 </section>
 
+<section class="section" id="figures">
+  <div class="wrap split">
+    <h2><span class="over">From the paper</span>Figures</h2>
+    <div class="body body-wide figs">
+<figure class="fig fig-one" id="figure-1">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/probabilistic-planning-of-explanations/fig1.webp" data-figure="figure-1" data-name="Figure 1" data-sub=""><img src="../../assets/papers/probabilistic-planning-of-explanations/fig1.webp" width="417" height="189" alt="Figure 1" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 1</span> <span class="fig-text">Human preferences are represented as probabilities. Probabilities of variables that are values of the random preference variables, e.g., visual and textual for explanation representation, are instantiated such that the sum of their probabilities is 1.0 to have a valid probability distribution.</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-2">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/probabilistic-planning-of-explanations/fig2.webp" data-figure="figure-2" data-name="Figure 2" data-sub=""><img src="../../assets/papers/probabilistic-planning-of-explanations/fig2.webp" width="754" height="183" alt="Figure 2" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 2</span> <span class="fig-text">Propagation of preference variables through Bernoulli functions. Robots can probabilistically track changing human preferences but also sometimes make mistakes, which more closely mimics real behavior compared to using only deterministic planning.</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-3">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/probabilistic-planning-of-explanations/fig3.webp" data-figure="figure-3" data-name="Figure 3" data-sub=""><img src="../../assets/papers/probabilistic-planning-of-explanations/fig3.webp" width="513" height="164" alt="Figure 3" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 3</span> <span class="fig-text">Robot librarian starts from start_location and heads towards book_location to pick up the book. After picking up the book, it heads towards the visitor&#x27;s location to hand it to the visitor. Assuming that the robot is too late, it explains its actions to the visitor while choosing visual representation, the poor level of detail, the long duration, and the global scope of its explanation while trying to respect visitor explanation preferences.</span></figcaption>
+</figure>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="cite">
   <div class="wrap split">
-    <h2>Citation</h2>
+    <h2><span class="over">Cite</span>Citation</h2>
     <div class="body">
       <div class="bib-box">
         <button type="button" class="copy" data-copy-from="bibtex" hidden>Copy</button>
@@ -134,6 +164,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
 </a>
 
-<script src="../../assets/site.js?v=1496528e" defer></script>
+<script src="../../assets/site.js?v=b2a15c0c" defer></script>
 </body>
 </html>

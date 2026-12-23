@@ -113,6 +113,63 @@
   });
 })();
 
+// A click on an image of a figure opens it large. The arrow keys and the two buttons lead to the other images of the page.
+(function () {
+  "use strict";
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".fig-panel"));
+  if (!panels.length || !window.HTMLDialogElement) return;
+  function icon(path) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>'; }
+  var box = document.createElement("dialog");
+  box.className = "lightbox";
+  box.setAttribute("aria-label", "Figure, shown large");
+  box.innerHTML = '<div class="lb-stage"><img alt=""></div><p class="lb-cap"></p>' +
+    '<button type="button" class="lb-btn lb-close" aria-label="Close">' + icon("M6 6l12 12M18 6 6 18") + "</button>" +
+    '<button type="button" class="lb-btn lb-prev" aria-label="Image before">' + icon("M14.5 5.5 8 12l6.5 6.5") + "</button>" +
+    '<button type="button" class="lb-btn lb-next" aria-label="Next image">' + icon("M9.5 5.5 16 12l-6.5 6.5") + "</button>";
+  document.body.appendChild(box);
+  var image = box.querySelector("img");
+  var caption = box.querySelector(".lb-cap");
+  var at = 0;
+
+  function show(index) {
+    at = (index + panels.length) % panels.length;
+    var panel = panels[at];
+    var figure = document.getElementById(panel.getAttribute("data-figure"));
+    var sub = panel.getAttribute("data-sub");
+    var name = document.createElement("b");
+    name.textContent = panel.getAttribute("data-name") + (sub ? " " + sub : "");
+    image.src = panel.href;
+    image.alt = panel.getAttribute("data-name");
+    caption.textContent = "";
+    caption.appendChild(name);
+    caption.appendChild(document.createTextNode(figure.querySelector(".fig-text").textContent));
+    caption.scrollTop = 0;
+  }
+  panels.forEach(function (panel, index) {
+    panel.addEventListener("click", function (event) {
+      // With a modifier key the image opens as a link, in a tab of its own.
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      show(index);
+      box.showModal();
+    });
+  });
+  box.querySelector(".lb-close").addEventListener("click", function () { box.close(); });
+  box.querySelector(".lb-prev").addEventListener("click", function () { show(at - 1); });
+  box.querySelector(".lb-next").addEventListener("click", function () { show(at + 1); });
+  box.addEventListener("click", function (event) {
+    if (event.target === box || event.target.classList.contains("lb-stage")) box.close();
+  });
+  box.addEventListener("keydown", function (event) {
+    if (event.key === "ArrowLeft") show(at - 1);
+    if (event.key === "ArrowRight") show(at + 1);
+  });
+  if (panels.length === 1) {
+    box.querySelector(".lb-prev").hidden = true;
+    box.querySelector(".lb-next").hidden = true;
+  }
+})();
+
 // Parts of the page below the first screen come in when they are scrolled into view.
 (function () {
   "use strict";

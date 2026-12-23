@@ -5,22 +5,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mental-Model-Aware Retail Robots: Neuro-Symbolic Explainable Assistance for Trustworthy Human–Robot Commerce | Amar Halilovic</title>
-  <meta name="description" content="Senka Krivić, Amar Halilovic, Diogo S. Carvalho, Salman Ahmad. ASIMOV Workshop at the 18th International Conference on Social Robotics (ICSR 2026), 2026.">
+  <meta name="description" content="Service robots are increasingly envisioned for commercial environments, where they may support customers through product discovery, recommendation, and purchase assistance. This paper proposes a …">
   <meta name="author" content="Amar Halilovic">
   <link rel="canonical" href="https://ah96.github.io/papers/mental-model-aware-retail-robots/">
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="Mental-Model-Aware Retail Robots: Neuro-Symbolic Explainable Assistance for Trustworthy Human–Robot Commerce | Amar Halilovic">
-  <meta property="og:description" content="Senka Krivić, Amar Halilovic, Diogo S. Carvalho, Salman Ahmad. ASIMOV Workshop at the 18th International Conference on Social Robotics (ICSR 2026), 2026.">
+  <meta property="og:description" content="Service robots are increasingly envisioned for commercial environments, where they may support customers through product discovery, recommendation, and purchase assistance. This paper proposes a …">
   <meta property="og:url" content="https://ah96.github.io/papers/mental-model-aware-retail-robots/">
-  <meta property="og:image" content="https://ah96.github.io/assets/portrait.jpg">
+  <meta property="og:image" content="https://ah96.github.io/assets/papers/mental-model-aware-retail-robots/thumb.webp">
   <meta name="twitter:card" content="summary">
 
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/style.css?v=1496528e">
+  <link rel="stylesheet" href="../../assets/style.css?v=b2a15c0c">
   <script>
     /* Set the stored colour theme before the first paint, so that the page does not flash. */
     document.documentElement.classList.add("js");
@@ -72,22 +72,50 @@
 <main id="main">
 
 <section class="hero hero-page hero-paper" id="top">
-  <div class="wrap">
-    <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#mental-model-aware-retail-robots">Publications 2026</a></p>
-    <p class="badges"><span class="venue">ICSR 2026 Workshop</span></p>
-    <h1>Mental-Model-Aware Retail Robots: Neuro-Symbolic Explainable Assistance for Trustworthy Human–Robot Commerce</h1>
-    <p class="paper-authors">Senka Krivić, <a href="../../"><b>Amar Halilovic</b></a>, Diogo S. Carvalho, Salman Ahmad</p>
-    <p class="paper-where">ASIMOV Workshop at the 18th International Conference on Social Robotics (ICSR 2026), 2026.</p>
-    <ul class="links" aria-label="Links of the paper">
-      <li><a class="btn btn-primary" href="https://github.com/rezaillm/robot-retail-framework-icsr26-asimov">Code</a></li>
-      <li><a class="btn" href="#cite">BibTeX</a></li>
-    </ul>
+  <div class="wrap hero-paper-grid has-teaser">
+    <div class="hero-paper-text">
+      <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#mental-model-aware-retail-robots">Publications 2026</a></p>
+      <p class="badges"><span class="venue">ICSR 2026 Workshop</span></p>
+      <h1>Mental-Model-Aware Retail Robots: Neuro-Symbolic Explainable Assistance for Trustworthy Human–Robot Commerce</h1>
+      <p class="paper-authors">Senka Krivić, <a href="../../"><b>Amar Halilovic</b></a>, Diogo S. Carvalho, Salman Ahmad</p>
+      <p class="paper-where">ASIMOV Workshop at the 18th International Conference on Social Robotics (ICSR 2026), 2026.</p>
+      <ul class="links" aria-label="Links of the paper">
+        <li><a class="btn btn-primary" href="https://github.com/rezaillm/robot-retail-framework-icsr26-asimov">Code</a></li>
+        <li><a class="btn" href="#figures">Figures</a></li>
+        <li><a class="btn" href="#cite">BibTeX</a></li>
+      </ul>
+    </div>
+    <a class="teaser" href="#figures" aria-label="To the figures of the paper"><img src="../../assets/papers/mental-model-aware-retail-robots/thumb.webp" width="880" height="660" alt=""></a>
+  </div>
+</section>
+
+<section class="section" id="abstract">
+  <div class="wrap split">
+    <h2><span class="over">The paper</span>Abstract</h2>
+    <div class="body abstract">
+<p>Service robots are increasingly envisioned for commercial environments, where they may support customers through product discovery, recommendation, and purchase assistance. This paper proposes a neuro-symbolic framework for trustworthy retail robots that combines LLM-based dialogue with symbolic reasoning over verified interaction state, explicit customer mental models, and PDDL-style planning constraints. The framework aims to make recommendations more grounded, transparent, and contestable while preserving natural interaction. We implement a prototype and run a 200-interaction simulation, which shows that the LLM already achieves near-perfect budget compliance, while the symbolic layer&#x27;s primary contribution is to guarantee systematic contestability cues and an auditable plan trace.</p>
+<ul class="chips keywords" aria-label="Keywords"><li>Human-Robot Interaction (HRI)</li><li>Retail Robots</li><li>Large Language Model (LLM)</li><li>Symbolic Planning</li><li>Explainable AI</li><li>Trustworthy Commerce</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="figures">
+  <div class="wrap split">
+    <h2><span class="over">From the paper</span>Figures</h2>
+    <div class="body body-wide figs">
+<figure class="fig fig-one" id="figure-1">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/mental-model-aware-retail-robots/fig1.webp" data-figure="figure-1" data-name="Figure 1" data-sub=""><img src="../../assets/papers/mental-model-aware-retail-robots/fig1.webp" width="1536" height="1024" alt="Figure 1" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 1</span> <span class="fig-text">LLM handles conversational interpretation and response realization. Symbolic state and PDDL-style planner constrain recommendation behavior using verified interaction state, inferred mental model, retail world state, and ethical interaction constraints.</span></figcaption>
+</figure>
+    </div>
   </div>
 </section>
 
 <section class="section" id="cite">
   <div class="wrap split">
-    <h2>Citation</h2>
+    <h2><span class="over">Cite</span>Citation</h2>
     <div class="body">
       <div class="bib-box">
         <button type="button" class="copy" data-copy-from="bibtex" hidden>Copy</button>
@@ -120,6 +148,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
 </a>
 
-<script src="../../assets/site.js?v=1496528e" defer></script>
+<script src="../../assets/site.js?v=b2a15c0c" defer></script>
 </body>
 </html>

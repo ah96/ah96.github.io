@@ -5,22 +5,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Novel Explainable Graph–Decision Forest Framework for Interpretable Pancreatic Tumor Detection on CT Images | Amar Halilovic</title>
-  <meta name="description" content="Pınar Karadayı-Ataş, Amar Halilovic. Applications of Evolutionary Computation (EvoApplications 2026), Springer, 2026, pp. 271–287.">
+  <meta name="description" content="Early and accurate detection of pancreatic tumors remains a critical challenge due to the organ’s deep anatomical location, the low contrast of CT images, and the subtle morphological differences …">
   <meta name="author" content="Amar Halilovic">
   <link rel="canonical" href="https://ah96.github.io/papers/graph-decision-forest/">
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="Novel Explainable Graph–Decision Forest Framework for Interpretable Pancreatic Tumor Detection on CT Images | Amar Halilovic">
-  <meta property="og:description" content="Pınar Karadayı-Ataş, Amar Halilovic. Applications of Evolutionary Computation (EvoApplications 2026), Springer, 2026, pp. 271–287.">
+  <meta property="og:description" content="Early and accurate detection of pancreatic tumors remains a critical challenge due to the organ’s deep anatomical location, the low contrast of CT images, and the subtle morphological differences …">
   <meta property="og:url" content="https://ah96.github.io/papers/graph-decision-forest/">
-  <meta property="og:image" content="https://ah96.github.io/assets/portrait.jpg">
+  <meta property="og:image" content="https://ah96.github.io/assets/papers/graph-decision-forest/thumb.webp">
   <meta name="twitter:card" content="summary">
 
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/style.css?v=1496528e">
+  <link rel="stylesheet" href="../../assets/style.css?v=b2a15c0c">
   <script>
     /* Set the stored colour theme before the first paint, so that the page does not flash. */
     document.documentElement.classList.add("js");
@@ -72,22 +72,69 @@
 <main id="main">
 
 <section class="hero hero-page hero-paper" id="top">
-  <div class="wrap">
-    <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#graph-decision-forest">Publications 2026</a></p>
-    <p class="badges"><span class="venue">EvoApplications 2026</span></p>
-    <h1>Novel Explainable Graph–Decision Forest Framework for Interpretable Pancreatic Tumor Detection on CT Images</h1>
-    <p class="paper-authors">Pınar Karadayı-Ataş, <a href="../../"><b>Amar Halilovic</b></a></p>
-    <p class="paper-where">Applications of Evolutionary Computation (EvoApplications 2026), Springer, 2026, pp. 271–287.</p>
-    <ul class="links" aria-label="Links of the paper">
-      <li><a class="btn btn-primary" href="https://doi.org/10.1007/978-3-032-23607-4_17">Publication page</a></li>
-      <li><a class="btn" href="#cite">BibTeX</a></li>
-    </ul>
+  <div class="wrap hero-paper-grid has-teaser">
+    <div class="hero-paper-text">
+      <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#graph-decision-forest">Publications 2026</a></p>
+      <p class="badges"><span class="venue">EvoApplications 2026</span></p>
+      <h1>Novel Explainable Graph–Decision Forest Framework for Interpretable Pancreatic Tumor Detection on CT Images</h1>
+      <p class="paper-authors">Pınar Karadayı-Ataş, <a href="../../"><b>Amar Halilovic</b></a></p>
+      <p class="paper-where">Applications of Evolutionary Computation (EvoApplications 2026), Springer, 2026, pp. 271–287.</p>
+      <ul class="links" aria-label="Links of the paper">
+        <li><a class="btn btn-primary" href="https://doi.org/10.1007/978-3-032-23607-4_17">Publication page</a></li>
+        <li><a class="btn" href="#figures">Figures</a></li>
+        <li><a class="btn" href="#cite">BibTeX</a></li>
+      </ul>
+    </div>
+    <a class="teaser" href="#figures" aria-label="To the figures of the paper"><img src="../../assets/papers/graph-decision-forest/thumb.webp" width="880" height="660" alt=""></a>
+  </div>
+</section>
+
+<section class="section" id="abstract">
+  <div class="wrap split">
+    <h2><span class="over">The paper</span>Abstract</h2>
+    <div class="body abstract">
+<p>Early and accurate detection of pancreatic tumors remains a critical challenge due to the organ’s deep anatomical location, the low contrast of CT images, and the subtle morphological differences between malignant and normal tissues. To overcome these restrictions, this work presents Graph-ForestXAI, an innovative and comprehensible hybrid framework that combines neural decision forests, convolutional texture learning, and region-based graph representation for transparent tumor classification. To describe the structural continuity and regional interdependence within pancreatic tissue, a Region Adjacency Graph (RAG) is created after each CT image is initially divided into homogenous superpixel sections using the SLIC algorithm. A lightweight CNN learns deep texture embeddings, which are then combined with descriptive graph characteristics. A Neural-Decision-Forest (NDF) classifier that combines rule-path reasoning and prediction processes the combined feature space. The suggested model is unique in combining topological and deep descriptors in an understandable way, presenting CT data as relational structures rather than raw pixels. Furthermore, its multi-layer explainability module produces human-readable evidence through rule-based decision paths, Grad-CAM saliency maps, and concept-level indicators such as texture irregularity, boundary asymmetry, and regional contrast. Experiments on pancreatic CT datasets demonstrate that Graph-ForestXAI achieves 91.3% accuracy and outperforms conventional CNN and handcrafted-feature methods, while maintaining high clinical transparency and partial interpretability through its rule-based reasoning module. The proposed approach thus bridges data-driven precision and clinical transparency, providing radiologists with a region-aware and trustworthy decision-support tool for early pancreatic tumor detection.</p>
+<ul class="chips keywords" aria-label="Keywords"><li>Explainable Artificial Intelligence (XAI)</li><li>Graph-based Medical Image Analysis</li><li>Pancreatic Tumor Detection</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="figures">
+  <div class="wrap split">
+    <h2><span class="over">From the paper</span>Figures</h2>
+    <div class="body body-wide figs">
+<figure class="fig fig-one" id="figure-1">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/graph-decision-forest/fig1.webp" data-figure="figure-1" data-name="Figure 1" data-sub=""><img src="../../assets/papers/graph-decision-forest/fig1.webp" width="1143" height="1528" alt="Figure 1" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 1</span> <span class="fig-text">Overall flowchart of the proposed Graph-ForestXAI framework describing the pipeline from CT input to explainable diagnostic output.</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-2">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/graph-decision-forest/fig2.webp" data-figure="figure-2" data-name="Figure 2" data-sub=""><img src="../../assets/papers/graph-decision-forest/fig2.webp" width="784" height="624" alt="Figure 2" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 2</span> <span class="fig-text">ROC curve of the proposed Graph-ForestXAI model showing an AUC of approximately 0.95, with an optimal operating point (Sensitivity ≈ 0.93, Specificity ≈ 0.90).</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-3">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/graph-decision-forest/fig3.webp" data-figure="figure-3" data-name="Figure 3" data-sub=""><img src="../../assets/papers/graph-decision-forest/fig3.webp" width="1351" height="812" alt="Figure 3" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 3</span> <span class="fig-text">Confusion matrix for the test set of 424 CT images (210 tumor, 214 healthy), showing overall accuracy of 91.5%, sensitivity of 93.3%, and specificity of 89.7%.</span></figcaption>
+</figure>
+<figure class="fig" id="figure-4">
+  <div class="fig-panels fig-cols-2">
+    <a class="fig-panel" href="../../assets/papers/graph-decision-forest/fig4a.webp" data-figure="figure-4" data-name="Figure 4 (a)" data-sub=""><img src="../../assets/papers/graph-decision-forest/fig4a.webp" width="1024" height="1024" alt="Figure 4 (a)" loading="lazy"><span class="fig-sub"><b>(a)</b> </span></a>
+    <a class="fig-panel" href="../../assets/papers/graph-decision-forest/fig4b.webp" data-figure="figure-4" data-name="Figure 4 (b)" data-sub=""><img src="../../assets/papers/graph-decision-forest/fig4b.webp" width="1024" height="1024" alt="Figure 4 (b)" loading="lazy"><span class="fig-sub"><b>(b)</b> </span></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 4</span> <span class="fig-text">Grad-CAM visualizations on representative pancreatic CT slices showing model attention over potential tumor regions.</span></figcaption>
+</figure>
+    </div>
   </div>
 </section>
 
 <section class="section" id="cite">
   <div class="wrap split">
-    <h2>Citation</h2>
+    <h2><span class="over">Cite</span>Citation</h2>
     <div class="body">
       <div class="bib-box">
         <button type="button" class="copy" data-copy-from="bibtex" hidden>Copy</button>
@@ -124,6 +171,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
 </a>
 
-<script src="../../assets/site.js?v=1496528e" defer></script>
+<script src="../../assets/site.js?v=b2a15c0c" defer></script>
 </body>
 </html>

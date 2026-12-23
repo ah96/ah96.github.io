@@ -13,14 +13,14 @@
   <meta property="og:title" content="Superpixel Correlation for Explainable Image Classification | Amar Halilovic">
   <meta property="og:description" content="Explainable AI (XAI) is essential for fostering trust in the predictions of deep neural networks (DNNs), especially within the domain of image classification. SHAP (SHapley Additive exPlanations), a …">
   <meta property="og:url" content="https://ah96.github.io/papers/corrshap/">
-  <meta property="og:image" content="https://ah96.github.io/assets/portrait.jpg">
+  <meta property="og:image" content="https://ah96.github.io/assets/papers/corrshap/thumb.webp">
   <meta name="twitter:card" content="summary">
 
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/style.css?v=1496528e">
+  <link rel="stylesheet" href="../../assets/style.css?v=b2a15c0c">
   <script>
     /* Set the stored colour theme before the first paint, so that the page does not flash. */
     document.documentElement.classList.add("js");
@@ -72,33 +72,80 @@
 <main id="main">
 
 <section class="hero hero-page hero-paper" id="top">
-  <div class="wrap">
-    <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#corrshap">Publications 2025</a></p>
-    <p class="badges"><span class="venue">xAI 2025</span></p>
-    <h1>Superpixel Correlation for Explainable Image Classification</h1>
-    <p class="paper-authors">Vahidin Hasić, <a href="../../"><b>Amar Halilovic</b></a>, Senka Krivić</p>
-    <p class="paper-where">Explainable Artificial Intelligence (3rd World Conference on eXplainable Artificial Intelligence, xAI 2025), Springer, 2025, pp. 27–44.</p>
-    <ul class="links" aria-label="Links of the paper">
-      <li><a class="btn btn-primary" href="https://doi.org/10.1007/978-3-032-08330-2_2">Publication page</a></li>
-      <li><a class="btn" href="https://link.springer.com/content/pdf/10.1007/978-3-032-08330-2_2.pdf">PDF</a></li>
-      <li><a class="btn" href="https://github.com/vhasic/CorrSHAP">Code</a></li>
-      <li><a class="btn" href="#cite">BibTeX</a></li>
-    </ul>
+  <div class="wrap hero-paper-grid has-teaser">
+    <div class="hero-paper-text">
+      <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#corrshap">Publications 2025</a></p>
+      <p class="badges"><span class="venue">xAI 2025</span></p>
+      <h1>Superpixel Correlation for Explainable Image Classification</h1>
+      <p class="paper-authors">Vahidin Hasić, <a href="../../"><b>Amar Halilovic</b></a>, Senka Krivić</p>
+      <p class="paper-where">Explainable Artificial Intelligence (3rd World Conference on eXplainable Artificial Intelligence, xAI 2025), Springer, 2025, pp. 27–44.</p>
+      <ul class="links" aria-label="Links of the paper">
+        <li><a class="btn btn-primary" href="https://doi.org/10.1007/978-3-032-08330-2_2">Publication page</a></li>
+        <li><a class="btn" href="https://link.springer.com/content/pdf/10.1007/978-3-032-08330-2_2.pdf">PDF</a></li>
+        <li><a class="btn" href="https://github.com/vhasic/CorrSHAP">Code</a></li>
+        <li><a class="btn" href="#figures">Figures</a></li>
+        <li><a class="btn" href="#cite">BibTeX</a></li>
+      </ul>
+    </div>
+    <a class="teaser" href="#figures" aria-label="To the figures of the paper"><img src="../../assets/papers/corrshap/thumb.webp" width="880" height="660" alt=""></a>
   </div>
 </section>
 
 <section class="section" id="abstract">
   <div class="wrap split">
-    <h2>Abstract</h2>
+    <h2><span class="over">The paper</span>Abstract</h2>
     <div class="body abstract">
 <p>Explainable AI (XAI) is essential for fostering trust in the predictions of deep neural networks (DNNs), especially within the domain of image classification. SHAP (SHapley Additive exPlanations), a theoretically sound method rooted in game theory, stands as a prominent XAI technique for attributing feature importance. However, SHAP’s inherent computational complexity, which grows exponentially with the number of features, restricts its practical application. Although numerous approximation methods have been proposed, they often deviate from the original SHAP formulation, potentially sacrificing accuracy and theoretical fidelity. In this paper, we introduce CorrSHAP, a novel approach that leverages image superpixel correlations to significantly accelerate SHAP value estimation while preserving the rigor of the original formulation. CorrSHAP efficiently quantifies the interdependence of superpixels within an image, enabling the SHAP calculation to consider only interdependent superpixel combinations. This targeted approach significantly reduces the computational burden without compromising the faithfulness of the explanation. Evaluation results demonstrate that CorrSHAP outperforms the comparable Monte Carlo SHAP method in explanation faithfulness, achieving this in a fraction of a second, with a 55-fold speed improvement. The source code is available on the link (https://github.com/vhasic/CorrSHAP).</p>
+<ul class="chips keywords" aria-label="Keywords"><li>Explainable AI</li><li>Image classification</li><li>SHAP</li><li>Concept-based explanations</li><li>Pearson Correlation</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="figures">
+  <div class="wrap split">
+    <h2><span class="over">From the paper</span>Figures</h2>
+    <div class="body body-wide figs">
+<figure class="fig fig-one" id="figure-1">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/corrshap/fig1.webp" data-figure="figure-1" data-name="Figure 1" data-sub=""><img src="../../assets/papers/corrshap/fig1.webp" width="1608" height="1024" alt="Figure 1" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 1</span> <span class="fig-text">Framework of the proposed CorrSHAP method. Input image x is segmented into superpixels S. Superpixels are vectorized and centralized into vectors V. Correlation matrix C between superpixels is calculated using cosine similarity between individual vectors. For each superpixel, we take correlated superpixels, where correlation is higher than threshold |C_ij| &gt; τ, and perform perturbations on all combinations to calculate superpixel attribution.</span></figcaption>
+</figure>
+<figure class="fig" id="figure-2">
+  <div class="fig-panels fig-cols-3">
+    <a class="fig-panel" href="../../assets/papers/corrshap/fig2a.webp" data-figure="figure-2" data-name="Figure 2 (a)" data-sub="Mean AUC insertion performance depending on threshold."><img src="../../assets/papers/corrshap/fig2a.webp" width="1300" height="650" alt="Figure 2 (a)" loading="lazy"><span class="fig-sub"><b>(a)</b> Mean AUC insertion performance depending on threshold.</span></a>
+    <a class="fig-panel" href="../../assets/papers/corrshap/fig2b.webp" data-figure="figure-2" data-name="Figure 2 (b)" data-sub="Mean AUC deletion performance depending on threshold."><img src="../../assets/papers/corrshap/fig2b.webp" width="1300" height="650" alt="Figure 2 (b)" loading="lazy"><span class="fig-sub"><b>(b)</b> Mean AUC deletion performance depending on threshold.</span></a>
+    <a class="fig-panel" href="../../assets/papers/corrshap/fig2c.webp" data-figure="figure-2" data-name="Figure 2 (c)" data-sub="Execution time depending on threshold."><img src="../../assets/papers/corrshap/fig2c.webp" width="1300" height="650" alt="Figure 2 (c)" loading="lazy"><span class="fig-sub"><b>(c)</b> Execution time depending on threshold.</span></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 2</span> <span class="fig-text">Performance analysis as a function of the threshold τ. Option 1 - raw pixel vectorization, Option 2 - feature map vectorization, and Option 3 - gradient vectorization. Lower AUC deletion, higher AUC insertion scores, and lower execution time indicate superior performance. The execution time decreases sharply until τ = 0.5, without sacrificing method faithfulness. Further reductions in τ yield diminishing returns in performance. Consequently, τ = 0.5 was selected as the optimal threshold for subsequent experiments.</span></figcaption>
+</figure>
+<figure class="fig" id="figure-3">
+  <div class="fig-panels fig-cols-3">
+    <a class="fig-panel" href="../../assets/papers/corrshap/fig3a.webp" data-figure="figure-3" data-name="Figure 3 (a)" data-sub="Correlation matrix Option 1."><img src="../../assets/papers/corrshap/fig3a.webp" width="1300" height="1457" alt="Figure 3 (a)" loading="lazy"><span class="fig-sub"><b>(a)</b> Correlation matrix Option 1.</span></a>
+    <a class="fig-panel" href="../../assets/papers/corrshap/fig3b.webp" data-figure="figure-3" data-name="Figure 3 (b)" data-sub="Correlation matrix Option 2."><img src="../../assets/papers/corrshap/fig3b.webp" width="1300" height="1457" alt="Figure 3 (b)" loading="lazy"><span class="fig-sub"><b>(b)</b> Correlation matrix Option 2.</span></a>
+    <a class="fig-panel" href="../../assets/papers/corrshap/fig3c.webp" data-figure="figure-3" data-name="Figure 3 (c)" data-sub="Correlation matrix Option 3."><img src="../../assets/papers/corrshap/fig3c.webp" width="1300" height="1455" alt="Figure 3 (c)" loading="lazy"><span class="fig-sub"><b>(c)</b> Correlation matrix Option 3.</span></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 3</span> <span class="fig-text">Correlation matrices for CorrSHAP variants, showing the two most correlated superpixels with superpixel 5 in a &quot;jeep&quot; image. Correlation values generally range from ±0.1 to ±0.3, indicating weak superpixel correlations. Diagonal elements (self-correlation) are, in some cases, 1.01 due to rounding errors.</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-4">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/corrshap/fig4.webp" data-figure="figure-4" data-name="Figure 4" data-sub=""><img src="../../assets/papers/corrshap/fig4.webp" width="956" height="1703" alt="Figure 4" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 4</span> <span class="fig-text">Qualitative comparison of explanations generated by CorrSHAP and MCSHAP. Visual inspection reveals that CorrSHAP&#x27;s explanations are more consistent with human perception of important image features (like in the elephant image explanation).</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-5">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/corrshap/fig5.webp" data-figure="figure-5" data-name="Figure 5" data-sub=""><img src="../../assets/papers/corrshap/fig5.webp" width="1800" height="1080" alt="Figure 5" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 5</span> <span class="fig-text">Number of Possible Coalitions for SHAP Calculation. The graph illustrates the exponential growth in the number of possible coalitions as the number of features (n) increases. The y-axis represents the number of possible coalitions, calculated as (2ⁿ). A red dotted line is drawn at y = 100 to highlight the threshold of 100 coalitions used for MCSHAP. The plot demonstrates the rapid increase in computational complexity with adding each feature, emphasizing the challenges in SHAP value calculations.</span></figcaption>
+</figure>
     </div>
   </div>
 </section>
 
 <section class="section" id="cite">
   <div class="wrap split">
-    <h2>Citation</h2>
+    <h2><span class="over">Cite</span>Citation</h2>
     <div class="body">
       <div class="bib-box">
         <button type="button" class="copy" data-copy-from="bibtex" hidden>Copy</button>
@@ -135,6 +182,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
 </a>
 
-<script src="../../assets/site.js?v=1496528e" defer></script>
+<script src="../../assets/site.js?v=b2a15c0c" defer></script>
 </body>
 </html>

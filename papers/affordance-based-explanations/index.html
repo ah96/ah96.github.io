@@ -13,14 +13,14 @@
   <meta property="og:title" content="Affordance-Based Explanations of Robot Navigation | Amar Halilovic">
   <meta property="og:description" content="This paper introduces affordance-based explanations of robot navigational decisions. The rationale behind affordance-based explanations draws on the theory of affordances, a principle rooted in …">
   <meta property="og:url" content="https://ah96.github.io/papers/affordance-based-explanations/">
-  <meta property="og:image" content="https://ah96.github.io/assets/portrait.jpg">
+  <meta property="og:image" content="https://ah96.github.io/assets/papers/affordance-based-explanations/thumb.webp">
   <meta name="twitter:card" content="summary">
 
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/style.css?v=1496528e">
+  <link rel="stylesheet" href="../../assets/style.css?v=b2a15c0c">
   <script>
     /* Set the stored colour theme before the first paint, so that the page does not flash. */
     document.documentElement.classList.add("js");
@@ -72,32 +72,95 @@
 <main id="main">
 
 <section class="hero hero-page hero-paper" id="top">
-  <div class="wrap">
-    <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#affordance-based-explanations">Publications 2025</a></p>
-    <p class="badges"><span class="venue">ICRA 2025</span></p>
-    <h1>Affordance-Based Explanations of Robot Navigation</h1>
-    <p class="paper-authors"><a href="../../"><b>Amar Halilovic</b></a>, Senka Krivić</p>
-    <p class="paper-where">2025 IEEE International Conference on Robotics and Automation (ICRA 2025), IEEE, 2025, pp. 13523–13529.</p>
-    <ul class="links" aria-label="Links of the paper">
-      <li><a class="btn btn-primary" href="https://doi.org/10.1109/ICRA55743.2025.11128010">Publication page</a></li>
-      <li><a class="btn" href="https://github.com/ah96/affordance_based_explanations">Code</a></li>
-      <li><a class="btn" href="#cite">BibTeX</a></li>
-    </ul>
+  <div class="wrap hero-paper-grid has-teaser">
+    <div class="hero-paper-text">
+      <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#affordance-based-explanations">Publications 2025</a></p>
+      <p class="badges"><span class="venue">ICRA 2025</span></p>
+      <h1>Affordance-Based Explanations of Robot Navigation</h1>
+      <p class="paper-authors"><a href="../../"><b>Amar Halilovic</b></a>, Senka Krivić</p>
+      <p class="paper-where">2025 IEEE International Conference on Robotics and Automation (ICRA 2025), IEEE, 2025, pp. 13523–13529.</p>
+      <ul class="links" aria-label="Links of the paper">
+        <li><a class="btn btn-primary" href="https://doi.org/10.1109/ICRA55743.2025.11128010">Publication page</a></li>
+        <li><a class="btn" href="https://github.com/ah96/affordance_based_explanations">Code</a></li>
+        <li><a class="btn" href="#figures">Figures</a></li>
+        <li><a class="btn" href="#cite">BibTeX</a></li>
+      </ul>
+    </div>
+    <a class="teaser" href="#figures" aria-label="To the figures of the paper"><img src="../../assets/papers/affordance-based-explanations/thumb.webp" width="880" height="660" alt=""></a>
   </div>
 </section>
 
 <section class="section" id="abstract">
   <div class="wrap split">
-    <h2>Abstract</h2>
+    <h2><span class="over">The paper</span>Abstract</h2>
     <div class="body abstract">
 <p>This paper introduces affordance-based explanations of robot navigational decisions. The rationale behind affordance-based explanations draws on the theory of affordances, a principle rooted in ecological psychology that describes potential actions the objects in the environment offer to the robot. We demonstrate how affordances can be incorporated into visual and textual explanations for common robot navigation and path-planning scenarios. Furthermore, we formalize and categorize the concept of affordance-based explanations and connect it to existing explanation types in robotics. We present the results of a user study that shows participants to be, on average, highly satisfied with visual-textual, i.e., multimodal, affordance-based explanations of robot navigation. Furthermore, we investigate the complexity of different types of textual affordance-based explanations. Our research contributes to the expanding domain of explainable robotics, focusing on explaining robot actions in navigation.</p>
     </div>
   </div>
 </section>
 
+<section class="section" id="figures">
+  <div class="wrap split">
+    <h2><span class="over">From the paper</span>Figures</h2>
+    <div class="body body-wide figs">
+<figure class="fig fig-one" id="figure-1">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/affordance-based-explanations/fig1.webp" data-figure="figure-1" data-name="Figure 1" data-sub=""><img src="../../assets/papers/affordance-based-explanations/fig1.webp" width="677" height="688" alt="Figure 1" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 1</span> <span class="fig-text">A robot (TIAGo from PAL Robotics) is supposed to fetch a book, but its path is blocked by objects in front of it. The robot knows the possibilities of objects and thinks about the possible actions with which one can act on objects.</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-2">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/affordance-based-explanations/fig2.webp" data-figure="figure-2" data-name="Figure 2" data-sub=""><img src="../../assets/papers/affordance-based-explanations/fig2.webp" width="960" height="720" alt="Figure 2" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 2</span> <span class="fig-text">Besides spatial and semantic attributes, the object (table in the image) also has actionable attributes (affordances).</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-3">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/affordance-based-explanations/fig3.webp" data-figure="figure-3" data-name="Figure 3" data-sub=""><img src="../../assets/papers/affordance-based-explanations/fig3.webp" width="959" height="662" alt="Figure 3" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 3</span> <span class="fig-text">Besides spatial and semantic, the affordance-based ontology also contains affordance properties. Affordances and other properties of the same object can be located in different regions at different times.</span></figcaption>
+</figure>
+<figure class="fig" id="figure-4">
+  <div class="fig-panels fig-cols-2">
+    <a class="fig-panel" href="../../assets/papers/affordance-based-explanations/fig4a.webp" data-figure="figure-4" data-name="Figure 4 (a)" data-sub=""><img src="../../assets/papers/affordance-based-explanations/fig4a.webp" width="874" height="719" alt="Figure 4 (a)" loading="lazy"><span class="fig-sub"><b>(a)</b> </span></a>
+    <a class="fig-panel" href="../../assets/papers/affordance-based-explanations/fig4b.webp" data-figure="figure-4" data-name="Figure 4 (b)" data-sub=""><img src="../../assets/papers/affordance-based-explanations/fig4b.webp" width="960" height="720" alt="Figure 4 (b)" loading="lazy"><span class="fig-sub"><b>(b)</b> </span></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 4</span> <span class="fig-text">(a) The possible disposition of the activity space regions is where an agent can act on two objects. The agent shares a transactional region with each object that allows activity realization. (b) A modified single-cross calculus allows for making semantic (qualitative) spatial relations between an agent (relatum) and affordants (referents).</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-5">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/affordance-based-explanations/fig5.webp" data-figure="figure-5" data-name="Figure 5" data-sub=""><img src="../../assets/papers/affordance-based-explanations/fig5.webp" width="802" height="714" alt="Figure 5" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 5</span> <span class="fig-text">Visual explanations for the example planning failure case from Fig. 1. Objects blocking the robot&#x27;s progression toward the book in the cabinet are colored red, illustrating their negative influence on the path planning. Objects with no such influence are colored with a neutral light gray.</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-6">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/affordance-based-explanations/fig6.webp" data-figure="figure-6" data-name="Figure 6" data-sub=""><img src="../../assets/papers/affordance-based-explanations/fig6.webp" width="958" height="578" alt="Figure 6" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 6</span> <span class="fig-text">The explanation generation framework.</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-7">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/affordance-based-explanations/fig7.webp" data-figure="figure-7" data-name="Figure 7" data-sub=""><img src="../../assets/papers/affordance-based-explanations/fig7.webp" width="1800" height="1209" alt="Figure 7" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 7</span> <span class="fig-text">The figure illustrates a stacked histogram of responses for each question (Table II). The median and mode responses for each question were 4 (Somewhat Agree) or 5 (Strongly Agree), indicating a generally positive participants&#x27; perception of the multimodal affordance-based explanations.</span></figcaption>
+</figure>
+<figure class="fig" id="figure-8">
+  <div class="fig-panels fig-cols-3">
+    <a class="fig-panel" href="../../assets/papers/affordance-based-explanations/fig8a.webp" data-figure="figure-8" data-name="Figure 8 (a)" data-sub="Average number of words for abstraction and specificity."><img src="../../assets/papers/affordance-based-explanations/fig8a.webp" width="491" height="470" alt="Figure 8 (a)" loading="lazy"><span class="fig-sub"><b>(a)</b> Average number of words for abstraction and specificity.</span></a>
+    <a class="fig-panel" href="../../assets/papers/affordance-based-explanations/fig8b.webp" data-figure="figure-8" data-name="Figure 8 (b)" data-sub="Average number of words for abstraction and explanation."><img src="../../assets/papers/affordance-based-explanations/fig8b.webp" width="472" height="450" alt="Figure 8 (b)" loading="lazy"><span class="fig-sub"><b>(b)</b> Average number of words for abstraction and explanation.</span></a>
+    <a class="fig-panel" href="../../assets/papers/affordance-based-explanations/fig8c.webp" data-figure="figure-8" data-name="Figure 8 (c)" data-sub="Average number of words for explanation and specificity."><img src="../../assets/papers/affordance-based-explanations/fig8c.webp" width="491" height="470" alt="Figure 8 (c)" loading="lazy"><span class="fig-sub"><b>(c)</b> Average number of words for explanation and specificity.</span></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 8</span> <span class="fig-text">Effect of the verbalization space parameters on the average number of generated words in the verbalization.</span></figcaption>
+</figure>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="cite">
   <div class="wrap split">
-    <h2>Citation</h2>
+    <h2><span class="over">Cite</span>Citation</h2>
     <div class="body">
       <div class="bib-box">
         <button type="button" class="copy" data-copy-from="bibtex" hidden>Copy</button>
@@ -133,6 +196,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
 </a>
 
-<script src="../../assets/site.js?v=1496528e" defer></script>
+<script src="../../assets/site.js?v=b2a15c0c" defer></script>
 </body>
 </html>

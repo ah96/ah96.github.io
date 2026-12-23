@@ -13,14 +13,14 @@
   <meta property="og:title" content="The Influence of a Robot&#x27;s Personality on Real-Time Explanations of Its Navigation | Amar Halilovic">
   <meta property="og:description" content="Navigational decisions of autonomous robots in social environments impact humans and their expectations of robots&#x27; actions. Explanations can help mitigate adverse effects on humans and enhance their …">
   <meta property="og:url" content="https://ah96.github.io/papers/robot-personality-explanations/">
-  <meta property="og:image" content="https://ah96.github.io/assets/portrait.jpg">
+  <meta property="og:image" content="https://ah96.github.io/assets/papers/robot-personality-explanations/thumb.webp">
   <meta name="twitter:card" content="summary">
 
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/style.css?v=1496528e">
+  <link rel="stylesheet" href="../../assets/style.css?v=b2a15c0c">
   <script>
     /* Set the stored colour theme before the first paint, so that the page does not flash. */
     document.documentElement.classList.add("js");
@@ -72,32 +72,81 @@
 <main id="main">
 
 <section class="hero hero-page hero-paper" id="top">
-  <div class="wrap">
-    <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#robot-personality-explanations">Publications 2023</a></p>
-    <p class="badges"><span class="venue">ICSR 2023</span></p>
-    <h1>The Influence of a Robot&#x27;s Personality on Real-Time Explanations of Its Navigation</h1>
-    <p class="paper-authors"><a href="../../"><b>Amar Halilovic</b></a>, Senka Krivić</p>
-    <p class="paper-where">Social Robotics (15th International Conference on Social Robotics, ICSR 2023), Springer, 2023, pp. 133–147.</p>
-    <ul class="links" aria-label="Links of the paper">
-      <li><a class="btn btn-primary" href="https://doi.org/10.1007/978-981-99-8718-4_12">Publication page</a></li>
-      <li><a class="btn" href="https://github.com/ah96/personality-explanations-icsr2023">Code</a></li>
-      <li><a class="btn" href="#cite">BibTeX</a></li>
-    </ul>
+  <div class="wrap hero-paper-grid has-teaser">
+    <div class="hero-paper-text">
+      <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#robot-personality-explanations">Publications 2023</a></p>
+      <p class="badges"><span class="venue">ICSR 2023</span></p>
+      <h1>The Influence of a Robot&#x27;s Personality on Real-Time Explanations of Its Navigation</h1>
+      <p class="paper-authors"><a href="../../"><b>Amar Halilovic</b></a>, Senka Krivić</p>
+      <p class="paper-where">Social Robotics (15th International Conference on Social Robotics, ICSR 2023), Springer, 2023, pp. 133–147.</p>
+      <ul class="links" aria-label="Links of the paper">
+        <li><a class="btn btn-primary" href="https://doi.org/10.1007/978-981-99-8718-4_12">Publication page</a></li>
+        <li><a class="btn" href="https://github.com/ah96/personality-explanations-icsr2023">Code</a></li>
+        <li><a class="btn" href="#figures">Figures</a></li>
+        <li><a class="btn" href="#cite">BibTeX</a></li>
+      </ul>
+    </div>
+    <a class="teaser" href="#figures" aria-label="To the figures of the paper"><img src="../../assets/papers/robot-personality-explanations/thumb.webp" width="880" height="660" alt=""></a>
   </div>
 </section>
 
 <section class="section" id="abstract">
   <div class="wrap split">
-    <h2>Abstract</h2>
+    <h2><span class="over">The paper</span>Abstract</h2>
     <div class="body abstract">
 <p>Navigational decisions of autonomous robots in social environments impact humans and their expectations of robots&#x27; actions. Explanations can help mitigate adverse effects on humans and enhance their understanding of robots&#x27; decisions. We present real-time multi-modal explanations of a robot&#x27;s navigation and model the influence of a robot&#x27;s personality on it. Our approach considers the contextual background and spatial aspect of the robot environment. Our results show that the more extroverted the robot is, its explanations are less detailed and more often generated. Finally, we discuss potential avenues and constraints for future research. Our work promotes social and safe robot navigation.</p>
+<ul class="chips keywords" aria-label="Keywords"><li>explainable navigation</li><li>explainable robotics</li><li>motion planning</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="figures">
+  <div class="wrap split">
+    <h2><span class="over">From the paper</span>Figures</h2>
+    <div class="body body-wide figs">
+<figure class="fig" id="figure-1">
+  <div class="fig-panels fig-cols-2">
+    <a class="fig-panel" href="../../assets/papers/robot-personality-explanations/fig1a.webp" data-figure="figure-1" data-name="Figure 1 (a)" data-sub="Navigation scenario"><img src="../../assets/papers/robot-personality-explanations/fig1a.webp" width="1300" height="1295" alt="Figure 1 (a)" loading="lazy"><span class="fig-sub"><b>(a)</b> Navigation scenario</span></a>
+    <a class="fig-panel" href="../../assets/papers/robot-personality-explanations/fig1b.webp" data-figure="figure-1" data-name="Figure 1 (b)" data-sub="Corresponding explanation"><img src="../../assets/papers/robot-personality-explanations/fig1b.webp" width="600" height="600" alt="Figure 1 (b)" loading="lazy"><span class="fig-sub"><b>(b)</b> Corresponding explanation</span></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 1</span> <span class="fig-text">The robot (TIAGo from PAL Robotics) deviates from its initial trajectory (grey) deviating around the table while following an alternative trajectory (blue), after the human pulls the chair from under the table. In the given visual explanation, the main reason for the deviation is highlighted—chair_1 (red), while other objects are colored with a probabilistic heat map (see Section 3.1) based on their distance from the robot. The textual explanation shown under the visual explanation mentions the main reason for the robot&#x27;s deviation.</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-2">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/robot-personality-explanations/fig2.webp" data-figure="figure-2" data-name="Figure 2" data-sub=""><img src="../../assets/papers/robot-personality-explanations/fig2.webp" width="1800" height="1275" alt="Figure 2" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 2</span> <span class="fig-text">HiXRoN - Hierarchical eXplainable Robot Navigation Framework</span></figcaption>
+</figure>
+<figure class="fig" id="figure-3">
+  <div class="fig-panels fig-cols-2">
+    <a class="fig-panel" href="../../assets/papers/robot-personality-explanations/fig3a.webp" data-figure="figure-3" data-name="Figure 3 (a)" data-sub="QSR calculus"><img src="../../assets/papers/robot-personality-explanations/fig3a.webp" width="202" height="202" alt="Figure 3 (a)" loading="lazy"><span class="fig-sub"><b>(a)</b> QSR calculus</span></a>
+    <a class="fig-panel" href="../../assets/papers/robot-personality-explanations/fig3b.webp" data-figure="figure-3" data-name="Figure 3 (b)" data-sub="Zones of Hall&#x27;s social space (Hall, 1966; Lindner, 2015)"><img src="../../assets/papers/robot-personality-explanations/fig3b.webp" width="1300" height="911" alt="Figure 3 (b)" loading="lazy"><span class="fig-sub"><b>(b)</b> Zones of Hall&#x27;s social space (Hall, 1966; Lindner, 2015)</span></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 3</span> <span class="fig-text">Techniques of giving spatial and social context to a robot</span></figcaption>
+</figure>
+<figure class="fig" id="figure-4">
+  <div class="fig-panels fig-cols-2">
+    <a class="fig-panel" href="../../assets/papers/robot-personality-explanations/fig4a.webp" data-figure="figure-4" data-name="Figure 4 (a)" data-sub="First deviation"><img src="../../assets/papers/robot-personality-explanations/fig4a.webp" width="1300" height="786" alt="Figure 4 (a)" loading="lazy"><span class="fig-sub"><b>(a)</b> First deviation</span></a>
+    <a class="fig-panel" href="../../assets/papers/robot-personality-explanations/fig4b.webp" data-figure="figure-4" data-name="Figure 4 (b)" data-sub="Second deviation"><img src="../../assets/papers/robot-personality-explanations/fig4b.webp" width="1300" height="788" alt="Figure 4 (b)" loading="lazy"><span class="fig-sub"><b>(b)</b> Second deviation</span></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 4</span> <span class="fig-text">Two unexpected deviations during robot navigation. The robot deviates from its initial trajectory (white arrow) taking an alternative trajectory (light blue arrow). Red circles mark the objects responsible for deviation (chairs), while a green star denotes the navigation goal pose (near the bookshelf).</span></figcaption>
+</figure>
+<figure class="fig" id="figure-5">
+  <div class="fig-panels fig-cols-2">
+    <a class="fig-panel" href="../../assets/papers/robot-personality-explanations/fig5a.webp" data-figure="figure-5" data-name="Figure 5 (a)" data-sub="Number of explanations"><img src="../../assets/papers/robot-personality-explanations/fig5a.webp" width="1300" height="975" alt="Figure 5 (a)" loading="lazy"><span class="fig-sub"><b>(a)</b> Number of explanations</span></a>
+    <a class="fig-panel" href="../../assets/papers/robot-personality-explanations/fig5b.webp" data-figure="figure-5" data-name="Figure 5 (b)" data-sub="Number of details and deviations"><img src="../../assets/papers/robot-personality-explanations/fig5b.webp" width="1300" height="975" alt="Figure 5 (b)" loading="lazy"><span class="fig-sub"><b>(b)</b> Number of details and deviations</span></a>
+    <a class="fig-panel" href="../../assets/papers/robot-personality-explanations/fig5c.webp" data-figure="figure-5" data-name="Figure 5 (c)" data-sub="Runtime"><img src="../../assets/papers/robot-personality-explanations/fig5c.webp" width="1300" height="975" alt="Figure 5 (c)" loading="lazy"><span class="fig-sub"><b>(c)</b> Runtime</span></a>
+    <a class="fig-panel" href="../../assets/papers/robot-personality-explanations/fig5d.webp" data-figure="figure-5" data-name="Figure 5 (d)" data-sub="Explanation visualization"><img src="../../assets/papers/robot-personality-explanations/fig5d.webp" width="524" height="549" alt="Figure 5 (d)" loading="lazy"><span class="fig-sub"><b>(d)</b> Explanation visualization</span></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 5</span> <span class="fig-text">Quantitative and qualitative results a) Number of visual and textual explanations generated in relation to the extroversion level. b) Average number of objects in visual explanations. Average number of words in textual explanations. Total number of deviations explained. All values are plotted in relation to the extroversion level. c) Average runtimes of visual and textual explanations in relation to the extroversion level. d) Visualization of visual explanations in RViz and textual explanations in a textual GUI.</span></figcaption>
+</figure>
     </div>
   </div>
 </section>
 
 <section class="section" id="cite">
   <div class="wrap split">
-    <h2>Citation</h2>
+    <h2><span class="over">Cite</span>Citation</h2>
     <div class="body">
       <div class="bib-box">
         <button type="button" class="copy" data-copy-from="bibtex" hidden>Copy</button>
@@ -134,6 +183,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
 </a>
 
-<script src="../../assets/site.js?v=1496528e" defer></script>
+<script src="../../assets/site.js?v=b2a15c0c" defer></script>
 </body>
 </html>

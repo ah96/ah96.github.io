@@ -13,14 +13,14 @@
   <meta property="og:title" content="Understanding Path Planning Explanations | Amar Halilovic">
   <meta property="og:description" content="Navigation is a must-have skill for any mobile robot. A core challenge in navigation is the need to account for an ample number of possible configurations of environment and navigation contexts. We …">
   <meta property="og:url" content="https://ah96.github.io/papers/understanding-path-planning-explanations/">
-  <meta property="og:image" content="https://ah96.github.io/assets/portrait.jpg">
+  <meta property="og:image" content="https://ah96.github.io/assets/papers/understanding-path-planning-explanations/thumb.webp">
   <meta name="twitter:card" content="summary">
 
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/style.css?v=1496528e">
+  <link rel="stylesheet" href="../../assets/style.css?v=b2a15c0c">
   <script>
     /* Set the stored colour theme before the first paint, so that the page does not flash. */
     document.documentElement.classList.add("js");
@@ -72,32 +72,53 @@
 <main id="main">
 
 <section class="hero hero-page hero-paper" id="top">
-  <div class="wrap">
-    <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#understanding-path-planning-explanations">Publications 2023</a></p>
-    <p class="badges"><span class="venue">arXiv</span></p>
-    <h1>Understanding Path Planning Explanations</h1>
-    <p class="paper-authors"><a href="../../"><b>Amar Halilovic</b></a>, Senka Krivić</p>
-    <p class="paper-where">arXiv preprint arXiv:2311.07132, 2023.</p>
-    <ul class="links" aria-label="Links of the paper">
-      <li><a class="btn btn-primary" href="https://arxiv.org/abs/2311.07132">arXiv</a></li>
-      <li><a class="btn" href="https://arxiv.org/pdf/2311.07132">PDF</a></li>
-      <li><a class="btn" href="#cite">BibTeX</a></li>
-    </ul>
+  <div class="wrap hero-paper-grid has-teaser">
+    <div class="hero-paper-text">
+      <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#understanding-path-planning-explanations">Publications 2023</a></p>
+      <p class="badges"><span class="venue">arXiv</span></p>
+      <h1>Understanding Path Planning Explanations</h1>
+      <p class="paper-authors"><a href="../../"><b>Amar Halilovic</b></a>, Senka Krivić</p>
+      <p class="paper-where">arXiv preprint arXiv:2311.07132, 2023.</p>
+      <ul class="links" aria-label="Links of the paper">
+        <li><a class="btn btn-primary" href="https://arxiv.org/abs/2311.07132">arXiv</a></li>
+        <li><a class="btn" href="https://arxiv.org/pdf/2311.07132">PDF</a></li>
+        <li><a class="btn" href="#figures">Figures</a></li>
+        <li><a class="btn" href="#cite">BibTeX</a></li>
+      </ul>
+    </div>
+    <a class="teaser" href="#figures" aria-label="To the figures of the paper"><img src="../../assets/papers/understanding-path-planning-explanations/thumb.webp" width="880" height="660" alt=""></a>
   </div>
 </section>
 
 <section class="section" id="abstract">
   <div class="wrap split">
-    <h2>Abstract</h2>
+    <h2><span class="over">The paper</span>Abstract</h2>
     <div class="body abstract">
 <p>Navigation is a must-have skill for any mobile robot. A core challenge in navigation is the need to account for an ample number of possible configurations of environment and navigation contexts. We claim that a mobile robot should be able to explain its navigational choices making its decisions understandable to humans. In this paper, we briefly present our approach to explaining navigational decisions of a robot through visual and textual explanations. We propose a user study to test the understandability and simplicity of the robot explanations and outline our further research agenda.</p>
     </div>
   </div>
 </section>
 
+<section class="section" id="figures">
+  <div class="wrap split">
+    <h2><span class="over">From the paper</span>Figures</h2>
+    <div class="body body-wide figs">
+<figure class="fig" id="figure-1">
+  <div class="fig-panels fig-cols-4">
+    <a class="fig-panel" href="../../assets/papers/understanding-path-planning-explanations/fig1a.webp" data-figure="figure-1" data-name="Figure 1 (a)" data-sub="Navigation situation"><img src="../../assets/papers/understanding-path-planning-explanations/fig1a.webp" width="318" height="329" alt="Figure 1 (a)" loading="lazy"><span class="fig-sub"><b>(a)</b> Navigation situation</span></a>
+    <a class="fig-panel" href="../../assets/papers/understanding-path-planning-explanations/fig1b.webp" data-figure="figure-1" data-name="Figure 1 (b)" data-sub="Chair-movability expl."><img src="../../assets/papers/understanding-path-planning-explanations/fig1b.webp" width="345" height="345" alt="Figure 1 (b)" loading="lazy"><span class="fig-sub"><b>(b)</b> Chair-movability expl.</span></a>
+    <a class="fig-panel" href="../../assets/papers/understanding-path-planning-explanations/fig1c.webp" data-figure="figure-1" data-name="Figure 1 (c)" data-sub="Cabinet-movability expl."><img src="../../assets/papers/understanding-path-planning-explanations/fig1c.webp" width="345" height="345" alt="Figure 1 (c)" loading="lazy"><span class="fig-sub"><b>(c)</b> Cabinet-movability expl.</span></a>
+    <a class="fig-panel" href="../../assets/papers/understanding-path-planning-explanations/fig1d.webp" data-figure="figure-1" data-name="Figure 1 (d)" data-sub="Cabinet-openability expl."><img src="../../assets/papers/understanding-path-planning-explanations/fig1d.webp" width="345" height="345" alt="Figure 1 (d)" loading="lazy"><span class="fig-sub"><b>(d)</b> Cabinet-openability expl.</span></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 1</span> <span class="fig-text">Explanation multi-modality coherence (Halilovic and Lindner, 2023): Fig. 1a shows a navigation scenario. The robot TIAGo tries to follow the initial path which leads it to pass between the table and the closed cabinet, but the pathway in front of it is narrowed by a chair. Instead of going straight, the robot starts deviating to its left following a new, locally created, path to avoid hitting the chair. Each object is accompanied by its actionable properties (movability, openability, etc.), viz. affordances. Together with the initial path (blue), local path (yellow), and the robot&#x27;s position and orientation (white), the objects (colored to the corresponding affordances) constitute explanation maps (see Fig. 1b, 1c, and 1d). Object-affordance pairs are colored according to their contributions to the robots&#x27; deviation from the initial path (green—increase in deviation, red–decrease in deviation). On one explanation map one object is colored according to one object-affordance pair. The chair (Fig. 1b) forces the robot to deviate from the initial path. The cabinet (Fig. 1c) limits the size of the deviation, and if it was moved the robot would deviate more. If the cabinet was open (Fig. 1d) the robot would not have space to deviate this much, and it would potentially have the strongest influence (most brightly colored) on the change (decrease) in the deviation. The table is far enough from the robot that it has no effect on its navigation. Along with the visual explanations come the textual counterfactual explanations and suggestions: 1b) &quot;Because of the chair right-front of me, I deviate from the initial plan.&quot; or &quot;If the chair right-front of me was not there, I would deviate less from the initial plan.&quot;; &quot;Dear human, please move the chair, so I can proceed more smoothly.&quot;; 1c) &quot;If the cabinet left-front of me was not there, I would deviate more from the initial plan.&quot;; 1d) &quot;If the cabinet left-front of me was open, I would deviate less from the initial plan.&quot;</span></figcaption>
+</figure>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="cite">
   <div class="wrap split">
-    <h2>Citation</h2>
+    <h2><span class="over">Cite</span>Citation</h2>
     <div class="body">
       <div class="bib-box">
         <button type="button" class="copy" data-copy-from="bibtex" hidden>Copy</button>
@@ -116,7 +137,7 @@
 
 <nav class="paper-nav wrap" aria-label="Other papers">
   <a class="newer" href="../visuo-textual-explanations/"><span class="dir">Newer paper</span><span class="t">Visuo-Textual Explanations of a Robot&#x27;s Navigational Choices</span></a>
-  <a class="older" href="../lime-local-path-plans/"><span class="dir">Older paper</span><span class="t">Explaining Local Path Plans Using LIME</span></a>
+  <a class="older" href="../network-occupancy-optimization-journal/"><span class="dir">Older paper</span><span class="t">Multi-Constrained Network Occupancy Optimization</span></a>
 </nav>
 
 </main>
@@ -132,6 +153,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
 </a>
 
-<script src="../../assets/site.js?v=1496528e" defer></script>
+<script src="../../assets/site.js?v=b2a15c0c" defer></script>
 </body>
 </html>

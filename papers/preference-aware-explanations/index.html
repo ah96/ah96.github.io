@@ -13,14 +13,14 @@
   <meta property="og:title" content="Simulating Preference-Aware Robot Explanations: A Probabilistic Perspective on When and How to Explain | Amar Halilovic">
   <meta property="og:description" content="Robots increasingly provide explanations to support transparency in Human-Robot Interaction (HRI), yet users differ widely in how much explanation they prefer and when it is appropriate. We present a …">
   <meta property="og:url" content="https://ah96.github.io/papers/preference-aware-explanations/">
-  <meta property="og:image" content="https://ah96.github.io/assets/portrait.jpg">
+  <meta property="og:image" content="https://ah96.github.io/assets/papers/preference-aware-explanations/thumb.webp">
   <meta name="twitter:card" content="summary">
 
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/style.css?v=1496528e">
+  <link rel="stylesheet" href="../../assets/style.css?v=b2a15c0c">
   <script>
     /* Set the stored colour theme before the first paint, so that the page does not flash. */
     document.documentElement.classList.add("js");
@@ -72,32 +72,69 @@
 <main id="main">
 
 <section class="hero hero-page hero-paper" id="top">
-  <div class="wrap">
-    <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#preference-aware-explanations">Publications 2026</a></p>
-    <p class="badges"><span class="venue">HRI 2026</span></p>
-    <h1>Simulating Preference-Aware Robot Explanations: A Probabilistic Perspective on When and How to Explain</h1>
-    <p class="paper-authors"><a href="../../"><b>Amar Halilovic</b></a>, Senka Krivić</p>
-    <p class="paper-where">Companion Proceedings of the 21st ACM/IEEE International Conference on Human-Robot Interaction (HRI &#x27;26 Companion), ACM, 2026, pp. 706–710.</p>
-    <ul class="links" aria-label="Links of the paper">
-      <li><a class="btn btn-primary" href="https://doi.org/10.1145/3776734.3794487">Publication page</a></li>
-      <li><a class="btn" href="https://github.com/ah96/pref_expl_sim">Code</a></li>
-      <li><a class="btn" href="#cite">BibTeX</a></li>
-    </ul>
+  <div class="wrap hero-paper-grid has-teaser">
+    <div class="hero-paper-text">
+      <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#preference-aware-explanations">Publications 2026</a></p>
+      <p class="badges"><span class="venue">HRI 2026</span></p>
+      <h1>Simulating Preference-Aware Robot Explanations: A Probabilistic Perspective on When and How to Explain</h1>
+      <p class="paper-authors"><a href="../../"><b>Amar Halilovic</b></a>, Senka Krivić</p>
+      <p class="paper-where">Companion Proceedings of the 21st ACM/IEEE International Conference on Human-Robot Interaction (HRI &#x27;26 Companion), ACM, 2026, pp. 706–710.</p>
+      <ul class="links" aria-label="Links of the paper">
+        <li><a class="btn btn-primary" href="https://doi.org/10.1145/3776734.3794487">Publication page</a></li>
+        <li><a class="btn" href="https://github.com/ah96/pref_expl_sim">Code</a></li>
+        <li><a class="btn" href="#figures">Figures</a></li>
+        <li><a class="btn" href="#cite">BibTeX</a></li>
+      </ul>
+    </div>
+    <a class="teaser" href="#figures" aria-label="To the figures of the paper"><img src="../../assets/papers/preference-aware-explanations/thumb.webp" width="880" height="660" alt=""></a>
   </div>
 </section>
 
 <section class="section" id="abstract">
   <div class="wrap split">
-    <h2>Abstract</h2>
+    <h2><span class="over">The paper</span>Abstract</h2>
     <div class="body abstract">
 <p>Robots increasingly provide explanations to support transparency in Human-Robot Interaction (HRI), yet users differ widely in how much explanation they prefer and when it is appropriate. We present a lightweight simulation framework in which a robot selects among explanation policies ranging from no explanation to norm-based, preference-based, and a Bayesian Adaptive (BA) policy that learns user preferences online while respecting normative expectations. Using synthetic user archetypes, we evaluate how these policies trade off utility, alignment, explanation cost, and regret. Results show that BA consistently achieves low regret across individual users while maintaining strong utility and alignment across diverse user archetypes. These findings motivate the development of preference-aware, uncertainty-driven explanation mechanisms for robust, adaptive robot communication in heterogeneous HRI settings.</p>
+<ul class="chips keywords" aria-label="Keywords"><li>Human-Robot Interaction</li><li>Explainable Robotics</li><li>Preference-aware Explanations</li><li>Adaptive Robot Explanations</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="figures">
+  <div class="wrap split">
+    <h2><span class="over">From the paper</span>Figures</h2>
+    <div class="body body-wide figs">
+<figure class="fig fig-one" id="figure-1">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/preference-aware-explanations/fig1.webp" data-figure="figure-1" data-name="Figure 1" data-sub=""><img src="../../assets/papers/preference-aware-explanations/fig1.webp" width="1800" height="1312" alt="Figure 1" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 1</span> <span class="fig-text">Robots interact with users who differ widely in goals, knowledge, and explanation preferences. A fixed explanation strategy fails to accommodate this diversity; instead, robots must adaptively learn user-specific preferences while maintaining robustness across them.</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-2">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/preference-aware-explanations/fig2.webp" data-figure="figure-2" data-name="Figure 2" data-sub=""><img src="../../assets/papers/preference-aware-explanations/fig2.webp" width="1800" height="1337" alt="Figure 2" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 2</span> <span class="fig-text">Experiment 1: Final-episode regret as a function of the BA mixing parameter α for all user archetypes. Fixed baselines are insensitive to α, while BA exhibits structured sensitivity: different values of α shift regret across user types, with α = 0.25 achieving zero regret for all archetypes in this experiment.</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-3">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/preference-aware-explanations/fig3.webp" data-figure="figure-3" data-name="Figure 3" data-sub=""><img src="../../assets/papers/preference-aware-explanations/fig3.webp" width="1800" height="1435" alt="Figure 3" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 3</span> <span class="fig-text">Experiment 2: Mean utility (bars, left axis) and mean explanation-preference alignment (lines, right axis) per policy and user archetype. The BA policy achieves consistently high utility and alignment across all archetypes.</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-4">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/preference-aware-explanations/fig4.webp" data-figure="figure-4" data-name="Figure 4" data-sub=""><img src="../../assets/papers/preference-aware-explanations/fig4.webp" width="1800" height="1275" alt="Figure 4" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 4</span> <span class="fig-text">Experiment 3: Learning curves showing final-episode regret as a function of episode budget. The BA policy rapidly converges to low regret, demonstrating efficient online adaptation.</span></figcaption>
+</figure>
     </div>
   </div>
 </section>
 
 <section class="section" id="cite">
   <div class="wrap split">
-    <h2>Citation</h2>
+    <h2><span class="over">Cite</span>Citation</h2>
     <div class="body">
       <div class="bib-box">
         <button type="button" class="copy" data-copy-from="bibtex" hidden>Copy</button>
@@ -133,6 +170,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
 </a>
 
-<script src="../../assets/site.js?v=1496528e" defer></script>
+<script src="../../assets/site.js?v=b2a15c0c" defer></script>
 </body>
 </html>

@@ -13,14 +13,14 @@
   <meta property="og:title" content="Planning of Explanations for Robot Navigation | Amar Halilovic">
   <meta property="og:description" content="The choices made by autonomous robots in social settings bear consequences for humans and their presumptions of robot behavior. Explanations can serve to alleviate detrimental impacts on humans and …">
   <meta property="og:url" content="https://ah96.github.io/papers/planning-of-explanations/">
-  <meta property="og:image" content="https://ah96.github.io/assets/portrait.jpg">
+  <meta property="og:image" content="https://ah96.github.io/assets/papers/planning-of-explanations/thumb.webp">
   <meta name="twitter:card" content="summary">
 
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/style.css?v=1496528e">
+  <link rel="stylesheet" href="../../assets/style.css?v=b2a15c0c">
   <script>
     /* Set the stored colour theme before the first paint, so that the page does not flash. */
     document.documentElement.classList.add("js");
@@ -72,32 +72,77 @@
 <main id="main">
 
 <section class="hero hero-page hero-paper" id="top">
-  <div class="wrap">
-    <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#planning-of-explanations">Publications 2024</a></p>
-    <p class="badges"><span class="venue">ICRA 2024</span></p>
-    <h1>Planning of Explanations for Robot Navigation</h1>
-    <p class="paper-authors"><a href="../../"><b>Amar Halilovic</b></a>, Senka Krivić</p>
-    <p class="paper-where">2024 IEEE International Conference on Robotics and Automation (ICRA 2024), IEEE, 2024, pp. 5478–5484.</p>
-    <ul class="links" aria-label="Links of the paper">
-      <li><a class="btn btn-primary" href="https://doi.org/10.1109/ICRA57147.2024.10611000">Publication page</a></li>
-      <li><a class="btn" href="https://github.com/ah96/explanation-planning-icra2024">Code</a></li>
-      <li><a class="btn" href="#cite">BibTeX</a></li>
-    </ul>
+  <div class="wrap hero-paper-grid has-teaser">
+    <div class="hero-paper-text">
+      <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#planning-of-explanations">Publications 2024</a></p>
+      <p class="badges"><span class="venue">ICRA 2024</span></p>
+      <h1>Planning of Explanations for Robot Navigation</h1>
+      <p class="paper-authors"><a href="../../"><b>Amar Halilovic</b></a>, Senka Krivić</p>
+      <p class="paper-where">2024 IEEE International Conference on Robotics and Automation (ICRA 2024), IEEE, 2024, pp. 5478–5484.</p>
+      <ul class="links" aria-label="Links of the paper">
+        <li><a class="btn btn-primary" href="https://doi.org/10.1109/ICRA57147.2024.10611000">Publication page</a></li>
+        <li><a class="btn" href="https://github.com/ah96/explanation-planning-icra2024">Code</a></li>
+        <li><a class="btn" href="#figures">Figures</a></li>
+        <li><a class="btn" href="#cite">BibTeX</a></li>
+      </ul>
+    </div>
+    <a class="teaser" href="#figures" aria-label="To the figures of the paper"><img src="../../assets/papers/planning-of-explanations/thumb.webp" width="880" height="660" alt=""></a>
   </div>
 </section>
 
 <section class="section" id="abstract">
   <div class="wrap split">
-    <h2>Abstract</h2>
+    <h2><span class="over">The paper</span>Abstract</h2>
     <div class="body abstract">
 <p>The choices made by autonomous robots in social settings bear consequences for humans and their presumptions of robot behavior. Explanations can serve to alleviate detrimental impacts on humans and amplify their comprehension of robot decisions. We model the process of explanation generation for robot navigation as an automated planning problem considering different possible explanation attributes. Our visual and textual explanations of a robot’s navigation are influenced by the robot’s personality. Moreover, they account for different contextual, environmental, and spatial characteristics. We present the results of a user study demonstrating that users are more satisfied with multimodal than unimodal explanations. Additionally, our findings reveal low user satisfaction with explanations of a robot with extreme personality traits. In conclusion, we deliberate on potential future research directions and the associated constraints. Our work advocates for fostering socially adept and safe autonomous robot navigation.</p>
     </div>
   </div>
 </section>
 
+<section class="section" id="figures">
+  <div class="wrap split">
+    <h2><span class="over">From the paper</span>Figures</h2>
+    <div class="body body-wide figs">
+<figure class="fig" id="figure-1">
+  <div class="fig-panels fig-cols-2">
+    <a class="fig-panel" href="../../assets/papers/planning-of-explanations/fig1a.webp" data-figure="figure-1" data-name="Figure 1 (a)" data-sub="Navigation scenario"><img src="../../assets/papers/planning-of-explanations/fig1a.webp" width="1300" height="1339" alt="Figure 1 (a)" loading="lazy"><span class="fig-sub"><b>(a)</b> Navigation scenario</span></a>
+    <a class="fig-panel" href="../../assets/papers/planning-of-explanations/fig1b.webp" data-figure="figure-1" data-name="Figure 1 (b)" data-sub="Corresponding explanation"><img src="../../assets/papers/planning-of-explanations/fig1b.webp" width="802" height="714" alt="Figure 1 (b)" loading="lazy"><span class="fig-sub"><b>(b)</b> Corresponding explanation</span></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 1</span> <span class="fig-text">The autonomous robot (TIAGo by PAL Robotics, marked by the white-bordered circle in visual explanation in Fig. 1b) encounters a stoppage trying to follow its original path (depicted in light grey in Fig. 1b). The motion planner cannot find an alternative path triggered by the presence of the chair in front of the robot and the nearby human. The primary causes (the chair and the human) of this planning failure are emphasized in the visual explanation (highlighted in red). Other objects are color-coded with a heat map, which reflects their distances from the robot. The textual explanation provides the key reason (in terms of objects) underlying the robot&#x27;s stoppage.</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-2">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/planning-of-explanations/fig2.webp" data-figure="figure-2" data-name="Figure 2" data-sub=""><img src="../../assets/papers/planning-of-explanations/fig2.webp" width="849" height="602" alt="Figure 2" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 2</span> <span class="fig-text">HiXRoN - Hierarchical eXplainable Robot Navigation Framework. We are modeling three hierarchical levels of explanation generation in HiXRoN (timing, representation, and duration) with automated planning.</span></figcaption>
+</figure>
+<figure class="fig" id="figure-3">
+  <div class="fig-panels fig-cols-2">
+    <a class="fig-panel" href="../../assets/papers/planning-of-explanations/fig3a.webp" data-figure="figure-3" data-name="Figure 3 (a)" data-sub="Textual explanations"><img src="../../assets/papers/planning-of-explanations/fig3a.webp" width="774" height="722" alt="Figure 3 (a)" loading="lazy"><span class="fig-sub"><b>(a)</b> Textual explanations</span></a>
+    <a class="fig-panel" href="../../assets/papers/planning-of-explanations/fig3b.webp" data-figure="figure-3" data-name="Figure 3 (b)" data-sub="Zones of Hall&#x27;s social space"><img src="../../assets/papers/planning-of-explanations/fig3b.webp" width="255" height="182" alt="Figure 3 (b)" loading="lazy"><span class="fig-sub"><b>(b)</b> Zones of Hall&#x27;s social space</span></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 3</span> <span class="fig-text">a) Textual explanations consist of carefully crafted, straightforward statements that provide participants with information about the robot&#x27;s current action, objects in the vicinity, and the rationale behind any unexpected behavior it exhibits; b) A robot&#x27;s social space is divided into four zones (Lindner, 2015; Hall, 1966): intimate, personal, social and public, respectively increasing in the distance from the robot. Each zone can be divided into two regions: near and far.</span></figcaption>
+</figure>
+<figure class="fig" id="figure-4">
+  <div class="fig-panels fig-cols-2">
+    <a class="fig-panel" href="../../assets/papers/planning-of-explanations/fig4a.webp" data-figure="figure-4" data-name="Figure 4 (a)" data-sub="Explanation plan of a totally extroverted robot"><img src="../../assets/papers/planning-of-explanations/fig4a.webp" width="581" height="205" alt="Figure 4 (a)" loading="lazy"><span class="fig-sub"><b>(a)</b> Explanation plan of a totally extroverted robot</span></a>
+    <a class="fig-panel" href="../../assets/papers/planning-of-explanations/fig4b.webp" data-figure="figure-4" data-name="Figure 4 (b)" data-sub="Explanation plan of a totally introverted robot"><img src="../../assets/papers/planning-of-explanations/fig4b.webp" width="581" height="205" alt="Figure 4 (b)" loading="lazy"><span class="fig-sub"><b>(b)</b> Explanation plan of a totally introverted robot</span></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 4</span> <span class="fig-text">The figures illustrate possible plans for the example failure situation illustrated in Fig. 1. The robot first detects the failure and a nearby human (explainee) and then starts the explanation generation process. First, it calculates the explanation timing value, proceeds with choosing an explanation representation, and finishes with calculating the explanation duration value. Explanation timing is expressed as the duration of the durative action wait, while explanation duration is expressed as the duration of the durative action explain. Both these values are calculated from a robot extroversion probability value. The durations of other functions are set to 1.0 for the sake of simplicity. The chosen explanation representation is realized by low-level actionable code; (a) The robot has an extroversion probability of 1.0. Its explanation representation threshold is small and it usually produces visual-textual explanations. In this example, its distance to the explainee was bigger than the threshold. The robot&#x27;s timing and duration are both 1 second (N=10; see red-bordered rectangular areas); (b) The robot has an extroversion probability of 0.0. Its explanation representation threshold is higher and it is expected to more often produce visual-textual explanations than the extroverted counterpart. In this example, its distance to the explainee was lower than the threshold. The robot&#x27;s timing and duration are both 11 seconds (N=10; see red-bordered rectangular areas).</span></figcaption>
+</figure>
+<figure class="fig fig-one" id="figure-5">
+  <div class="fig-panels fig-cols-1">
+    <a class="fig-panel" href="../../assets/papers/planning-of-explanations/fig5.webp" data-figure="figure-5" data-name="Figure 5" data-sub=""><img src="../../assets/papers/planning-of-explanations/fig5.webp" width="1724" height="624" alt="Figure 5" loading="lazy"></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 5</span> <span class="fig-text">We used the Explanation Satisfaction Scale in our study to gather data from both control (Group 1) and experimental (Group 2) groups. The Likert bar plot illustrates the distribution of users&#x27; attitudes towards received explanations.</span></figcaption>
+</figure>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="cite">
   <div class="wrap split">
-    <h2>Citation</h2>
+    <h2><span class="over">Cite</span>Citation</h2>
     <div class="body">
       <div class="bib-box">
         <button type="button" class="copy" data-copy-from="bibtex" hidden>Copy</button>
@@ -133,6 +178,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
 </a>
 
-<script src="../../assets/site.js?v=1496528e" defer></script>
+<script src="../../assets/site.js?v=b2a15c0c" defer></script>
 </body>
 </html>

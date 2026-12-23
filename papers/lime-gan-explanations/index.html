@@ -13,14 +13,14 @@
   <meta property="og:title" content="Towards Fast Visual Explanations of Local Path Planning with LIME and GAN | Amar Halilovic">
   <meta property="og:description" content="As robots become a more significant part of humans’ daily lives, bridging the gap between robot actions and human understanding of what robots do and how they make their decisions becomes …">
   <meta property="og:url" content="https://ah96.github.io/papers/lime-gan-explanations/">
-  <meta property="og:image" content="https://ah96.github.io/assets/portrait.jpg">
+  <meta property="og:image" content="https://ah96.github.io/assets/papers/lime-gan-explanations/thumb.webp">
   <meta name="twitter:card" content="summary">
 
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/style.css?v=1496528e">
+  <link rel="stylesheet" href="../../assets/style.css?v=b2a15c0c">
   <script>
     /* Set the stored colour theme before the first paint, so that the page does not flash. */
     document.documentElement.classList.add("js");
@@ -72,31 +72,68 @@
 <main id="main">
 
 <section class="hero hero-page hero-paper" id="top">
-  <div class="wrap">
-    <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#lime-gan-explanations">Publications 2024</a></p>
-    <p class="badges"><span class="venue">KDD 2024 Workshop</span></p>
-    <h1>Towards Fast Visual Explanations of Local Path Planning with LIME and GAN</h1>
-    <p class="paper-authors"><a href="../../"><b>Amar Halilovic</b></a>, Senka Krivić</p>
-    <p class="paper-where">KDD 2024 Workshop on Human-Interpretable AI, 2024.</p>
-    <ul class="links" aria-label="Links of the paper">
-      <li><a class="btn btn-primary" href="https://ceur-ws.org/Vol-3841/Paper1.pdf">PDF</a></li>
-      <li><a class="btn" href="#cite">BibTeX</a></li>
-    </ul>
+  <div class="wrap hero-paper-grid has-teaser">
+    <div class="hero-paper-text">
+      <p class="crumbs"><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../publications/#lime-gan-explanations">Publications 2024</a></p>
+      <p class="badges"><span class="venue">KDD 2024 Workshop</span></p>
+      <h1>Towards Fast Visual Explanations of Local Path Planning with LIME and GAN</h1>
+      <p class="paper-authors"><a href="../../"><b>Amar Halilovic</b></a>, Senka Krivić</p>
+      <p class="paper-where">KDD 2024 Workshop on Human-Interpretable AI, 2024.</p>
+      <ul class="links" aria-label="Links of the paper">
+        <li><a class="btn btn-primary" href="https://ceur-ws.org/Vol-3841/Paper1.pdf">PDF</a></li>
+        <li><a class="btn" href="#figures">Figures</a></li>
+        <li><a class="btn" href="#cite">BibTeX</a></li>
+      </ul>
+    </div>
+    <a class="teaser" href="#figures" aria-label="To the figures of the paper"><img src="../../assets/papers/lime-gan-explanations/thumb.webp" width="880" height="660" alt=""></a>
   </div>
 </section>
 
 <section class="section" id="abstract">
   <div class="wrap split">
-    <h2>Abstract</h2>
+    <h2><span class="over">The paper</span>Abstract</h2>
     <div class="body abstract">
 <p>As robots become a more significant part of humans’ daily lives, bridging the gap between robot actions and human understanding of what robots do and how they make their decisions becomes challenging. We present an approach to local navigation explanation based on Local Interpretable Model-agnostic Explanations (LIME), a popular approach from the Explainable Artificial Intelligence (XAI) community for explaining individual predictions of black-box models. We show how LIME can be applied to a robot’s local path planner. Moreover, we show how the General Adversarial Network (GAN) can be trained and used for fast explanation generation. We also analyze the quality and runtime of GAN explanations and present a tool for visualizing these explanations online as the robot navigates.</p>
+<ul class="chips keywords" aria-label="Keywords"><li>Robotics</li><li>Path Planning</li><li>Explainable Artificial Intelligence</li><li>Explainability</li><li>Interpretability</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="figures">
+  <div class="wrap split">
+    <h2><span class="over">From the paper</span>Figures</h2>
+    <div class="body body-wide figs">
+<figure class="fig" id="figure-1">
+  <div class="fig-panels fig-cols-4">
+    <a class="fig-panel" href="../../assets/papers/lime-gan-explanations/fig1a.webp" data-figure="figure-1" data-name="Figure 1 (a)" data-sub="C1: robot"><img src="../../assets/papers/lime-gan-explanations/fig1a.webp" width="666" height="518" alt="Figure 1 (a)" loading="lazy"><span class="fig-sub"><b>(a)</b> C1: robot</span></a>
+    <a class="fig-panel" href="../../assets/papers/lime-gan-explanations/fig1b.webp" data-figure="figure-1" data-name="Figure 1 (b)" data-sub="C1: costmap"><img src="../../assets/papers/lime-gan-explanations/fig1b.webp" width="640" height="640" alt="Figure 1 (b)" loading="lazy"><span class="fig-sub"><b>(b)</b> C1: costmap</span></a>
+    <a class="fig-panel" href="../../assets/papers/lime-gan-explanations/fig1c.webp" data-figure="figure-1" data-name="Figure 1 (c)" data-sub="C1: LIME expl."><img src="../../assets/papers/lime-gan-explanations/fig1c.webp" width="640" height="640" alt="Figure 1 (c)" loading="lazy"><span class="fig-sub"><b>(c)</b> C1: LIME expl.</span></a>
+    <a class="fig-panel" href="../../assets/papers/lime-gan-explanations/fig1d.webp" data-figure="figure-1" data-name="Figure 1 (d)" data-sub="C1: GAN expl."><img src="../../assets/papers/lime-gan-explanations/fig1d.webp" width="640" height="640" alt="Figure 1 (d)" loading="lazy"><span class="fig-sub"><b>(d)</b> C1: GAN expl.</span></a>
+    <a class="fig-panel" href="../../assets/papers/lime-gan-explanations/fig1e.webp" data-figure="figure-1" data-name="Figure 1 (e)" data-sub="C2: robot"><img src="../../assets/papers/lime-gan-explanations/fig1e.webp" width="668" height="520" alt="Figure 1 (e)" loading="lazy"><span class="fig-sub"><b>(e)</b> C2: robot</span></a>
+    <a class="fig-panel" href="../../assets/papers/lime-gan-explanations/fig1f.webp" data-figure="figure-1" data-name="Figure 1 (f)" data-sub="C2: costmap"><img src="../../assets/papers/lime-gan-explanations/fig1f.webp" width="640" height="640" alt="Figure 1 (f)" loading="lazy"><span class="fig-sub"><b>(f)</b> C2: costmap</span></a>
+    <a class="fig-panel" href="../../assets/papers/lime-gan-explanations/fig1g.webp" data-figure="figure-1" data-name="Figure 1 (g)" data-sub="C2: LIME expl."><img src="../../assets/papers/lime-gan-explanations/fig1g.webp" width="640" height="640" alt="Figure 1 (g)" loading="lazy"><span class="fig-sub"><b>(g)</b> C2: LIME expl.</span></a>
+    <a class="fig-panel" href="../../assets/papers/lime-gan-explanations/fig1h.webp" data-figure="figure-1" data-name="Figure 1 (h)" data-sub="C2: GAN expl."><img src="../../assets/papers/lime-gan-explanations/fig1h.webp" width="640" height="640" alt="Figure 1 (h)" loading="lazy"><span class="fig-sub"><b>(h)</b> C2: GAN expl.</span></a>
+    <a class="fig-panel" href="../../assets/papers/lime-gan-explanations/fig1i.webp" data-figure="figure-1" data-name="Figure 1 (i)" data-sub="C3: robot"><img src="../../assets/papers/lime-gan-explanations/fig1i.webp" width="1300" height="599" alt="Figure 1 (i)" loading="lazy"><span class="fig-sub"><b>(i)</b> C3: robot</span></a>
+    <a class="fig-panel" href="../../assets/papers/lime-gan-explanations/fig1j.webp" data-figure="figure-1" data-name="Figure 1 (j)" data-sub="C3: costmap"><img src="../../assets/papers/lime-gan-explanations/fig1j.webp" width="640" height="640" alt="Figure 1 (j)" loading="lazy"><span class="fig-sub"><b>(j)</b> C3: costmap</span></a>
+    <a class="fig-panel" href="../../assets/papers/lime-gan-explanations/fig1k.webp" data-figure="figure-1" data-name="Figure 1 (k)" data-sub="C3: LIME expl."><img src="../../assets/papers/lime-gan-explanations/fig1k.webp" width="640" height="640" alt="Figure 1 (k)" loading="lazy"><span class="fig-sub"><b>(k)</b> C3: LIME expl.</span></a>
+    <a class="fig-panel" href="../../assets/papers/lime-gan-explanations/fig1l.webp" data-figure="figure-1" data-name="Figure 1 (l)" data-sub="C3: GAN expl."><img src="../../assets/papers/lime-gan-explanations/fig1l.webp" width="640" height="640" alt="Figure 1 (l)" loading="lazy"><span class="fig-sub"><b>(l)</b> C3: GAN expl.</span></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 1</span> <span class="fig-text">C1: A free doorway allows TIAGo to follow the initial trajectory and move through the doorway. Because TIAGo is too close to the right wall, it has to adjust its position and proceed through the doorway. C2: The same doorway is blocked with a chair, so TIAGo cannot progress through the doorway. It stops and rotates in place to try to go left. C3: A table, box, and wall form two doorways where the right doorway through which TIAGo should go is suddenly blocked by the trash can. The robot must deviate from the initial trajectory, traversing through the free doorway.</span></figcaption>
+</figure>
+<figure class="fig" id="figure-2">
+  <div class="fig-panels fig-cols-2">
+    <a class="fig-panel" href="../../assets/papers/lime-gan-explanations/fig2a.webp" data-figure="figure-2" data-name="Figure 2 (a)" data-sub="Runtime"><img src="../../assets/papers/lime-gan-explanations/fig2a.webp" width="640" height="480" alt="Figure 2 (a)" loading="lazy"><span class="fig-sub"><b>(a)</b> Runtime</span></a>
+    <a class="fig-panel" href="../../assets/papers/lime-gan-explanations/fig2b.webp" data-figure="figure-2" data-name="Figure 2 (b)" data-sub="Visualization"><img src="../../assets/papers/lime-gan-explanations/fig2b.webp" width="1290" height="677" alt="Figure 2 (b)" loading="lazy"><span class="fig-sub"><b>(b)</b> Visualization</span></a>
+  </div>
+  <figcaption><span class="fig-n">Figure 2</span> <span class="fig-text">a) Total runtimes of different parts of the explanation method. b) Visualization of the visual explanations in Rviz in real-time as generated by the GAN: TIAGo is adapting its initial trajectory, deviating from the global plan, which would lead to the collision with the wall.</span></figcaption>
+</figure>
     </div>
   </div>
 </section>
 
 <section class="section" id="cite">
   <div class="wrap split">
-    <h2>Citation</h2>
+    <h2><span class="over">Cite</span>Citation</h2>
     <div class="body">
       <div class="bib-box">
         <button type="button" class="copy" data-copy-from="bibtex" hidden>Copy</button>
@@ -132,6 +169,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
 </a>
 
-<script src="../../assets/site.js?v=1496528e" defer></script>
+<script src="../../assets/site.js?v=b2a15c0c" defer></script>
 </body>
 </html>
