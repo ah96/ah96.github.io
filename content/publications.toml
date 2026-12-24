@@ -203,6 +203,7 @@ title = "Novel Explainable Graph–Decision Forest Framework for Interpretable P
 authors = ["Pınar Karadayı-Ataş", "Amar Halilovic"]
 where = "Applications of Evolutionary Computation (EvoApplications 2026), Springer, 2026, pp. 271–287."
 doi = "10.1007/978-3-032-23607-4_17"
+code = "https://github.com/ah96/Graph-ForestXAI"
 abstract = '''
 Early and accurate detection of pancreatic tumors remains a critical challenge due to the organ’s
 deep anatomical location, the low contrast of CT images, and the subtle morphological differences
