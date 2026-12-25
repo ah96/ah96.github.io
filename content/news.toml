@@ -1,0 +1,32 @@
+# The news of the site, newest first. One [[news]] block each.
+# After a change run:  python3 build.py
+#
+# date   the year and the month, as "2026-11". A day can follow, as "2026-11-17".
+# text   the piece of news, as HTML. {{root}} stands for the address of the start page,
+#        so a link to a paper is written as href="{{root}}papers/<slug>/".
+#
+# The start page shows the first five. The page news/ shows all of them.
+
+[[news]]
+date = "2026-11"
+text = '''Guest lecture <cite>Ethical AI and Robotics</cite> in the Responsible AI course at the Faculty of Electrical Engineering, University of Sarajevo.'''
+
+[[news]]
+date = "2026-07"
+text = '''The article <a href="{{root}}papers/aa-shap/">AA-SHAP: Superpixel Affinity for Explainable Image Classification</a> is published in Expert Systems.'''
+
+[[news]]
+date = "2026-05"
+text = '''New preprint on arXiv: <a href="{{root}}papers/ontology-guided-affordance-explanations/">Ontology-Guided Reasoning for Affordance-Based Explanations of Robot Navigation</a>.'''
+
+[[news]]
+date = "2026-03"
+text = '''The paper <a href="{{root}}papers/preference-aware-explanations/">Simulating Preference-Aware Robot Explanations</a> is published in the Companion Proceedings of HRI 2026.'''
+
+[[news]]
+date = "2025-06"
+text = '''<a href="https://aihub.org/2025/06/10/interview-with-amar-halilovic-explainable-ai-for-robotics/">Interview with AIhub</a> on explainable AI for robotics, in a series of interviews with participants of the AAAI/SIGAI Doctoral Consortium.'''
+
+[[news]]
+date = "2025-01"
+text = '''Invited talk on explainable robot navigation at the Reasoning and Planning Group, King's College London.'''

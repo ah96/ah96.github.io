@@ -170,49 +170,13 @@
   }
 })();
 
-// Parts of the page below the first screen come in when they are scrolled into view.
-(function () {
-  "use strict";
-  if (!("IntersectionObserver" in window)) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("is-in");
-      observer.unobserve(entry.target);
-    });
-  }, { rootMargin: "0px 0px -8% 0px" });
-  document.querySelectorAll(".section .body, .section h2, .demo, .year-group, .cards > li, .paper-nav").forEach(function (part) {
-    if (part.getBoundingClientRect().top < window.innerHeight) return;
-    part.classList.add("reveal");
-    observer.observe(part);
-  });
-})();
-
-// The dots behind the head of the page are brightest near the pointer.
-(function () {
-  "use strict";
-  var hero = document.querySelector(".hero");
-  if (!hero || !window.matchMedia("(hover: hover)").matches) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  hero.addEventListener("pointermove", function (event) {
-    var box = hero.getBoundingClientRect();
-    hero.style.setProperty("--mx", ((event.clientX - box.left) / box.width * 100).toFixed(1) + "%");
-    hero.style.setProperty("--my", ((event.clientY - box.top) / box.height * 100).toFixed(1) + "%");
-  });
-  hero.addEventListener("pointerleave", function () {
-    hero.style.removeProperty("--mx");
-    hero.style.removeProperty("--my");
-  });
-})();
-
 // The button that leads back to the top is shown once the head of the page is out of view.
 (function () {
   "use strict";
   var button = document.getElementById("to-top");
-  var hero = document.querySelector(".hero");
-  if (!button || !hero || !("IntersectionObserver" in window)) return;
+  var head = document.getElementById("top");
+  if (!button || !head || !("IntersectionObserver" in window)) return;
   new IntersectionObserver(function (entries) {
     button.classList.toggle("is-on", !entries[entries.length - 1].isIntersecting);
-  }).observe(hero);
+  }).observe(head);
 })();

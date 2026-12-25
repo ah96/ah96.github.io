@@ -17,10 +17,10 @@
   <meta name="twitter:card" content="summary">
 
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/style.css?v=b2a15c0c">
+  <link rel="stylesheet" href="../../assets/style.css?v=fbe225ee">
   <script>
     /* Set the stored colour theme before the first paint, so that the page does not flash. */
     document.documentElement.classList.add("js");
@@ -35,7 +35,6 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="topbar">
-  <div class="progress" aria-hidden="true"></div>
   <div class="wrap topbar-inner">
     <a class="brand" href="../../">Amar Halilovic</a>
     <nav aria-label="Pages" id="site-nav">
@@ -91,18 +90,18 @@
 </section>
 
 <section class="section" id="abstract">
-  <div class="wrap split">
-    <h2><span class="over">The paper</span>Abstract</h2>
+  <div class="wrap">
+    <h2>Abstract</h2>
     <div class="body abstract">
 <p>Early and accurate detection of pancreatic tumors remains a critical challenge due to the organ’s deep anatomical location, the low contrast of CT images, and the subtle morphological differences between malignant and normal tissues. To overcome these restrictions, this work presents Graph-ForestXAI, an innovative and comprehensible hybrid framework that combines neural decision forests, convolutional texture learning, and region-based graph representation for transparent tumor classification. To describe the structural continuity and regional interdependence within pancreatic tissue, a Region Adjacency Graph (RAG) is created after each CT image is initially divided into homogenous superpixel sections using the SLIC algorithm. A lightweight CNN learns deep texture embeddings, which are then combined with descriptive graph characteristics. A Neural-Decision-Forest (NDF) classifier that combines rule-path reasoning and prediction processes the combined feature space. The suggested model is unique in combining topological and deep descriptors in an understandable way, presenting CT data as relational structures rather than raw pixels. Furthermore, its multi-layer explainability module produces human-readable evidence through rule-based decision paths, Grad-CAM saliency maps, and concept-level indicators such as texture irregularity, boundary asymmetry, and regional contrast. Experiments on pancreatic CT datasets demonstrate that Graph-ForestXAI achieves 91.3% accuracy and outperforms conventional CNN and handcrafted-feature methods, while maintaining high clinical transparency and partial interpretability through its rule-based reasoning module. The proposed approach thus bridges data-driven precision and clinical transparency, providing radiologists with a region-aware and trustworthy decision-support tool for early pancreatic tumor detection.</p>
-<ul class="chips keywords" aria-label="Keywords"><li>Explainable Artificial Intelligence (XAI)</li><li>Graph-based Medical Image Analysis</li><li>Pancreatic Tumor Detection</li></ul>
+<div class="keywords"><span class="label">Keywords</span><ul class="chips"><li>Explainable Artificial Intelligence (XAI)</li><li>Graph-based Medical Image Analysis</li><li>Pancreatic Tumor Detection</li></ul></div>
     </div>
   </div>
 </section>
 
 <section class="section" id="figures">
-  <div class="wrap split">
-    <h2><span class="over">From the paper</span>Figures</h2>
+  <div class="wrap">
+    <h2>Figures</h2>
     <div class="body body-wide figs">
 <figure class="fig fig-one" id="figure-1">
   <div class="fig-panels fig-cols-1">
@@ -134,8 +133,8 @@
 </section>
 
 <section class="section" id="cite">
-  <div class="wrap split">
-    <h2><span class="over">Cite</span>Citation</h2>
+  <div class="wrap">
+    <h2>Citation</h2>
     <div class="body">
       <div class="bib-box">
         <button type="button" class="copy" data-copy-from="bibtex" hidden>Copy</button>
@@ -154,9 +153,11 @@
   </div>
 </section>
 
-<nav class="paper-nav wrap" aria-label="Other papers">
-  <a class="newer" href="../adaptive-explanation-strategy-selection/"><span class="dir">Newer paper</span><span class="t">Adaptive Explanation Strategy Selection Under Uncertain Human Responses</span></a>
-  <a class="older" href="../mental-model-aware-retail-robots/"><span class="dir">Older paper</span><span class="t">Mental-Model-Aware Retail Robots: Neuro-Symbolic Explainable Assistance for Trustworthy Human–Robot Commerce</span></a>
+<nav class="wrap" aria-label="Other papers">
+  <div class="paper-nav">
+    <a class="newer" href="../adaptive-explanation-strategy-selection/"><span class="dir">Newer paper</span><span class="t">Adaptive Explanation Strategy Selection Under Uncertain Human Responses</span></a>
+    <a class="older" href="../mental-model-aware-retail-robots/"><span class="dir">Older paper</span><span class="t">Mental-Model-Aware Retail Robots: Neuro-Symbolic Explainable Assistance for Trustworthy Human–Robot Commerce</span></a>
+  </div>
 </nav>
 
 </main>
@@ -172,6 +173,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
 </a>
 
-<script src="../../assets/site.js?v=b2a15c0c" defer></script>
+<script src="../../assets/site.js?v=fbe225ee" defer></script>
 </body>
 </html>

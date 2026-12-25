@@ -6,66 +6,41 @@ scripts: site.js demo.js
 person: person.json
 
 <!-- ============================================================ Introduction -->
-<section class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <p class="eyebrow">Explainable AI and robotics</p>
+<section class="intro" id="top">
+  <div class="wrap intro-grid">
+    <div class="intro-text">
       <h1>Amar Halilovic</h1>
       <p class="role">
         PhD researcher at the Institute of Artificial Intelligence, Ulm University<br>
         Researcher at the HCAI Lab Sarajevo, University of Sarajevo
       </p>
-      <p class="lead">
-        I work on explainable robot navigation: methods that let an autonomous robot
-        communicate its path and motion planning decisions to the people around it.
-      </p>
-      <ul class="links" aria-label="Profiles">
-        <li><a class="btn btn-primary" href="mailto:amar.halilovic@uni-ulm.de">E-mail</a></li>
-        <li><a class="btn" href="https://scholar.google.com/citations?user=FKQdHQkAAAAJ" rel="me noopener">Google Scholar</a></li>
-        <li><a class="btn" href="https://orcid.org/0000-0002-2354-986X" rel="me noopener">ORCID</a></li>
-        <li><a class="btn" href="https://dblp.org/pid/296/8164.html" rel="me noopener">DBLP</a></li>
-        <li><a class="btn" href="https://www.researchgate.net/profile/Amar-Halilovic" rel="me noopener">ResearchGate</a></li>
-        <li><a class="btn" href="https://github.com/ah96" rel="me noopener">GitHub</a></li>
-      </ul>
-    </div>
-    <figure class="portrait">
-      <div class="portrait-frame">
-        <img src="{{root}}assets/portrait.jpg" width="560" height="560" alt="Portrait of Amar Halilovic">
+      <div class="body">
+        <p>
+          I work on explainable robot navigation: methods that let an autonomous robot
+          communicate its path and motion planning decisions to the people around it.
+        </p>
+        <p>
+          I have worked at the
+          <a href="https://www.uni-ulm.de/en/in/institute-of-artificial-intelligence/">Institute of Artificial Intelligence</a>
+          at Ulm University since April 2021. My field is explainable AI and robotics, and my main topic is
+          explainable robot navigation.
+        </p>
+        <p>
+          I am also a researcher at the
+          <a href="https://hcai.etf.unsa.ba/">Human-Centered Artificial Intelligence Lab Sarajevo</a>
+          (HCAI Lab Sarajevo), at the Faculty of Electrical Engineering of the University of Sarajevo.
+          The lab works on explainable AI, robot learning, human-agent interaction and responsible AI.
+        </p>
+        <p>
+          Before that I studied Electrical Engineering at the University of Sarajevo and Computer Science at
+          Mälardalen University, from 2015 to 2020, with a focus on control engineering, robotics and
+          computer vision.
+        </p>
+        <p>
+          My doctoral thesis has the title
+          <cite>Explainable Robot Navigation: Grounding, Planning, and Adapting Explanations</cite>.
+        </p>
       </div>
-      <figcaption>
-        Institute of Artificial Intelligence<br>
-        Ulm University, Germany
-      </figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ============================================================ About -->
-<section class="section" id="about">
-  <div class="wrap split">
-    <h2>About</h2>
-    <div class="body">
-      <p>
-        I have worked at the
-        <a href="https://www.uni-ulm.de/en/in/institute-of-artificial-intelligence/">Institute of Artificial Intelligence</a>
-        at Ulm University since April 2021. My field is explainable AI and robotics, and my main topic is
-        explainable robot navigation.
-      </p>
-      <p>
-        I am also a researcher at the
-        <a href="https://hcai.etf.unsa.ba/">Human-Centered Artificial Intelligence Lab Sarajevo</a>
-        (HCAI Lab Sarajevo), at the Faculty of Electrical Engineering of the University of Sarajevo.
-        The lab works on explainable AI, robot learning, human-agent interaction and responsible AI.
-      </p>
-      <p>
-        Before that I studied Electrical Engineering at the University of Sarajevo and Computer Science at
-        Mälardalen University, from 2015 to 2020, with a focus on control engineering, robotics and
-        computer vision.
-      </p>
-      <p>
-        My doctoral thesis has the title
-        <cite>Explainable Robot Navigation: Grounding, Planning, and Adapting Explanations</cite>.
-      </p>
       <dl class="facts">
         <div>
           <dt>Research interests</dt>
@@ -86,22 +61,49 @@ person: person.json
         </div>
       </dl>
     </div>
+    <aside class="intro-side" aria-label="Portrait and profiles">
+      <figure class="portrait">
+        <img src="{{root}}assets/portrait.jpg" width="560" height="560" alt="Portrait of Amar Halilovic">
+        <figcaption>
+          Institute of Artificial Intelligence<br>
+          Ulm University, Germany
+        </figcaption>
+      </figure>
+      <ul class="profiles" aria-label="Profiles">
+        <li><a href="mailto:amar.halilovic@uni-ulm.de">E-mail</a></li>
+        <li><a href="https://scholar.google.com/citations?user=FKQdHQkAAAAJ" rel="me noopener">Google Scholar</a></li>
+        <li><a href="https://orcid.org/0000-0002-2354-986X" rel="me noopener">ORCID</a></li>
+        <li><a href="https://dblp.org/pid/296/8164.html" rel="me noopener">DBLP</a></li>
+        <li><a href="https://www.researchgate.net/profile/Amar-Halilovic" rel="me noopener">ResearchGate</a></li>
+        <li><a href="https://github.com/ah96" rel="me noopener">GitHub</a></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================================================ News -->
+<!-- The list is written by build.py: the first five pieces of news in content/news.toml. -->
+<section class="section" id="news">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>News</h2>
+      <a class="more" href="{{root}}news/">All news</a>
+    </div>
+    {{news}}
   </div>
 </section>
 
 <!-- ============================================================ Research, with the robot scene -->
 <section class="section" id="research">
   <div class="wrap">
-    <div class="split">
-      <h2>Research</h2>
-      <div class="body">
+    <h2>Research</h2>
+    <div class="body">
         <p>
           A robot that moves among people makes decisions that those people cannot see: it stops, waits or
           takes another way. An explanation tells them why. Before a robot can give one, it has to settle
           what to explain, in which form, when, and to whom.
         </p>
         <p><a class="more" href="{{root}}research/">The research question and the topics</a></p>
-      </div>
     </div>
 
     <div class="demo" id="demo">
@@ -159,60 +161,26 @@ person: person.json
   </div>
 </section>
 
-<!-- ============================================================ News -->
-<!-- To add a piece of news, copy one <li> block to the top of the list. -->
-<section class="section" id="news">
-  <div class="wrap split">
-    <h2>News</h2>
-    <div class="body">
-      <ul class="events">
-        <li>
-          <span class="when">November 2026</span>
-          <span class="what">Guest lecture <cite>Ethical AI and Robotics</cite> in the Responsible AI course at the Faculty of Electrical Engineering, University of Sarajevo.</span>
-        </li>
-        <li>
-          <span class="when">July 2026</span>
-          <span class="what">The article <a href="{{root}}papers/aa-shap/">AA-SHAP: Superpixel Affinity for Explainable Image Classification</a> is published in Expert Systems.</span>
-        </li>
-        <li>
-          <span class="when">May 2026</span>
-          <span class="what">New preprint on arXiv: <a href="{{root}}papers/ontology-guided-affordance-explanations/">Ontology-Guided Reasoning for Affordance-Based Explanations of Robot Navigation</a>.</span>
-        </li>
-        <li>
-          <span class="when">March 2026</span>
-          <span class="what">The paper <a href="{{root}}papers/preference-aware-explanations/">Simulating Preference-Aware Robot Explanations</a> is published in the Companion Proceedings of HRI 2026.</span>
-        </li>
-        <li>
-          <span class="when">June 2025</span>
-          <span class="what"><a href="https://aihub.org/2025/06/10/interview-with-amar-halilovic-explainable-ai-for-robotics/">Interview with AIhub</a> on explainable AI for robotics, in a series of interviews with participants of the AAAI/SIGAI Doctoral Consortium.</span>
-        </li>
-        <li>
-          <span class="when">January 2025</span>
-          <span class="what">Invited talk on explainable robot navigation at the Reasoning and Planning Group, King's College London.</span>
-        </li>
-      </ul>
-    </div>
-  </div>
-</section>
-
 <!-- ============================================================ Selected publications -->
 <!-- The list is written by build.py: the publications with "selected = true" in content/publications.toml. -->
 <section class="section" id="selected">
-  <div class="wrap split">
-    <h2>Selected publications</h2>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Selected publications</h2>
+      <a class="more" href="{{root}}publications/">All publications</a>
+    </div>
     <div class="body body-wide">
       {{selected}}
-      <p><a class="more" href="{{root}}publications/">All publications</a></p>
     </div>
   </div>
 </section>
 
 <!-- ============================================================ Contact -->
 <section class="section" id="contact">
-  <div class="wrap split">
+  <div class="wrap">
     <h2>Contact</h2>
     <div class="body">
-      <p class="contact-lead">I am happy to connect and to talk about research.</p>
+      <p>I am happy to connect and to talk about research.</p>
       <p>
         Write to me about explainable robotics, automated planning, knowledge representation or
         user studies, or about working together.

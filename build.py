@@ -242,6 +242,40 @@ def selected_list(pubs, root):
     return '<ol class="pubs">\n%s\n</ol>' % "\n".join(entry(pub, root) for pub in chosen)
 
 
+# ---------------------------------------------------------------- news
+
+NEWS_ON_START_PAGE = 5
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+
+
+def load_news():
+    with open(CONTENT / "news.toml", "rb") as handle:
+        news = tomllib.load(handle)["news"]
+    for item in news:
+        for key in ("date", "text"):
+            if key not in item:
+                fail("a piece of news lacks '%s': %s" % (key, item))
+        parts = item["date"].split("-")
+        if len(parts) not in (2, 3) or not all(part.isdigit() for part in parts) or not 1 <= int(parts[1]) <= 12:
+            fail("the date '%s' of a piece of news is not written as 2026-11 or 2026-11-17" % item["date"])
+    if [item["date"] for item in news] != sorted((item["date"] for item in news), reverse=True):
+        fail("the news in content/news.toml are not in order, newest first")
+    return news
+
+
+def news_list(news, root):
+    """Pieces of news as a list: the date, written out, and the text."""
+    rows = []
+    for item in news:
+        parts = item["date"].split("-")
+        written = "%s %s" % (MONTHS[int(parts[1]) - 1], parts[0])
+        if len(parts) == 3:
+            written = "%d %s" % (int(parts[2]), written)
+        rows.append('<li>\n  <time class="when" datetime="%s">%s</time>\n  <span class="what">%s</span>\n</li>'
+                    % (item["date"], written, " ".join(item["text"].split()).replace("{{root}}", root)))
+    return '<ul class="events">\n%s\n</ul>' % "\n".join(rows)
+
+
 # ---------------------------------------------------------------- the frame of every page
 
 MOON = '<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>'
@@ -277,7 +311,6 @@ def top_bar(current, root, pubs):
                      '          <ul class="menu" aria-label="Selected papers">\n            %s\n          </ul>\n        </li>'
                      % (href, here, label, "\n            ".join(rows)))
     return """<header class="topbar">
-  <div class="progress" aria-hidden="true"></div>
   <div class="wrap topbar-inner">
     <a class="brand" href="%s">%s</a>
     <nav aria-label="Pages" id="site-nav">
@@ -317,7 +350,7 @@ def frame(*, path, title, description, body, current, pubs, version, scripts=("s
   <meta name="twitter:card" content="summary">
 
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{root}assets/style.css?v={version}">
@@ -380,12 +413,13 @@ def read_content(name):
     return meta, body
 
 
-def content_page(name, pubs, version):
+def content_page(name, pubs, news, version):
     meta, body = read_content(name)
     path = meta["path"].strip("/")
     path = path + "/" if path else ""
     root = "../" * path.count("/")
-    body = body.replace("{{selected}}", selected_list(pubs, root)).replace("{{root}}", root)
+    body = body.replace("{{selected}}", selected_list(pubs, root))
+    body = body.replace("{{news}}", news_list(news[:NEWS_ON_START_PAGE], root)).replace("{{root}}", root)
     head = ""
     if meta.get("person"):
         person = json.loads((CONTENT / meta["person"]).read_text(encoding="utf-8"))
@@ -393,6 +427,23 @@ def content_page(name, pubs, version):
     scripts = tuple(meta.get("scripts", "site.js").split())
     return path, frame(path=path, title=meta["title"], description=meta["description"], body=body,
                        current=meta["nav"], pubs=pubs, version=version, scripts=scripts, head=head)
+
+
+def news_page(news, pubs, version):
+    body = """<section class="hero hero-page" id="top">
+  <div class="wrap">
+    <h1>News</h1>
+  </div>
+</section>
+
+<section class="section section-list" id="list">
+  <div class="wrap">
+{news}
+  </div>
+</section>""".format(news=news_list(news, "../"))
+    return "news/", frame(
+        path="news/", title="News | " + OWNER, current="news", pubs=pubs, version=version, body=body,
+        description="News of %s: publications, talks and teaching." % OWNER)
 
 
 def publications_page(pubs, version):
@@ -404,10 +455,10 @@ def publications_page(pubs, version):
         groups.append('<div class="year-group">\n<h2 class="year">%d</h2>\n<ol class="pubs">\n%s\n</ol>\n</div>' % (year, entries))
     body = """<section class="hero hero-page" id="top">
   <div class="wrap">
-    <p class="eyebrow">{count} publications, {first} to {last}</p>
     <h1>Publications</h1>
     <p class="lead">
-      Peer-reviewed articles, conference and workshop papers, and preprints, newest first.
+      {count} publications from {first} to {last}: peer-reviewed articles, conference and workshop papers,
+      and preprints, newest first.
       Citation counts are on
       <a href="https://scholar.google.com/citations?user=FKQdHQkAAAAJ" rel="noopener">Google Scholar</a>.
     </p>
@@ -445,7 +496,6 @@ def papers_page(pubs, version):
                     authors=esc(", ".join(pub["authors"]))))
     body = """<section class="hero hero-page" id="top">
   <div class="wrap">
-    <p class="eyebrow">One page per paper</p>
     <h1>Papers</h1>
     <p class="lead">
       Each paper has a page of its own, with the abstract, the figures, the links to the publication, the PDF
@@ -503,10 +553,11 @@ def paper_page(pubs, index, version):
     if pub.get("abstract"):
         keywords = ""
         if pub.get("keywords"):
-            keywords = '\n<ul class="chips keywords" aria-label="Keywords">%s</ul>' % "".join("<li>%s</li>" % esc(word) for word in pub["keywords"])
+            keywords = '\n<div class="keywords"><span class="label">Keywords</span><ul class="chips">%s</ul></div>' % "".join(
+                "<li>%s</li>" % esc(word) for word in pub["keywords"])
         parts.append("""<section class="section" id="abstract">
-  <div class="wrap split">
-    <h2><span class="over">The paper</span>Abstract</h2>
+  <div class="wrap">
+    <h2>Abstract</h2>
     <div class="body abstract">
 {abstract}{keywords}
     </div>
@@ -515,8 +566,8 @@ def paper_page(pubs, index, version):
 
     if figures:
         parts.append("""<section class="section" id="figures">
-  <div class="wrap split">
-    <h2><span class="over">From the paper</span>Figures</h2>
+  <div class="wrap">
+    <h2>Figures</h2>
     <div class="body body-wide figs">
 {figures}
     </div>
@@ -524,8 +575,8 @@ def paper_page(pubs, index, version):
 </section>""".format(figures="\n".join(figure_html(pub, figure, root) for figure in figures)))
 
     parts.append("""<section class="section" id="cite">
-  <div class="wrap split">
-    <h2><span class="over">Cite</span>Citation</h2>
+  <div class="wrap">
+    <h2>Citation</h2>
     <div class="body">
       <div class="bib-box">
         <button type="button" class="copy" data-copy-from="bibtex" hidden>Copy</button>
@@ -542,7 +593,7 @@ def paper_page(pubs, index, version):
     if index < len(pubs) - 1:
         older = pubs[index + 1]
         around.append('<a class="older" href="../%s/"><span class="dir">Older paper</span><span class="t">%s</span></a>' % (older["slug"], esc(older["title"])))
-    parts.append('<nav class="paper-nav wrap" aria-label="Other papers">\n  %s\n</nav>' % "\n  ".join(around))
+    parts.append('<nav class="wrap" aria-label="Other papers">\n  <div class="paper-nav">\n    %s\n  </div>\n</nav>' % "\n    ".join(around))
 
     if pub.get("abstract"):
         description = " ".join(pub["abstract"].split())
@@ -558,8 +609,10 @@ def paper_page(pubs, index, version):
 
 def main():
     pubs = load_publications()
+    news = load_news()
     version = asset_version()
-    pages = [content_page(path.name, pubs, version) for path in sorted(CONTENT.glob("*.html"))]
+    pages = [content_page(path.name, pubs, news, version) for path in sorted(CONTENT.glob("*.html"))]
+    pages.append(news_page(news, pubs, version))
     pages.append(publications_page(pubs, version))
     pages.append(papers_page(pubs, version))
     pages += [paper_page(pubs, index, version) for index in range(len(pubs))]

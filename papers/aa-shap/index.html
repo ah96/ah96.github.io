@@ -17,10 +17,10 @@
   <meta name="twitter:card" content="summary">
 
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f7faf5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1510" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/style.css?v=b2a15c0c">
+  <link rel="stylesheet" href="../../assets/style.css?v=fbe225ee">
   <script>
     /* Set the stored colour theme before the first paint, so that the page does not flash. */
     document.documentElement.classList.add("js");
@@ -35,7 +35,6 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="topbar">
-  <div class="progress" aria-hidden="true"></div>
   <div class="wrap topbar-inner">
     <a class="brand" href="../../">Amar Halilovic</a>
     <nav aria-label="Pages" id="site-nav">
@@ -91,18 +90,18 @@
 </section>
 
 <section class="section" id="abstract">
-  <div class="wrap split">
-    <h2><span class="over">The paper</span>Abstract</h2>
+  <div class="wrap">
+    <h2>Abstract</h2>
     <div class="body abstract">
 <p>Explainable AI (XAI) is essential for building trust in Deep Neural Networks (DNNs). SHAP (SHapley Additive exPlanations) is a well-known XAI technique for attributing feature importance, but it struggles with exponential computational complexity as the number of features increases. Various approximation methods have been suggested, but they compromise SHAP&#x27;s theoretical principles. We introduce AA-SHAP, a novel approach that derives superpixel affinity from the explained model&#x27;s internals to identify and group superpixels. AA-SHAP constructs a relevance-consistency affinity between superpixel interdependence, enabling much faster SHAP calculations on a reduced set of meta-superpixels while outperforming previous methods in explanation faithfulness. Exact Shapley values are computed on the reduced meta-superpixel game, preserving all axiomatic guarantees within the aggregated feature space. Evaluated across multiple datasets, both convolutional and transformer classification architectures show that AA-SHAP produces more faithful attributions than competing methods while improving computational speed and maintaining SHAP&#x27;s theoretical axioms. The source code is available at https://github.com/vhasic/AA-SHAP.</p>
-<ul class="chips keywords" aria-label="Keywords"><li>Explainable AI</li><li>Explainability</li><li>Interpretability</li><li>Image Classification</li><li>Deep Neural Networks</li><li>XAI</li><li>SHAP</li></ul>
+<div class="keywords"><span class="label">Keywords</span><ul class="chips"><li>Explainable AI</li><li>Explainability</li><li>Interpretability</li><li>Image Classification</li><li>Deep Neural Networks</li><li>XAI</li><li>SHAP</li></ul></div>
     </div>
   </div>
 </section>
 
 <section class="section" id="figures">
-  <div class="wrap split">
-    <h2><span class="over">From the paper</span>Figures</h2>
+  <div class="wrap">
+    <h2>Figures</h2>
     <div class="body body-wide figs">
 <figure class="fig fig-one" id="figure-2">
   <div class="fig-panels fig-cols-1">
@@ -115,8 +114,8 @@
 </section>
 
 <section class="section" id="cite">
-  <div class="wrap split">
-    <h2><span class="over">Cite</span>Citation</h2>
+  <div class="wrap">
+    <h2>Citation</h2>
     <div class="body">
       <div class="bib-box">
         <button type="button" class="copy" data-copy-from="bibtex" hidden>Copy</button>
@@ -136,8 +135,10 @@
   </div>
 </section>
 
-<nav class="paper-nav wrap" aria-label="Other papers">
-  <a class="older" href="../preference-aware-explanations/"><span class="dir">Older paper</span><span class="t">Simulating Preference-Aware Robot Explanations: A Probabilistic Perspective on When and How to Explain</span></a>
+<nav class="wrap" aria-label="Other papers">
+  <div class="paper-nav">
+    <a class="older" href="../preference-aware-explanations/"><span class="dir">Older paper</span><span class="t">Simulating Preference-Aware Robot Explanations: A Probabilistic Perspective on When and How to Explain</span></a>
+  </div>
 </nav>
 
 </main>
@@ -153,6 +154,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
 </a>
 
-<script src="../../assets/site.js?v=b2a15c0c" defer></script>
+<script src="../../assets/site.js?v=fbe225ee" defer></script>
 </body>
 </html>

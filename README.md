@@ -2,17 +2,18 @@
 
 Source of my personal website: <https://ah96.github.io/>
 
-It is a small static site: a start page, and pages for research, publications, teaching and talks, plus one page for each paper.
+It is a small static site: a start page, and pages for research, publications, news, teaching and talks, plus one page for each paper.
 Plain HTML, CSS and JavaScript. No tracking, nothing loaded from other servers.
 
 ## Editing
 
 The pages are written by `build.py` from the files in `content/`. I change those files and run the script.
-A change made directly in `index.html` or in one of the folders `research/`, `publications/`, `papers/`, `teaching/` and `talks/` is lost at the next run.
+A change made directly in `index.html` or in one of the folders `research/`, `publications/`, `papers/`, `news/`, `teaching/` and `talks/` is lost at the next run.
 
 | What | Where |
 |---|---|
-| Text of the start page, the news and the contact | `content/home.html` |
+| Text of the start page and the contact | `content/home.html` |
+| A piece of news | one `[[news]]` block at the top of `content/news.toml`, with the month and the text. The start page shows the first five, the page `news/` shows all |
 | Research, teaching, talks | `content/research.html`, `content/teaching.html`, `content/talks.html` |
 | A new publication | one `[[publication]]` block in `content/publications.toml`, at its place in the order. It then has its entry in the list, its card in the overview and its page `papers/<slug>/` |
 | The links of a paper (publication page, arXiv, PDF, code, demo, video) | the fields `doi`, `arxiv`, `url`, `pdf`, `code`, `demo`, `video` of its block |
@@ -21,7 +22,7 @@ A change made directly in `index.html` or in one of the folders `research/`, `pu
 | The picture of a paper on its card, in the lists and at the top of its page | `assets/papers/<slug>/thumb.webp`, 4:3, about 880 by 660 pixels |
 | The keywords below the abstract | the field `keywords` of the block |
 | Top bar, footer, the form of the lists and of the paper pages | `build.py` |
-| Colours | the variables at the top of `assets/style.css` |
+| Colours, fonts and widths | the variables at the top of `assets/style.css` |
 | The robot scene on the start page | `assets/demo.js`, `assets/demo-3d.js`, `assets/demo-2d.js` |
 
 The fields of a publication are explained at the top of `content/publications.toml`.
@@ -52,5 +53,5 @@ The 3D part is fetched only when the scene comes near the window, so that the re
 
 ## Credits
 
-The font is [Inter](https://github.com/rsms/inter), under the SIL Open Font License (`assets/fonts/OFL.txt`).
+The text is set in [Source Serif 4](https://github.com/adobe-fonts/source-serif) (`assets/fonts/source-serif-4-OFL.txt`), the small parts such as the top bar, the dates and the buttons in [Inter](https://github.com/rsms/inter) (`assets/fonts/OFL.txt`). Both are under the SIL Open Font License.
 The 3D room is drawn with [three.js](https://threejs.org/), under the MIT License (`assets/vendor/three-LICENSE.txt`).
